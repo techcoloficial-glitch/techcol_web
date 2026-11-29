@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Datos para la guía | TechCol</title>
+  <style>
+    :root {
+      --bg: #1f1e1e;
+      --card: #0f0f0f;
+      --text: #fff;
+      --muted: #a1a1a6;
+      --line: #2b2b2b;
+      --brand: #ffce1c;
+      --ink: #111;
+      --wa: #1fa855
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px
+    }
+
+    .wrap {
+      width: min(100% - 32px, 1000px);
+      margin: auto
+    }
+
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 0 14px
+    }
+
+    .logo img {
+      display: block;
+      width: 190px;
+      height: 76px;
+      max-width: 55vw;
+      object-fit: cover;
+      object-position: center
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 14px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--brand);
+      color: var(--ink);
+      font: inherit;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer
+    }
+
+    main {
+      width: min(100%, 560px);
+      margin: 22px auto;
+      padding-bottom: 24px
+    }
+
+    .card {
+      padding: 22px 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--card)
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.5rem
+    }
+
+    .intro {
+      margin: 8px 0 18px;
+      color: var(--muted);
+      line-height: 1.5
+    }
+
+    label {
+      display: block;
+      margin-top: 14px;
+      font-weight: 600
+    }
+
+    input {
+      width: 100%;
+      margin-top: 7px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #0a0a0a;
+      color: var(--text);
+      font: inherit
+    }
+
+    input:focus {
+      outline: 2px solid var(--brand);
+      border-color: transparent
+    }
+
+    .send {
+      width: 100%;
+      margin-top: 20px;
+      padding: 14px;
+      background: var(--wa);
+      color: #fff
+    }
+
+    @media (max-width: 600px) {
+      .logo img {
+        width: 120px;
+        height: 52px;
+        max-width: 38vw
+      }
+
+      .head .btn {
+        padding: 9px 10px;
+        font-size: .85rem
+      }
+
+      .card {
+        padding: 20px 16px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="wrap head">
+    <a class="logo" href="index.html" aria-label="Volver a TechCol">
+      <img src="imagenes/logo4.png" alt="TechCol">
+    </a>
+    <a class="btn" href="index.html">Volver a la tienda</a>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="pageTitle">
+      <h1 id="pageTitle">Datos para la guía</h1>
+      <p class="intro">Completa tus datos de envío y los enviaremos por WhatsApp.</p>
+      <form id="guideForm">
+        <label for="guideName">Nombre completo
+          <input id="guideName" name="name" autocomplete="name" required>
+        </label>
+        <label for="guideId">Número de cédula
+          <input id="guideId" name="id" type="text" inputmode="numeric" autocomplete="off" required>
+        </label>
+        <label for="guidePhone">Número de teléfono
+          <input id="guidePhone" name="phone" type="tel" autocomplete="tel" required>
+        </label>
+        <label for="guideAddress">Dirección
+          <input id="guideAddress" name="address" autocomplete="street-address" required>
+        </label>
+        <button class="btn send" type="submit">Enviar datos por WhatsApp</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const whatsapp = "573163567378";
+    const form = document.getElementById("guideForm");
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const datos = {
+        nombre: document.getElementById("guideName").value.trim(),
+        cedula: document.getElementById("guideId").value.trim(),
+        telefono: document.getElementById("guidePhone").value.trim(),
+        direccion: document.getElementById("guideAddress").value.trim()
+      };
+      const mensaje = [
+        "Hola! Quiero enviar los datos para la guía:",
+        "",
+        `Nombre: ${datos.nombre}`,
+        `Cédula: ${datos.cedula}`,
+        `Teléfono: ${datos.telefono}`,
+        `Dirección: ${datos.direccion}`
+      ].join("\n");
+      window.location.href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(mensaje)}`;
+    });
+  </script>
+</body>
+
+</html>

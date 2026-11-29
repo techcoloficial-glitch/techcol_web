@@ -1,0 +1,2236 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1d1d1d">
+  <title>TechCol</title>
+  <style>
+    html {
+      color-scheme: dark
+    }
+
+    :root {
+      --bg: #1d1d1d;
+      --card: #0f0f0f;
+      --text: #fff;
+      --muted: #a1a1a6;
+      --line: #2b2b2b;
+      --brand: #ffce1c;
+      --ink: #111;
+      --wa: #1fa855
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text)
+    }
+
+    svg {
+      width: 1.25em;
+      height: 1.25em;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: none
+    }
+
+    button:focus-visible,
+    .guide-btn:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 2px
+    }
+
+    .skip-link {
+      position: absolute;
+      z-index: 10002;
+      top: 12px;
+      left: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--brand);
+      color: var(--ink);
+      font-weight: 700;
+      transform: translateY(-160%)
+    }
+
+    .skip-link:focus {
+      transform: translateY(0)
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0
+    }
+
+    .wrap {
+      max-width: 1000px;
+      margin: auto;
+      padding: 0 16px
+    }
+
+    #inicio {
+      max-width: none;
+      padding: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .06);
+      background: #121212
+    }
+
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 14px 16px
+    }
+
+    .logo b {
+      display: block;
+      font-size: 2.1rem;
+      font-weight: 900;
+      letter-spacing: -.04em;
+      line-height: 1
+    }
+
+    .logo i {
+      font-style: normal;
+      color: var(--brand)
+    }
+
+    .logo img {
+      display: block;
+      width: 190px;
+      height: 76px;
+      max-width: 60vw;
+      object-fit: cover;
+      object-position: center
+    }
+
+    .head-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .guide-btn {
+      max-width: 140px;
+      padding: 10px 12px;
+      font-size: .88rem;
+      line-height: 1.15;
+      text-align: center
+    }
+
+    .bars {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px
+    }
+
+    .bars span {
+      flex: 1;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--brand)
+    }
+
+    .bars span:nth-child(2) {
+      background: #2a4bff
+    }
+
+    .bars span:nth-child(3) {
+      background: #e10600
+    }
+
+    .cartbtn {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: #0b0b0b;
+      color: var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer
+    }
+
+    .cartbtn:hover {
+      border-color: var(--brand);
+      background: #1b1b1b
+    }
+
+    .cartbtn svg {
+      width: 1.7rem;
+      height: 1.7rem
+    }
+
+    .badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 6px;
+      border-radius: 12px;
+      background: var(--brand);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: .8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 18px;
+      border: 2px solid var(--brand);
+      border-radius: 18px;
+      background: #0a0a0a
+    }
+
+    .search:focus-within {
+      box-shadow: 0 0 0 3px rgba(255, 200, 0, .25)
+    }
+
+    .search input {
+      width: 100%;
+      border: 0;
+      background: none;
+      outline: 0;
+      padding: 16px 0;
+      color: var(--text);
+      font: inherit
+    }
+
+    .search input::placeholder {
+      color: var(--muted)
+    }
+
+    .chips {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 16px 0;
+      scrollbar-width: thin;
+      scrollbar-color: var(--brand) var(--card);
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+      cursor: grab;
+      user-select: none
+    }
+
+    .chips.is-dragging,
+    .chips.is-dragging .chip {
+      cursor: grabbing
+    }
+
+    .chips::-webkit-scrollbar {
+      height: 6px
+    }
+
+    .chips::-webkit-scrollbar-track {
+      border-radius: 999px;
+      background: var(--card)
+    }
+
+    .chips::-webkit-scrollbar-thumb {
+      border-radius: 999px;
+      background: var(--brand)
+    }
+
+    .chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #0b0b0b;
+      color: var(--text);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer
+    }
+
+    .chip:hover:not(.on) {
+      border-color: var(--brand);
+      background: #161616
+    }
+
+    .chip.on {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: var(--ink)
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+      padding: 4px 0 130px
+    }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      min-height: clamp(420px, 48vw, 620px);
+      margin: 0 0 32px;
+      overflow: hidden;
+      background: #101010
+    }
+
+    .hero-image,
+    .hero-shade {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%
+    }
+
+    .hero-image {
+      z-index: -2;
+      object-fit: cover;
+      object-position: 64% 52%
+    }
+
+    .hero-shade {
+      z-index: -1;
+      background: linear-gradient(90deg, rgba(10, 10, 10, .9) 0%, rgba(10, 10, 10, .68) 42%, rgba(10, 10, 10, .08) 100%)
+    }
+
+    .hero-content {
+      width: min(100%, 1000px);
+      margin: 0 auto;
+      padding: 56px 16px
+    }
+
+    .hero-copy {
+      max-width: 590px
+    }
+
+    .hero-kicker {
+      color: var(--brand);
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase
+    }
+
+    .hero h1 {
+      margin: 14px 0 18px;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      letter-spacing: -.05em;
+      line-height: .98
+    }
+
+    .hero h1 span {
+      color: var(--brand)
+    }
+
+    .hero-description {
+      max-width: 54ch;
+      margin: 0 0 24px;
+      color: rgba(255, 255, 255, .86);
+      font-size: clamp(1rem, 1.5vw, 1.15rem);
+      line-height: 1.65
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: var(--brand);
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform .2s ease, background-color .2s ease
+    }
+
+    .hero-cta:hover {
+      transform: translateY(-2px);
+      background: #ffda4b
+    }
+
+    .scroll-motion .p {
+      opacity: 0;
+      filter: blur(6px);
+      transform: translateY(24px);
+      transition: opacity .65s ease, filter .65s ease, transform .65s cubic-bezier(.2, .7, .2, 1)
+    }
+
+    .scroll-motion .p.is-visible {
+      opacity: 1;
+      filter: none;
+      transform: none
+    }
+
+    .p {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color .18s
+    }
+
+    .p:hover {
+      border-color: var(--brand)
+    }
+
+    .p:focus-within {
+      border-color: var(--brand)
+    }
+
+    .product-open {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer
+    }
+
+    .product-open .name {
+      display: block;
+      padding: 6px 14px 0
+    }
+
+    .pic {
+      position: relative;
+      aspect-ratio: 1/.9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      background: #161616
+    }
+
+    .pic img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain
+    }
+
+    .pic::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 35%;
+      background: linear-gradient(transparent, var(--card))
+    }
+
+    .info {
+      padding: 6px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1
+    }
+
+    .name {
+      font-weight: 600;
+      font-size: 1.05rem;
+      line-height: 1.25
+    }
+
+    .pr {
+      color: var(--brand);
+      font-weight: 800;
+      font-size: 1.6rem
+    }
+
+    .price {
+      color: var(--muted)
+    }
+
+    .gar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .9rem;
+      padding-top: 10px;
+      margin-bottom: 6px;
+      border-top: 1px solid var(--line)
+    }
+
+    .gar svg {
+      color: var(--brand)
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--brand);
+      color: var(--ink);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .18s, filter .18s
+    }
+
+    .btn:hover {
+      filter: brightness(1.1);
+      transform: scale(1.03)
+    }
+
+    .head .guide-btn {
+      border: 1px solid rgba(255, 206, 28, .5);
+      background: transparent;
+      color: var(--brand);
+      text-decoration: none;
+      transition: background-color .18s, border-color .18s, transform .18s
+    }
+
+    .head .guide-btn:hover {
+      border-color: var(--brand);
+      background: rgba(255, 206, 28, .1);
+      filter: none;
+      transform: translateY(-1px)
+    }
+
+    .info .btn {
+      margin-top: auto
+    }
+
+    .empty {
+      color: var(--muted);
+      grid-column: 1/-1;
+      padding: 24px 0
+    }
+
+    #bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 24px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+      background: linear-gradient(transparent, var(--bg) 40%)
+    }
+
+    #verCarrito {
+      position: relative;
+      width: 100%;
+      max-width: 968px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 16px 20px;
+      border-radius: 18px;
+      border: 2px solid var(--brand);
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      font-weight: 700;
+      font-size: 1.05rem;
+      cursor: pointer
+    }
+
+    #verCarrito:hover {
+      background: var(--card)
+    }
+
+    #verCarrito svg {
+      color: var(--brand);
+      width: 1.5rem;
+      height: 1.5rem
+    }
+
+    .y {
+      color: var(--brand)
+    }
+
+    .chev {
+      position: absolute;
+      right: 20px;
+      display: flex;
+      color: var(--brand)
+    }
+
+    .whatsapp-help {
+      position: fixed;
+      z-index: 9999;
+      right: 18px;
+      bottom: calc(108px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      border: 0;
+      border-radius: 50%;
+      background: #25d366;
+      color: #fff;
+      text-decoration: none;
+      transition: transform .18s ease
+    }
+
+    .whatsapp-help:hover {
+      transform: scale(1.08)
+    }
+
+    .whatsapp-icon {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 150%;
+      height: 150%;
+      max-width: none;
+      object-fit: contain;
+      transform: translate(-50%, -50%);
+      pointer-events: none
+    }
+
+    .whatsapp-mark {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 50%;
+      mix-blend-mode: screen;
+      transform: translate(-50%, -50%);
+      pointer-events: none
+    }
+
+    .whatsapp-tip {
+      position: absolute;
+      top: 50%;
+      right: calc(100% + 10px);
+      padding: 10px 14px;
+      border: 1px solid #111;
+      border-radius: 12px;
+      background: #fff;
+      color: #111;
+      font-size: .9rem;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .25);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translate(8px, -50%);
+      transition: opacity .18s ease, transform .18s ease, visibility .18s ease
+    }
+
+    .whatsapp-help:hover .whatsapp-tip,
+    .whatsapp-help:focus-visible .whatsapp-tip {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(0, -50%)
+    }
+
+    #sheet,
+    #detail {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .65);
+      display: none;
+      justify-content: center
+    }
+
+    #sheet {
+      align-items: flex-end
+    }
+
+    #detail {
+      z-index: 20;
+      align-items: center;
+      padding: 16px;
+      backdrop-filter: blur(4px)
+    }
+
+    #sheet.open,
+    #detail.open {
+      display: flex
+    }
+
+    .panel,
+    .detail-panel {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--line);
+      overflow-y: auto;
+      overscroll-behavior: contain
+    }
+
+    .panel {
+      width: 100%;
+      max-width: 560px;
+      max-height: 92vh;
+      border-radius: 18px 18px 0 0;
+      padding: 18px 16px calc(18px + env(safe-area-inset-bottom, 0px))
+    }
+
+    .panel input,
+    .panel textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #0a0a0a;
+      color: var(--text);
+      font: inherit;
+      margin-top: 8px
+    }
+
+    .panel input:focus,
+    .panel textarea:focus {
+      outline: 2px solid var(--brand);
+      border-color: transparent
+    }
+
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center
+    }
+
+    .top h2 {
+      margin: 0;
+      font-size: 1.25rem
+    }
+
+    .x {
+      background: none;
+      border: 0;
+      color: var(--text);
+      font-size: 1.6rem;
+      cursor: pointer
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .row .t {
+      flex: 1
+    }
+
+    .qty {
+      display: flex;
+      align-items: center;
+      gap: 8px
+    }
+
+    .qty button {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: #1a1a1a;
+      color: var(--text);
+      font-size: 1.1rem;
+      cursor: pointer
+    }
+
+    .qty button:hover {
+      border-color: var(--brand);
+      color: var(--brand)
+    }
+
+    .total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 1.15rem;
+      padding: 14px 0 4px
+    }
+
+    .btn.send {
+      background: var(--wa);
+      color: #fff;
+      width: 100%;
+      margin-top: 12px;
+      padding: 14px
+    }
+
+    .err {
+      color: #ff6b5e;
+      font-size: .9rem;
+      min-height: 1.2em;
+      margin-top: 6px
+    }
+
+    .detail-panel {
+      display: flex;
+      flex-direction: column;
+      width: min(600px, 100%);
+      max-height: 92vh;
+      max-height: min(92dvh, 880px);
+      overflow: hidden;
+      border: 0;
+      border-radius: 20px;
+      padding: 0;
+      background: #161616;
+      color: #f5f5f5;
+      box-shadow: 0 24px 72px rgba(0, 0, 0, .45);
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, .25) transparent
+    }
+
+    #detalleContenido {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 20px 24px 16px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, .25) transparent
+    }
+
+    #detalleContenido::-webkit-scrollbar {
+      width: 8px
+    }
+
+    #detalleContenido::-webkit-scrollbar-track {
+      background: transparent
+    }
+
+    #detalleContenido::-webkit-scrollbar-thumb {
+      border: 2px solid #161616;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .25)
+    }
+
+    #detalleContenido::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 201, 60, .8)
+    }
+
+    .detail-panel .x {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      min-width: 44px;
+      height: 44px;
+      margin: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .12);
+      background: rgba(18, 18, 18, .64);
+      color: #fff;
+      font-size: 1.4rem;
+      backdrop-filter: blur(10px);
+      transition: background-color .18s, transform .18s
+    }
+
+    .detail-panel .x:hover,
+    .detail-panel .x:focus-visible {
+      background: rgba(18, 18, 18, .9);
+      transform: scale(1.04)
+    }
+
+    .detail-emoji {
+      width: 100%;
+      aspect-ratio: 1/1;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      background: #1c1c1e;
+      font-size: 5rem
+    }
+
+    .detail-gallery {
+      margin: 0 auto 16px;
+      max-width: 440px
+    }
+
+    .detail-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1/1;
+      border-radius: 16px;
+      background: #1c1c1e;
+      object-fit: cover
+    }
+
+    .gallery-main {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      touch-action: pan-y
+    }
+
+    .gallery-thumbnails {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 1px 0 3px;
+      overflow-x: auto;
+      scrollbar-width: none
+    }
+
+    .gallery-thumbnails::-webkit-scrollbar {
+      display: none
+    }
+
+    .gallery-thumbnail {
+      flex: 0 0 56px;
+      width: 56px;
+      height: 56px;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      color: #fff;
+      cursor: pointer;
+      opacity: .6;
+      transition: opacity .18s, border-color .18s, transform .18s
+    }
+
+    .gallery-thumbnail:hover {
+      opacity: 1;
+      transform: translateY(-2px)
+    }
+
+    .gallery-thumbnail.active {
+      border: 2px solid #FFC93C;
+      opacity: 1
+    }
+
+    .gallery-thumbnail:focus-visible {
+      outline: 2px solid #FFC93C;
+      outline-offset: 2px
+    }
+
+    .gallery-thumbnail img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      object-fit: cover
+    }
+
+    .gallery-thumbnail span {
+      display: grid;
+      width: 100%;
+      height: 100%;
+      place-items: center;
+      font-size: 1.8rem
+    }
+
+    .gallery-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, .5);
+      color: #fff;
+      font: inherit;
+      font-size: 1.8rem;
+      line-height: 1;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: background-color .18s, transform .18s
+    }
+
+    .gallery-arrow:hover {
+      background: rgba(0, 0, 0, .75)
+    }
+
+    .gallery-arrow.prev {
+      left: 10px
+    }
+
+    .gallery-arrow.next {
+      right: 10px
+    }
+
+    .gallery-count {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, .5);
+      color: #fff;
+      font-size: .75rem;
+      font-weight: 700;
+      backdrop-filter: blur(8px)
+    }
+
+    .detail-name {
+      display: -webkit-box;
+      margin: 0;
+      overflow: hidden;
+      color: #f5f5f5;
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -.02em;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      line-clamp: 2
+    }
+
+    .detail-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px
+    }
+
+    .detail-feature {
+      padding: 5px 9px;
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 999px;
+      background: #1c1c1e;
+      color: #d6d6d6;
+      font-size: 11px;
+      line-height: 1.25
+    }
+
+    .detail-price-block {
+      margin-top: 16px
+    }
+
+    .detail-price-line {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px
+    }
+
+    .detail-current-price {
+      color: #FFC93C;
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1
+    }
+
+    .detail-previous-price {
+      color: #8a8a8a;
+      font-size: 16px;
+      text-decoration: line-through
+    }
+
+    .detail-discount {
+      padding: 4px 7px;
+      border-radius: 999px;
+      background: #FFC93C;
+      color: #000000;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.2
+    }
+
+    .detail-savings {
+      margin: 5px 0 0;
+      color: #4ade80;
+      font-size: 12px;
+      font-weight: 650
+    }
+
+    .detail-trust {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 16px 0
+    }
+
+    .detail-trust-card {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 7px;
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 12px;
+      background: #1c1c1e;
+      color: #dedede;
+      font-size: 11px;
+      line-height: 1.25;
+      text-align: center
+    }
+
+    .detail-trust-card svg {
+      color: #FFC93C;
+      width: 20px;
+      height: 20px
+    }
+
+    .detail-description {
+      margin: 16px 0
+    }
+
+    .detail-section-title {
+      margin: 0 0 6px;
+      color: #f5f5f5;
+      font-size: 13px;
+      font-weight: 700
+    }
+
+    .detail-desc {
+      display: -webkit-box;
+      margin: 0;
+      overflow: hidden;
+      color: #b8b8b8;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      line-clamp: 3
+    }
+
+    .detail-desc.expanded {
+      display: block;
+      overflow: visible
+    }
+
+    .detail-description-toggle {
+      min-height: 44px;
+      padding: 6px 0;
+      border: 0;
+      background: transparent;
+      color: #FFC93C;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer
+    }
+
+    .detail-includes {
+      margin: 16px 0 20px
+    }
+
+    .detail-includes h3 {
+      margin: 0 0 9px;
+      color: #f5f5f5;
+      font-size: 13px;
+      font-weight: 700
+    }
+
+    .detail-includes ul {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none
+    }
+
+    .detail-includes li {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      color: #d6d6d6;
+      font-size: 12px;
+      line-height: 1.4
+    }
+
+    .detail-check {
+      color: #FFC93C;
+      font-weight: 900
+    }
+
+    .detail-buybar {
+      position: sticky;
+      z-index: 2;
+      bottom: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      align-items: center;
+      gap: 12px;
+      flex: 0 0 auto;
+      padding: 12px 24px calc(12px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      background: #121212;
+      box-shadow: 0 -12px 28px rgba(0, 0, 0, .35)
+    }
+
+    .detail-buybar-price {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      gap: 3px
+    }
+
+    .detail-buybar-price strong {
+      overflow: hidden;
+      color: #FFC93C;
+      font-size: 21px;
+      font-weight: 900;
+      line-height: 1.1;
+      text-overflow: ellipsis;
+      white-space: nowrap
+    }
+
+    .detail-buybar-price del {
+      color: #8a8a8a;
+      font-size: 12px
+    }
+
+    .detail-add {
+      width: 100%;
+      min-height: 52px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: #FFC93C;
+      color: #161616;
+      font-weight: 800;
+      transition: transform .18s, background-color .18s, filter .18s
+    }
+
+    .detail-add:active {
+      transform: scale(.97)
+    }
+
+    .detail-add.added {
+      background: #4ade80
+    }
+
+    .detail-add:disabled {
+      cursor: default;
+      filter: none
+    }
+
+    #detail.open .detail-panel {
+      animation: detail-slide-up .18s ease-out both
+    }
+
+    @keyframes detail-slide-up {
+      from {
+        opacity: .75;
+        transform: translateY(18px)
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0)
+      }
+    }
+
+    body.detail-open .whatsapp-help,
+    body.detail-open #cartToast {
+      display: none
+    }
+
+    @media (max-width: 600px) {
+      #detail {
+        align-items: flex-end;
+        padding: 0
+      }
+
+      .detail-panel {
+        width: 100%;
+        max-height: calc(100vh - 8px);
+        max-height: calc(100dvh - 8px);
+        border-radius: 20px 20px 0 0
+      }
+
+      #detalleContenido {
+        padding: 16px 16px 12px
+      }
+
+      .detail-buybar {
+        gap: 10px;
+        padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px))
+      }
+
+      .detail-buybar-price strong {
+        font-size: 19px
+      }
+    }
+
+    #cartToast {
+      position: fixed;
+      z-index: 10001;
+      left: 50%;
+      bottom: calc(112px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      max-width: calc(100vw - 32px);
+      padding: 12px 18px;
+      border: 1px solid rgba(255, 201, 60, .55);
+      border-radius: 14px;
+      background: #2B2D31;
+      color: #D9DADC;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, .35);
+      font-weight: 650;
+      opacity: 0;
+      visibility: hidden;
+      transform: translate(-50%, 12px);
+      transition: opacity .2s, transform .2s, visibility .2s;
+      pointer-events: none
+    }
+
+    #cartToast.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0)
+    }
+
+    #cartToast .toast-icon {
+      color: #FFC93C;
+      font-size: 1.15rem
+    }
+
+    .site-footer {
+      padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      background: linear-gradient(180deg, var(--bg) 0%, #171717 180px);
+      color: var(--text)
+    }
+
+    .footer-main {
+      padding: 30px 16px 26px
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 28px;
+      max-width: 1000px;
+      margin: auto
+    }
+
+    .footer-brand img {
+      display: block;
+      width: 125%;
+      height: 136px;
+      max-width: none;
+      object-fit: cover;
+      object-position: center
+    }
+
+    .footer-brand p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      line-height: 1.5
+    }
+
+    .footer-column h2 {
+      margin: 0 0 14px;
+      color: var(--brand);
+      font-size: 1.05rem;
+      text-align: center
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px
+    }
+
+    .footer-links a {
+      color: inherit;
+      text-align: center;
+      text-decoration: none
+    }
+
+    .footer-links a:hover {
+      color: var(--brand);
+      text-decoration: underline
+    }
+
+    .footer-bottom {
+      padding: 10px 16px;
+      border-top: 1px solid var(--line);
+      background: #171717;
+      color: var(--muted);
+      text-align: center
+    }
+
+    @media (max-width:600px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px
+      }
+
+      .pr {
+        font-size: 1.35rem
+      }
+
+      .logo b {
+        font-size: 1.8rem
+      }
+
+      .logo img {
+        width: 120px;
+        height: 52px;
+        max-width: 38vw
+      }
+
+      .head-actions {
+        gap: 8px
+      }
+
+      .head {
+        min-height: 68px;
+        padding: 8px 16px
+      }
+
+      .logo img {
+        width: 112px;
+        height: 44px
+      }
+
+      .guide-btn {
+        width: 100px;
+        max-width: 100px;
+        padding: 8px;
+        font-size: .75rem
+      }
+
+      .cartbtn {
+        width: 48px;
+        height: 48px
+      }
+
+      .hero {
+        min-height: min(72svh, 620px);
+        margin: 0 0 24px
+      }
+
+      .hero-image {
+        object-position: 58% center
+      }
+
+      .hero-shade {
+        background: linear-gradient(90deg, rgba(10, 10, 10, .82), rgba(10, 10, 10, .32)), linear-gradient(0deg, rgba(10, 10, 10, .3), transparent 60%)
+      }
+
+      .hero-content {
+        padding: 42px 22px
+      }
+
+      .hero h1 {
+        max-width: 12ch;
+        font-size: clamp(2.6rem, 11vw, 3.8rem)
+      }
+
+      .whatsapp-help {
+        right: 12px;
+        bottom: calc(104px + env(safe-area-inset-bottom, 0px));
+        width: 64px;
+        height: 64px
+      }
+
+      .whatsapp-mark {
+        width: 100%;
+        height: 100%
+      }
+
+      .whatsapp-tip {
+        max-width: calc(100vw - 104px);
+        font-size: .8rem;
+        white-space: normal;
+        text-align: center
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px 18px
+      }
+
+      .footer-main {
+        padding: 28px 20px 24px
+      }
+
+      .footer-brand {
+        grid-column: 1 / -1;
+        padding-bottom: 18px;
+        border-bottom: 1px solid var(--line)
+      }
+
+      .footer-brand img {
+        width: 190px;
+        height: 76px;
+        max-width: 100%;
+        margin: auto;
+        object-position: center
+      }
+
+      .footer-brand p {
+        max-width: 32ch;
+        margin: 8px auto 0;
+        text-align: center
+      }
+
+      .footer-column h2 {
+        margin-bottom: 10px;
+        font-size: .95rem;
+        text-align: left
+      }
+
+      .footer-links {
+        align-items: flex-start;
+        gap: 10px
+      }
+
+      .footer-links a {
+        font-size: .9rem;
+        line-height: 1.35;
+        text-align: left
+      }
+
+      .footer-bottom {
+        padding: 12px 88px 12px 16px;
+        font-size: .8rem;
+        line-height: 1.45;
+        text-align: left
+      }
+    }
+
+    @media (hover: none) {
+      .whatsapp-tip {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(0, -50%)
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="wrap" id="inicio">
+    <div class="head">
+      <div class="logo" id="logo"></div>
+      <div class="head-actions">
+        <a class="btn guide-btn" href="guia.html">Datos de la guía</a>
+        <button class="cartbtn" id="cartBtn" aria-label="Ver pedido"><span class="badge" id="badge">0</span></button>
+      </div>
+    </div>
+  </div>
+  <main id="contenido">
+    <section class="hero" aria-labelledby="heroTitle">
+      <img class="hero-image" src="imagenes/optimizadas/full/AirPods Pro sobre escritorio oscuro.jpg" alt="" width="1600" height="900"
+        fetchpriority="high">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-content">
+        <div class="hero-copy">
+          <p class="hero-kicker">Tecnología para tu día a día</p>
+          <h1 id="heroTitle">Tecnología para acompañar <span>tu día.</span></h1>
+          <p class="hero-description">Encuentra accesorios tecnológicos prácticos para disfrutar tu música, cuidar tu tiempo y mantener tus dispositivos listos.</p>
+          <a class="hero-cta" id="heroWhatsapp" href="#">Escríbenos por WhatsApp</a>
+        </div>
+      </div>
+    </section>
+    <div class="wrap">
+      <label class="search"><span class="sr-only">Buscar productos</span><span id="iSearch" aria-hidden="true"></span><input
+          id="buscar" name="q" type="search" autocomplete="off" placeholder="Buscar productos…"></label>
+      <div class="chips" id="cats"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#inicio" aria-label="Volver al inicio">
+            <img src="imagenes/logo4.png" alt="TechCol" width="240" height="136">
+          </a>
+          <p>Conectamos contigo a través de la tecnología.</p>
+        </div>
+        <section class="footer-column" aria-labelledby="footerPolicies">
+          <h2 id="footerPolicies">Nuestras políticas</h2>
+          <nav class="footer-links" aria-label="Políticas y envíos">
+            <a id="footerReturns" href="#">Devoluciones y garantía</a>
+            <a id="footerShipping" href="#">Envíos</a>
+            <a href="guia.html">Datos para la guía</a>
+          </nav>
+        </section>
+        <section class="footer-column" aria-labelledby="footerSupport">
+          <h2 id="footerSupport">Servicio al cliente</h2>
+          <nav class="footer-links" aria-label="Atención al cliente">
+            <a id="footerWhatsapp" href="#">Escríbenos por WhatsApp</a>
+          </nav>
+        </section>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      Copyright © <span id="footerYear"></span> <span id="footerBusiness"></span>. Todos los derechos reservados.
+    </div>
+  </footer>
+
+  <div id="bar"><button id="verCarrito"></button></div>
+
+  <a class="whatsapp-help" id="whatsappHelp" href="#" target="_blank" rel="noopener noreferrer"
+    aria-label="Escríbenos por WhatsApp" aria-describedby="whatsappTip">
+    <span class="whatsapp-tip" id="whatsappTip" role="tooltip">¿Necesitas ayuda? Escríbenos</span>
+    <span class="whatsapp-mark" aria-hidden="true">
+      <img class="whatsapp-icon" src="imagenes/optimizadas/whatssapp.png" alt="" width="64" height="64">
+    </span>
+  </a>
+
+  <div id="sheet">
+    <div class="panel">
+      <div class="top">
+        <h2>Tu pedido</h2><button class="x" id="cerrar" aria-label="Cerrar">×</button>
+      </div>
+      <div id="items"></div>
+      <div class="total"><span>Total</span><span id="total"></span></div>
+      <div class="err" id="err"></div>
+      <button class="btn send" id="enviar" type="button">Enviar pedido por WhatsApp</button>
+    </div>
+  </div>
+
+  <div id="detail" role="dialog" aria-modal="true" aria-labelledby="detailName">
+    <div class="detail-panel">
+      <button class="x" id="cerrarDetalle" aria-label="Cerrar">×</button>
+      <div id="detalleContenido"></div>
+      <div class="detail-buybar" id="detailBuybar"></div>
+    </div>
+  </div>
+  <div id="cartToast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast-icon" aria-hidden="true">✓</span><span id="cartToastMessage"></span>
+  </div>
+
+  <script>
+    /* ============ EDITÁ SOLO ESTA PARTE ============ */
+    const CONFIG = {
+      negocio: "TechCol",
+      logo: "imagenes/logo4.png", // opcional: si tenés el logo en imagen, ponelo así: "imagenes/logo.png"-
+      garantia: "30 días de garantía", // dejalo vacío "" para ocultarlo
+      whatsapp: "573163567378", // código de país + número, sin + ni espacios
+      moneda: "$",
+      productos: [
+        { id: 1, nombre: "Airpods Pro 2 Negros", precio: 85000, categoria: "Airpods", emoji: "🎧", portada: "imagenes/optimizadas/full/airpodsnegros2.jpg", fotos: ["imagenes/optimizadas/full/negros1.jpg", "imagenes/optimizadas/full/negros2.jpg", "imagenes/optimizadas/full/negro3.jpg", "imagenes/optimizadas/full/negros4.jpg"], descripcion: "Audífonos inalámbricos con diseño in-ear en acabado negro. Ofrecen cancelación de ruido, modo transparencia para escuchar tu entorno, sonido envolvente y controles táctiles. Incluyen estuche de carga con cable USB-C y conexión Bluetooth rápida.", caracteristicas: ["Bluetooth", "Cancelación de ruido", "Estuche USB-C"], incluye: ["Forro protector", "Cuerda de seguridad", "Envío gratis a todo Colombia"], recomendado: true },
+        { id: 2, nombre: "Airpods Pro 2 Blancos", precio: 85000, categoria: "Airpods", emoji: "🎧", emojis: ["🎧", "🎶", "✨"], portada: "imagenes/optimizadas/full/airpodspro2.jpg", fotos: ["imagenes/optimizadas/full/airpods2.jpg"], descripcion: "Audífonos inalámbricos in-ear en clásico color blanco. Cuentan con cancelación de ruido, modo transparencia, controles táctiles y sonido envolvente. El estuche de carga te da horas extra de uso y se carga por USB-C.", caracteristicas: ["Bluetooth", "Cancelación de ruido", "Estuche USB-C"], incluye: ["Forro protector", "Cuerda de seguridad", "Envío gratis a todo Colombia"], recomendado: true },
+        { id: 3, nombre: "Airpods Pro 3", precio: 95000, categoria: "Airpods", emoji: "🎧", emojis: ["🎧", "🎼", "🔋"], portada: "imagenes/optimizadas/full/airpodspro3.jpg", fotos: ["imagenes/optimizadas/full/airpodspro3.jpg"], descripcion: "La versión más completa de la línea. Tienen un diseño in-ear ajustado y cómodo con almohadillas intercambiables. Ofrecen cancelación de ruido mejorada, modo transparencia, sonido envolvente y controles táctiles. Vienen con estuche de carga USB-C y conexión Bluetooth estable.", caracteristicas: ["Bluetooth", "Cancelación de ruido", "Estuche USB-C"], incluye: ["Forro protector", "Cuerda de seguridad", "Envío gratis a todo Colombia"], recomendado: true },
+        { id: 4, nombre: "Airpods Series 4", precio: 80000, categoria: "Airpods", emoji: "🎧", emojis: ["🎧", "🎼", "🔋"], portada: "imagenes/optimizadas/full/airpodsseries4.jpg", fotos: ["imagenes/optimizadas/full/Caja de AirPods con garantía destacada.jpg"], descripcion: "Audífonos inalámbricos de diseño abierto, ligeros y cómodos para usar todo el día. Ofrecen buen sonido para música y llamadas, controles táctiles, conexión Bluetooth y estuche de carga compacto con USB-C.", caracteristicas: ["Diseño abierto", "Bluetooth", "Estuche USB-C"], incluye: ["Forro protector", "Cuerda de seguridad", "Envío gratis a todo Colombia"], recomendado: true },
+        { id: 5, nombre: "Airpods Max 1.1", precio: 160000, categoria: "Diademas", emoji: "🎧", emojis: ["🎧", "🎵", "🔊"], fotos: ["imagenes/optimizadas/full/airpodsmax.jpg"], descripcion: "Diadema inalámbrica de diseño over-ear inspirada en una estética premium. Sus almohadillas amplias rodean las orejas para ofrecer una experiencia de escucha cómoda, con controles integrados y conexión Bluetooth para música, videos y llamadas.", recomendado: true },
+        { id: 6, nombre: "Airpods Max Economicos", precio: 90000, categoria: "Diademas", emoji: "🎧", emojis: ["🎧", "🎶", "✨"], fotos: [], descripcion: "Diadema inalámbrica de estilo over-ear, ideal para escuchar música, ver contenido y atender llamadas. Cuenta con almohadillas acolchadas, diseño ajustable y conexión Bluetooth para usarla cómodamente en casa, el estudio o tus desplazamientos.", recomendado: true },
+        { id: 7, nombre: "Cargador MagSafe", precio: 39900, categoria: "Cargadores", emoji: "⚡" },
+        { id: 8, nombre: "Cargador Apple Watch", precio: 29900, categoria: "Cargadores", emoji: "⌚" },
+        { id: 9, nombre: "Cargador iPhone 40W", precio: 49900, categoria: "Cargadores", emoji: "⚡" },
+        { id: 10, nombre: "Cargador iPhone 35W", precio: 39900, categoria: "Cargadores", emoji: "⚡" },
+        { id: 11, nombre: "Cargador magnético 3 en 1", precio: 89900, categoria: "Cargadores", emoji: "⚡" },
+        { id: 12, nombre: "Cabeza de cargador iPhone", precio: 34900, categoria: "Cargadores", emoji: "🔌", fotos: ["imagenes/optimizadas/full/Caja de Cargador Apple USB-C 20W.jpg"] },
+        { id: 13, nombre: "Cable Samsung", precio: 14900, categoria: "Cables", emoji: "🔌" },
+        { id: 14, nombre: "Cable iPhone Lightning", precio: 19900, categoria: "Cables", emoji: "🔌" },
+        { id: 15, nombre: "Cable iPhone tipo C", precio: 22900, categoria: "Cables", emoji: "🔌", fotos: ["imagenes/optimizadas/full/Caja de Cable USB-C en Mano.jpg"] },
+        { id: 16, nombre: "AirPods con cable originales", precio: 24900, categoria: "Airpods", emoji: "🎧" },
+        { id: 17, nombre: "AirPods con cable tipo C", precio: 29900, categoria: "Airpods", emoji: "🎧" },
+        { id: 18, nombre: "Redmi Buds 4 Lite", precio: 69900, categoria: "Audífonos", emoji: "🎧", fotos: ["imagenes/optimizadas/full/redmi_buds_4_lite.jpg"] },
+        { id: 19, nombre: "Audífonos Clip On Ear", precio: 59900, precioAnterior: 79900, categoria: "Audífonos", emoji: "🎧", descripcion: "Audífonos de formato abierto tipo clip, diseñados para sujetarse cómodamente alrededor de la oreja sin introducir una almohadilla en el canal auditivo. Son una alternativa práctica para escuchar audio mientras mantienes mayor contacto con el entorno.", caracteristicas: ["Diseño abierto tipo clip", "Ajuste alrededor de la oreja", "Conexión inalámbrica", "Formato ligero"], incluye: ["Par de audífonos", "Estuche o cable según presentación"] },
+        { id: 20, nombre: "Micrófono de solapa K9", precio: 59900, precioAnterior: 79900, categoria: "Micrófonos", emoji: "🎙️", fotos: ["imagenes/optimizadas/full/microfonok9.jpg"], descripcion: "Micrófono inalámbrico de solapa pensado para grabar videos, entrevistas, clases y transmisiones desde el celular. Su formato compacto se sujeta a la ropa y permite captar la voz sin tener que sostener el teléfono durante la grabación.", caracteristicas: ["Transmisión inalámbrica", "Diseño compacto con clip", "Receptor para celular", "Uso para videos y entrevistas"], incluye: ["Micrófono y receptor", "Accesorios según versión"] },
+        { id: 21, nombre: "Micrófono de solapa 2403", precio: 89900, precioAnterior: 109900, categoria: "Micrófonos", emoji: "🎙️", fotos: ["imagenes/optimizadas/full/microfono 3.jpg"], descripcion: "Micrófono de solapa inalámbrico para creadores de contenido, entrevistas y grabaciones móviles. Su diseño permite sujetarlo a la ropa y mantener una distancia cómoda del teléfono mientras registras la voz.", caracteristicas: ["Conexión inalámbrica", "Formato de solapa", "Receptor para dispositivo compatible", "Práctico para grabación móvil"], incluye: ["Micrófono", "Receptor y accesorios según presentación"] },
+        { id: 22, nombre: "Micrófono de solapa SX-30", precio: 119900, precioAnterior: 149900, categoria: "Micrófonos", emoji: "🎙️", fotos: ["imagenes/optimizadas/full/microfono4.jpg"], descripcion: "Sistema de micrófono de solapa inalámbrico orientado a grabaciones de contenido, entrevistas y transmisiones. Permite registrar la voz con libertad de movimiento y mantener el micrófono cerca de quien habla.", caracteristicas: ["Sistema inalámbrico", "Micrófono de solapa", "Receptor para celular compatible", "Uso para contenido y entrevistas"], incluye: ["Micrófono", "Receptor", "Accesorios según presentación"] },
+        { id: 23, nombre: "Micrófono de solapa QYY-66", precio: 79900, precioAnterior: 99900, categoria: "Micrófonos", emoji: "🎙️", fotos: ["imagenes/optimizadas/full/microfono 2.jpg"], descripcion: "Micrófono inalámbrico de solapa para mejorar la captura de voz en videos, entrevistas, clases y transmisiones. Su tamaño compacto facilita llevarlo y sujetarlo a la ropa durante grabaciones dentro o fuera de casa.", caracteristicas: ["Conexión inalámbrica", "Diseño compacto", "Clip de sujeción", "Para grabación de voz"], incluye: ["Micrófono", "Receptor y accesorios según presentación"] },
+        { id: 24, nombre: "Intercomunicador W10", precio: 119900, precioAnterior: 149900, categoria: "Intercomunicadores", emoji: "📡", descripcion: "Intercomunicador Bluetooth para casco de motocicleta. Permite conectar el celular para escuchar indicaciones de navegación, música y atender llamadas mientras conduces, con micrófono y parlantes instalados en el casco.", caracteristicas: ["Conexión Bluetooth", "Comunicación manos libres", "Audio para casco", "Micrófono integrado"], incluye: ["Unidad intercomunicadora", "Parlantes y micrófono", "Accesorios de montaje según presentación"] },
+        { id: 25, nombre: "Intercomunicador doble Y12 Pro", precio: 179900, precioAnterior: 219900, categoria: "Intercomunicadores", emoji: "📡", descripcion: "Sistema intercomunicador para casco que permite mantener comunicación entre dos usuarios compatibles, además de conectar el celular para llamadas, música y navegación. Está pensado para acompañar recorridos en motocicleta con comunicación manos libres.", caracteristicas: ["Intercomunicación doble", "Bluetooth 5.4 según versión", "Comunicación entre cascos", "Audio y llamadas", "Resistencia al agua según versión"], incluye: ["Unidades y accesorios de instalación según presentación"] },
+        { id: 26, nombre: "Diadema JBL Pure Bass", precio: 69900, precioAnterior: 89900, categoria: "Diademas", emoji: "🎧", descripcion: "Diadema inalámbrica de diseño acolchado para escuchar música, ver videos y atender llamadas. Su presentación destaca un sonido con énfasis en los bajos, ideal para quienes disfrutan géneros musicales con graves marcados.", caracteristicas: ["Conexión Bluetooth", "Sonido con bajos destacados", "Almohadillas acolchadas", "Diseño ajustable"], incluye: ["Diadema", "Cable de carga según presentación"] },
+        { id: 27, nombre: "Diadema Osea", precio: 59900, precioAnterior: 79900, categoria: "Diademas", emoji: "🎧", descripcion: "Audífonos de diseño abierto tipo oído libre, pensados para escuchar contenido sin cubrir completamente la oreja. Su formato ligero permite mantener mayor percepción de los sonidos del entorno durante caminatas, actividades y uso cotidiano.", caracteristicas: ["Diseño de oído abierto", "Formato ligero", "Conexión inalámbrica", "Ajuste alrededor de la oreja"], incluye: ["Audífonos", "Cable de carga según presentación"] },
+        { id: 28, nombre: "Diadema Osea económica", precio: 49900, precioAnterior: 64900, categoria: "Diademas", emoji: "🎧", descripcion: "Alternativa de audífonos de oído abierto para quienes buscan comodidad y libertad al escuchar música o atender llamadas. Su formato permite mantener el oído menos aislado del ambiente y resulta práctico para el uso diario.", caracteristicas: ["Diseño abierto", "Formato liviano", "Conexión inalámbrica", "Uso diario"], incluye: ["Audífonos", "Accesorios según presentación"] },
+        { id: 29, nombre: "Smartwatch HK10 Pro Max", precio: 199900, precioAnterior: 239900, categoria: "Smartwatches", emoji: "⌚", descripcion: "Reloj inteligente de pantalla amplia y diseño moderno, compatible con teléfonos Android y iPhone mediante su aplicación de conexión. Permite consultar notificaciones, gestionar llamadas Bluetooth y acceder a funciones de actividad y seguimiento diario.", caracteristicas: ["Pantalla amplia", "Llamadas Bluetooth", "Notificaciones del celular", "Funciones de actividad", "Carátulas personalizables"], incluye: ["Smartwatch", "Cable de carga magnético", "Correa y accesorios según presentación"] },
+        { id: 30, nombre: "Smartwatch HK10 Mini", precio: 149900, precioAnterior: 179900, categoria: "Smartwatches", emoji: "⌚", descripcion: "Reloj inteligente compacto para acompañar tu rutina. Al conectarlo al celular permite consultar notificaciones y utilizar funciones prácticas de actividad, hora y seguimiento diario desde la muñeca.", caracteristicas: ["Conexión Bluetooth", "Notificaciones", "Funciones de actividad", "Carátulas personalizables", "Carga magnética según versión"], incluye: ["Smartwatch", "Cable de carga", "Correa según presentación"] },
+        { id: 31, nombre: "Power bank iPhone", precio: 69900, precioAnterior: 89900, categoria: "Baterías portátiles", emoji: "🔋", descripcion: "Batería portátil compacta diseñada para recargar el iPhone cuando estás fuera de casa. Su formato se acopla al teléfono compatible y permite recuperar energía sin depender de un tomacorriente.", caracteristicas: ["Batería portátil", "Diseño compacto", "Conexión magnética o directa según versión", "Para equipos compatibles"], incluye: ["Batería portátil", "Cable o accesorios según presentación"] },
+        { id: 32, nombre: "Aro de luz 26 cm", precio: 59900, precioAnterior: 74900, categoria: "Aros de luz", emoji: "💡", descripcion: "Aro de iluminación LED RGB de 26 cm para mejorar la luz en fotografías, videollamadas, transmisiones y creación de contenido. Su formato permite iluminar el rostro y crear diferentes ambientes de color.", caracteristicas: ["Diámetro de 26 cm", "Iluminación LED RGB", "Varios tonos de luz", "Para fotos y video"], incluye: ["Aro de luz", "Cable o soporte según presentación"] },
+        { id: 33, nombre: "Aro de luz 33 cm", precio: 74900, precioAnterior: 89900, categoria: "Aros de luz", emoji: "💡", descripcion: "Aro de luz LED RGB de 33 cm, ideal para iluminar grabaciones, fotografías, transmisiones y videollamadas. Su tamaño ofrece una superficie de iluminación mayor para crear una luz más uniforme sobre el rostro o el espacio de trabajo.", caracteristicas: ["Diámetro de 33 cm", "Iluminación LED RGB", "Modos de color", "Para fotografía y video"], incluye: ["Aro de luz", "Cable o soporte según presentación"] },
+        { id: 34, nombre: "Aro de luz 43 cm", precio: 149900, precioAnterior: 179900, categoria: "Aros de luz", emoji: "💡", descripcion: "Aro de iluminación LED RGB de gran tamaño, pensado para fotografía, maquillaje y creación de contenido. Ofrece una fuente de luz amplia para iluminar de manera más uniforme y crear distintos ambientes de color.", caracteristicas: ["Tamaño aproximado de 45 cm", "Iluminación LED RGB", "Modos de color", "Para fotografía y video"], incluye: ["Aro de luz", "Soporte y accesorios según presentación"] },
+        { id: 35, nombre: "Aro de luz 56 cm", precio: 199900, precioAnterior: 239900, categoria: "Aros de luz", emoji: "💡", descripcion: "Aro de luz LED RGB de 56 cm para sets de fotografía, maquillaje, transmisiones y producción de contenido. Su diámetro amplio ayuda a distribuir la iluminación sobre el sujeto y el espacio de grabación.", caracteristicas: ["Diámetro de 56 cm", "Iluminación LED RGB", "Modos de color", "Para fotografía y video"], incluye: ["Aro de luz", "Soporte y accesorios según presentación"] },
+        { id: 36, nombre: "Termo Stanley 40 onzas", precio: 89900, precioAnterior: 109900, categoria: "Termos", emoji: "🥤", descripcion: "Termo de gran capacidad con asa lateral y tapa para acompañarte durante el día. Su formato está pensado para transportar bebidas y facilitar el consumo en casa, el trabajo, el estudio o tus recorridos.", caracteristicas: ["Capacidad de 40 oz", "Asa de transporte", "Tapa con abertura para beber", "Diseño reutilizable"], incluye: ["Termo", "Tapa", "Pitillo según presentación"] },
+        { id: 37, nombre: "Termo Stanley 40 onzas antiderrame", precio: 99900, precioAnterior: 119900, categoria: "Termos", emoji: "🥤", descripcion: "Termo de 40 onzas con tapa de cierre antiderrame para transportar bebidas con mayor tranquilidad. Su asa facilita llevarlo y su capacidad amplia es práctica para jornadas largas, viajes y actividades cotidianas.", caracteristicas: ["Capacidad de 40 oz", "Tapa antiderrame", "Asa de transporte", "Diseño reutilizable"], incluye: ["Termo", "Tapa antiderrame", "Accesorios según presentación"] },
+        { id: 38, nombre: "Termo Stanley 30 onzas", precio: 79900, precioAnterior: 99900, categoria: "Termos", emoji: "🥤", descripcion: "Termo de 30 onzas en un tamaño práctico para llevar bebidas durante el día. Su diseño con asa y tapa facilita transportarlo en desplazamientos, en el trabajo o durante actividades al aire libre.", caracteristicas: ["Capacidad de 30 oz", "Asa de transporte", "Tapa para beber", "Diseño reutilizable"], incluye: ["Termo", "Tapa", "Pitillo según presentación"] },
+        { id: 39, nombre: "Apple Pencil", precio: 129900, precioAnterior: 159900, categoria: "Accesorios", emoji: "✏️", descripcion: "Lápiz digital para escribir, dibujar, tomar apuntes y realizar anotaciones sobre pantallas táctiles compatibles. Su formato ligero permite trabajar con mayor precisión que usando los dedos. Verifica la compatibilidad con el modelo de iPad antes de comprar.", caracteristicas: ["Escritura y dibujo digital", "Punta de precisión", "Diseño ligero", "Compatibilidad según modelo"], incluye: ["Lápiz digital", "Accesorios de carga según presentación"] }
+      ]
+    };
+    /* ================================================ */
+
+    const PRODUCT_DATA_TO_ADD = {
+      1: { precioAntes: 120000 },
+      2: { precioAntes: 120000 },
+      3: { precioAntes: 119000 },
+      4: { precioAntes: 99000 },
+      5: {
+        precioAntes: 199000,
+        caracteristicas: ["Diseño over-ear", "Bluetooth", "Almohadillas acolchadas", "Controles integrados"],
+        incluye: ["Diadema", "Cable o accesorios según presentación"]
+      },
+      6: {
+        precioAntes: 159000,
+        caracteristicas: ["Diseño over-ear", "Bluetooth", "Almohadillas acolchadas", "Diadema ajustable"]
+      },
+      7: {
+        precioAntes: 49900,
+        descripcion: "Base de carga inalámbrica magnética diseñada para facilitar la conexión del teléfono compatible. Se acopla mediante imanes a equipos compatibles con carga magnética y permite cargar sin conectar un cable directamente al dispositivo.",
+        caracteristicas: ["Carga inalámbrica", "Acople magnético", "Diseño compacto", "Compatible con equipos habilitados para carga inalámbrica magnética"],
+        incluye: ["Base de carga", "Cable según presentación"]
+      },
+      8: {
+        precioAntes: 39900,
+        descripcion: "Cargador magnético para Apple Watch compatible. Su superficie permite ubicar el reloj para iniciar la carga de forma sencilla, sin necesidad de conectar un puerto directamente al dispositivo.",
+        caracteristicas: ["Carga magnética", "Diseño portátil", "Conexión USB"],
+        incluye: ["Cargador magnético"]
+      },
+      9: {
+        precioAntes: 59900,
+        descripcion: "Adaptador de corriente de hasta 40W con salida USB-C, pensado para cargar dispositivos compatibles de forma rápida y práctica. Su formato compacto facilita llevarlo en el bolso o utilizarlo en casa y la oficina.",
+        caracteristicas: ["Potencia anunciada de 40W", "Puerto USB-C", "Carga rápida en equipos compatibles", "Diseño compacto"],
+        incluye: ["Adaptador de corriente", "Cable USB-C según presentación"]
+      },
+      10: {
+        precioAntes: 49900,
+        descripcion: "Adaptador de corriente de 35W para cargar dispositivos compatibles mediante conexión USB-C. Una alternativa práctica para el uso diario, con formato compacto y potencia adecuada para equipos que admiten carga rápida.",
+        caracteristicas: ["Potencia anunciada de 35W", "Conexión USB-C", "Carga rápida en equipos compatibles"],
+        incluye: ["Adaptador", "Cable según presentación"]
+      },
+      11: {
+        precioAntes: 109900,
+        descripcion: "Estación de carga magnética 3 en 1 que permite organizar la carga de varios dispositivos compatibles en un solo accesorio. Su diseño ayuda a mantener el escritorio o la mesa de noche más ordenados y reduce la cantidad de cargadores separados.",
+        caracteristicas: ["Diseño 3 en 1", "Carga inalámbrica", "Acople magnético", "Formato plegable o compacto según presentación"],
+        incluye: ["Base de carga", "Cable de alimentación"]
+      },
+      12: {
+        precioAntes: 44900,
+        descripcion: "Adaptador de corriente USB-C para cargar iPhone y otros dispositivos compatibles. Su tamaño compacto lo hace práctico para llevarlo a cualquier lugar y utilizarlo con un cable USB-C adecuado para tu equipo.",
+        caracteristicas: ["Salida USB-C", "Diseño compacto", "Compatible con cables USB-C", "Carga rápida en dispositivos compatibles"],
+        incluye: ["Cabeza de cargador"]
+      },
+      13: {
+        precioAntes: 19900,
+        descripcion: "Cable de carga para dispositivos Samsung compatibles. Es práctico para conectar el teléfono a un adaptador de corriente o a un puerto USB y realizar la carga diaria.",
+        caracteristicas: ["Conexión USB", "Para carga de dispositivos compatibles", "Diseño flexible"],
+        incluye: ["Cable de carga"]
+      },
+      14: {
+        precioAntes: 24900,
+        descripcion: "Cable con conector Lightning para cargar y conectar dispositivos Apple compatibles. Ideal para utilizar con un adaptador USB adecuado o con el puerto de un computador.",
+        caracteristicas: ["Conector Lightning", "Carga de dispositivos compatibles", "Diseño práctico"],
+        incluye: ["Cable Lightning"]
+      },
+      15: {
+        precioAntes: 29900,
+        descripcion: "Cable USB-C para cargar dispositivos compatibles y conectarlos a adaptadores o computadores con este puerto. Una opción versátil para equipos actuales que utilizan conexión tipo C.",
+        caracteristicas: ["Conectores USB-C", "Carga de dispositivos compatibles", "Diseño flexible"],
+        incluye: ["Cable USB-C"]
+      },
+      16: {
+        precioAntes: 29900,
+        descripcion: "Audífonos alámbricos con diseño clásico, pensados para escuchar música y atender llamadas sin depender de una conexión Bluetooth. Se conectan directamente al puerto compatible del dispositivo.",
+        caracteristicas: ["Conexión por cable", "Micrófono integrado", "Control de reproducción y llamadas", "Diseño ligero"],
+        incluye: ["Audífonos con cable"]
+      },
+      17: {
+        precioAntes: 39900,
+        descripcion: "Audífonos alámbricos con conector USB-C para dispositivos compatibles. Permiten escuchar música y atender llamadas con conexión directa, sin emparejamiento ni recarga de batería.",
+        caracteristicas: ["Conector USB-C", "Micrófono integrado", "Control de reproducción y llamadas", "Conexión directa"],
+        incluye: ["Audífonos con cable USB-C"]
+      },
+      18: {
+        precioAntes: 89900,
+        descripcion: "Audífonos Bluetooth ligeros con diseño semi-in-ear y estuche de carga USB-C. Incorporan controles táctiles, modo de baja latencia y reducción de ruido mediante inteligencia artificial para llamadas. Su batería ofrece hasta 5 horas de reproducción por carga y hasta 20 horas con el estuche, según las condiciones de uso.",
+        caracteristicas: ["Bluetooth 5.3", "Drivers de 12 mm", "Hasta 20 horas con estuche", "Controles táctiles", "Resistencia IP54"],
+        incluye: ["Par de audífonos", "Estuche de carga", "Cable de carga según presentación"]
+      }
+    };
+
+    CONFIG.productos.forEach(product => {
+      const additions = PRODUCT_DATA_TO_ADD[product.id];
+      if (!additions) return;
+      if (product.precioAnterior == null) product.precioAnterior = additions.precioAntes;
+      if ((!product.descripcion || !product.descripcion.trim()) && additions.descripcion) {
+        product.descripcion = additions.descripcion;
+      }
+      if ((!Array.isArray(product.caracteristicas) || !product.caracteristicas.length) && additions.caracteristicas) {
+        product.caracteristicas = additions.caracteristicas;
+      }
+      if ((!Array.isArray(product.incluye) || !product.incluye.length) && additions.incluye) {
+        product.incluye = additions.incluye;
+      }
+    });
+
+    const $ = id => document.getElementById(id);
+    let cart = {}, cat = "Recomendados";
+    let cartToastTimer, detailAddTimer = null;
+    let detailPhotos = [], detailEmojis = [], detailSlideIndex = 0, detailProductName = "";
+    let gallerySwipeStart = null;
+    let categorySwipe = null, suppressCategoryClick = false;
+    try { cart = JSON.parse(localStorage.getItem("cart") || "{}"); } catch (e) { }
+
+    const money = n => CONFIG.moneda + new Intl.NumberFormat("es-CO", {
+      maximumFractionDigits: 0
+    }).format(n);
+    const save = () => { try { localStorage.setItem("cart", JSON.stringify(cart)); } catch (e) { } };
+    const lines = () => CONFIG.productos.filter(p => cart[p.id]).map(p => ({ p, q: cart[p.id] }));
+    const total = () => lines().reduce((s, l) => s + l.p.precio * l.q, 0);
+    const count = () => lines().reduce((s, l) => s + l.q, 0);
+    const productPhotos = p => (Array.isArray(p.fotos) ? p.fotos : p.foto ? [p.foto] : []).filter(Boolean).slice(0, 4);
+    const productPreview = p => p.portada || productPhotos(p)[0];
+    const optimizedImageVariant = (src, variant) => src && src.startsWith("imagenes/optimizadas/full/")
+      ? src.replace("imagenes/optimizadas/full/", `imagenes/optimizadas/${variant}/`)
+      : src;
+    const productCardPreview = p => optimizedImageVariant(productPreview(p), "cards");
+    const productCardThumbnail = p => optimizedImageVariant(productPreview(p), "thumbs");
+    let cardObserver = null;
+
+    function observeProductCards() {
+      if (!cardObserver) return;
+      $("grid").querySelectorAll(".p:not(.is-visible)").forEach(card => cardObserver.observe(card));
+    }
+
+    function initProductCardAnimations() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+        !("IntersectionObserver" in window)) return;
+
+      document.documentElement.classList.add("scroll-motion");
+      cardObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          cardObserver.unobserve(entry.target);
+        });
+      }, { threshold: .08, rootMargin: "0px 0px -8% 0px" });
+      observeProductCards();
+    }
+
+    const I = {
+      cart: '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h2.2l2.2 11h10.2l2-8H6.4"/><circle cx="9.5" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>',
+      search: '<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
+      shield: '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.6-8 9-4.8-1.4-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>',
+      truck: '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h11v12H3zM14 10h4l3 3v5h-7z"/><circle cx="7.5" cy="18" r="1.5"/><circle cx="17.5" cy="18" r="1.5"/></svg>',
+      gift: '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10h18v11H3zM2 7h20v3H2zM12 7v14M12 7H8.5a2.5 2.5 0 1 1 2.5-2.5V7M12 7h3.5A2.5 2.5 0 1 0 13 4.5V7"/></svg>',
+      check: '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>',
+      next: '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>'
+    };
+    // Íconos de categorías (la clave va en minúscula)
+    const CI = {
+      recomendados: '<svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg>',
+      todos: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
+      airpods: '<svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="3.5"/><path d="M9.5 9.5V19M17 3.5a3.5 3.5 0 1 1 0 7a3.5 3.5 0 0 1 0-7M14.5 9.5V19"/></svg>',
+      diademas: '<svg viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg>',
+      cargadores: '<svg viewBox="0 0 24 24"><path d="M13 2l-8 12h6l-1 8 8-12h-6z"/></svg>',
+      cables: '<svg viewBox="0 0 24 24"><path d="M9 3v4a3 3 0 0 0 3 3h2a3 3 0 0 1 3 3v4"/><path d="M7 3h4M15 17h4"/></svg>',
+      audifonos: '<svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="12" width="4" height="7" rx="2"/><rect x="17" y="12" width="4" height="7" rx="2"/></svg>',
+      microfonos: '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7"/></svg>',
+      intercomunicadores: '<svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 0 1 14 0M8 12a4 4 0 0 1 8 0"/><circle cx="12" cy="12" r="1"/><path d="M12 14v7M9 21h6"/></svg>',
+      smartwatches: '<svg viewBox="0 0 24 24"><rect x="7" y="6" width="10" height="12" rx="3"/><path d="M9 6V3h6v3M9 18v3h6v-3"/><circle cx="12" cy="12" r="2.5"/></svg>',
+      bateriasportatiles: '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="16" height="12" rx="2"/><path d="M19 10h2v4h-2M10 9l-3 4h4l-1 3"/></svg>',
+      arosdeluz: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 20v2M5.5 5.5l-1.5-1.5M18.5 5.5l1.5-1.5"/></svg>',
+      termos: '<svg viewBox="0 0 24 24"><path d="M8 3h8v3H8zM7 6h10l1 3-2 12H8L6 9z"/><path d="M9 10h6"/></svg>',
+      accesorios: '<svg viewBox="0 0 24 24"><path d="M7 21l3-7 7-7 3-3-2-2-3 3-7 7zM10 14l-3 3M16 7l3 3"/></svg>'
+    };
+
+    function categoryIcon(category) {
+      const key = category
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, "");
+      return CI[key] || "";
+    }
+
+    document.title = CONFIG.negocio;
+    const m = CONFIG.negocio.match(/^(.+?)([A-Z][a-z]*)$/);
+    $("logo").innerHTML = CONFIG.logo
+      ? `<img src="${CONFIG.logo}" alt="${CONFIG.negocio}" width="190" height="76">`
+      : `<b>${m ? m[1] + "<i>" + m[2] + "</i>" : CONFIG.negocio}</b><span class="bars"><span></span><span></span><span></span></span>`;
+    $("whatsappHelp").href = `https://wa.me/${CONFIG.whatsapp}`;
+    const whatsappUrl = `https://wa.me/${CONFIG.whatsapp}`;
+    $("heroWhatsapp").href = whatsappUrl;
+    $("footerWhatsapp").href = whatsappUrl;
+    $("footerReturns").href = `${whatsappUrl}?text=${encodeURIComponent("Hola, quisiera conocer la política de devoluciones y garantía.")}`;
+    $("footerShipping").href = `${whatsappUrl}?text=${encodeURIComponent("Hola, quisiera información sobre los envíos.")}`;
+    $("footerYear").textContent = new Date().getFullYear();
+    $("footerBusiness").textContent = CONFIG.negocio;
+    $("iSearch").innerHTML = I.search;
+    $("cartBtn").insertAdjacentHTML("afterbegin", I.cart);
+
+    function drawCats() {
+      const cats = ["Recomendados", "Todos", ...new Set(CONFIG.productos.map(p => p.categoria))];
+      $("cats").innerHTML = "";
+      cats.forEach(c => {
+        const b = document.createElement("button");
+        b.className = "chip" + (c === cat ? " on" : "");
+        b.innerHTML = categoryIcon(c).replace("<svg ", '<svg aria-hidden="true" ') + c;
+        b.setAttribute("aria-pressed", c === cat ? "true" : "false");
+        b.onclick = () => { cat = c; drawCats(); drawGrid(); };
+        $("cats").appendChild(b);
+      });
+    }
+
+    function startCategorySwipe(event) {
+      if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
+      categorySwipe = {
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        startY: event.clientY,
+        startScrollLeft: $("cats").scrollLeft,
+        moved: false
+      };
+      document.addEventListener("pointermove", moveCategorySwipe);
+      document.addEventListener("pointerup", endCategorySwipe);
+      document.addEventListener("pointercancel", cancelCategorySwipe);
+    }
+
+    function moveCategorySwipe(event) {
+      const swipe = categorySwipe;
+      if (!swipe || swipe.pointerId !== event.pointerId) return;
+
+      const deltaX = event.clientX - swipe.startX;
+      const deltaY = event.clientY - swipe.startY;
+      if (!swipe.moved) {
+        if (Math.abs(deltaX) < 6 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
+        swipe.moved = true;
+        $("cats").classList.add("is-dragging");
+      }
+
+      $("cats").scrollLeft = swipe.startScrollLeft - deltaX;
+      if (event.cancelable) event.preventDefault();
+    }
+
+    function endCategorySwipe(event) {
+      const swipe = categorySwipe;
+      if (!swipe || swipe.pointerId !== event.pointerId) return;
+      document.removeEventListener("pointermove", moveCategorySwipe);
+      document.removeEventListener("pointerup", endCategorySwipe);
+      document.removeEventListener("pointercancel", cancelCategorySwipe);
+      $("cats").classList.remove("is-dragging");
+      categorySwipe = null;
+
+      if (swipe.moved) {
+        suppressCategoryClick = true;
+        setTimeout(() => { suppressCategoryClick = false; }, 0);
+      }
+    }
+
+    function cancelCategorySwipe(event) {
+      if (!categorySwipe || categorySwipe.pointerId !== event.pointerId) return;
+      document.removeEventListener("pointermove", moveCategorySwipe);
+      document.removeEventListener("pointerup", endCategorySwipe);
+      document.removeEventListener("pointercancel", cancelCategorySwipe);
+      $("cats").classList.remove("is-dragging");
+      categorySwipe = null;
+    }
+
+    $("cats").addEventListener("pointerdown", startCategorySwipe);
+    $("cats").addEventListener("click", event => {
+      if (!suppressCategoryClick) return;
+      event.preventDefault();
+      event.stopPropagation();
+    }, true);
+
+    function drawGrid() {
+      const q = $("buscar").value.trim().toLowerCase();
+      const list = CONFIG.productos.filter(p => {
+        const matchesCategory = cat === "Recomendados" ? p.recomendado : cat === "Todos" || p.categoria === cat;
+        const matchesQuery = p.nombre.toLowerCase().includes(q);
+        return matchesQuery && (q !== "" || matchesCategory);
+      });
+      $("grid").innerHTML = list.length ? list.map(p => `
+    <article class="p">
+      <button class="product-open" type="button" aria-label="Ver detalles de ${p.nombre}" onclick="openDetail(${p.id})">
+        <div class="pic">${productPreview(p) ? `<img src="${productCardPreview(p)}" srcset="${encodeURI(productCardThumbnail(p))} 1x, ${encodeURI(productCardPreview(p))} 2x" alt="${p.nombre}" width="400" height="360" loading="lazy" decoding="async">` : p.emoji}</div>
+        <span class="name">${p.nombre}</span>
+      </button>
+      <div class="info">
+        <div class="pr">${money(p.precio)}</div>
+        ${CONFIG.garantia ? `<div class="gar">${I.shield}${CONFIG.garantia}</div>` : ""}
+        <button class="btn" onclick="add(${p.id},1)">${I.cart}Agregar</button>
+      </div>
+    </article>`).join("") : `<div class="empty">No encontramos productos con esa búsqueda.</div>`;
+      observeProductCards();
+    }
+
+    function openDetail(id) {
+      const p = CONFIG.productos.find(x => x.id === id);
+      if (!p) return;
+      detailPhotos = productPhotos(p);
+      detailEmojis = Array.isArray(p.emojis) && p.emojis.length ? p.emojis : [p.emoji || "📦"];
+      detailSlideIndex = 0;
+      detailProductName = p.nombre;
+      const features = Array.isArray(p.caracteristicas)
+        ? p.caracteristicas.filter(feature => typeof feature === "string" && feature.trim()).slice(0, 3)
+        : [];
+      const includedItems = Array.isArray(p.incluye)
+        ? p.incluye.filter(item => typeof item === "string" && item.trim())
+        : [];
+      const freeItems = includedItems.filter(item => !/(env[ií]o|garant[ií]a)/i.test(item));
+      const hasFreeShipping = includedItems.some(item => /env[ií]o gratis/i.test(item));
+      const hasWarranty = typeof CONFIG.garantia === "string" && CONFIG.garantia.trim();
+      const trustItems = [];
+      if (hasWarranty) trustItems.push({ icon: I.shield, text: CONFIG.garantia });
+      if (hasFreeShipping) trustItems.push({ icon: I.truck, text: "Envío gratis a toda Colombia" });
+      if (freeItems.length) {
+        const hasCover = freeItems.some(item => /forro/i.test(item));
+        const hasLanyard = freeItems.some(item => /cuerda/i.test(item));
+        const giftText = hasCover && hasLanyard
+          ? "Forro y cuerda incluidos"
+          : `${freeItems.slice(0, 2).join(" y ")} incluidos`;
+        trustItems.push({ icon: I.gift, text: giftText });
+      }
+      const currentPrice = Number(p.precio);
+      const previousPrice = Number(p.precioAnterior);
+      const hasCurrentPrice = Number.isFinite(currentPrice) && currentPrice > 0;
+      const hasDiscount = hasCurrentPrice && Number.isFinite(previousPrice) && previousPrice > currentPrice;
+      const savings = hasDiscount ? previousPrice - currentPrice : 0;
+      const discountPercent = hasDiscount ? Math.round((savings / previousPrice) * 100) : 0;
+      const description = typeof p.descripcion === "string" ? p.descripcion.trim() : "";
+      $("detalleContenido").innerHTML = `
+    <div class="detail-gallery" id="detailGallery"></div>
+    <header class="detail-header">
+      <h2 class="detail-name" id="detailName">${p.nombre}</h2>
+      ${features.length ? `<div class="detail-features" aria-label="Características">${features.map(feature => `<span class="detail-feature">${feature}</span>`).join("")}</div>` : ""}
+    </header>
+    ${hasCurrentPrice ? `
+      <div class="detail-price-block">
+        <div class="detail-price-line">
+          <strong class="detail-current-price">${money(currentPrice)}</strong>
+          ${hasDiscount ? `<del class="detail-previous-price">${money(previousPrice)}</del><span class="detail-discount">-${discountPercent}%</span>` : ""}
+        </div>
+        ${hasDiscount ? `<p class="detail-savings">Ahorras ${money(savings)}</p>` : ""}
+      </div>` : ""}
+    ${trustItems.length ? `<div class="detail-trust" aria-label="Beneficios">${trustItems.slice(0, 3).map(item => `<div class="detail-trust-card"><span aria-hidden="true">${item.icon}</span><span>${item.text}</span></div>`).join("")}</div>` : ""}
+    ${description ? `
+      <section class="detail-description" aria-labelledby="detailDescriptionTitle">
+        <h3 class="detail-section-title" id="detailDescriptionTitle">Descripción</h3>
+        <p class="detail-desc" id="detailDescriptionText">${description}</p>
+        <button class="detail-description-toggle" id="detailDescriptionToggle" type="button" aria-expanded="false" onclick="toggleDetailDescription()">Ver más</button>
+      </section>` : ""}
+    ${freeItems.length ? `
+      <section class="detail-includes" aria-labelledby="detailIncludesTitle">
+        <h3 id="detailIncludesTitle">Incluye gratis</h3>
+        <ul>${freeItems.map(item => `<li><span class="detail-check" aria-hidden="true">${I.check}</span><span>${item}</span></li>`).join("")}</ul>
+      </section>` : ""}`;
+      $("detailBuybar").innerHTML = `
+        <div class="detail-buybar-price">
+          ${hasCurrentPrice ? `<strong>${money(currentPrice)}</strong>` : ""}
+          ${hasDiscount ? `<del>${money(previousPrice)}</del>` : ""}
+        </div>
+        <button class="btn detail-add" id="detailAdd" type="button" onclick="addFromDetail(${p.id})">
+          ${I.cart}<span>Agregar al pedido</span>
+        </button>`;
+      $("detalleContenido").scrollTop = 0;
+      renderDetailGallery();
+      $("detail").classList.add("open");
+      document.body.classList.add("detail-open");
+      document.body.style.overflow = "hidden";
+      const descriptionText = $("detailDescriptionText");
+      const descriptionToggle = $("detailDescriptionToggle");
+      if (descriptionText && descriptionToggle && descriptionText.scrollHeight <= descriptionText.clientHeight + 1) {
+        descriptionToggle.hidden = true;
+      }
+    }
+
+    function toggleDetailDescription() {
+      const description = $("detailDescriptionText");
+      const button = $("detailDescriptionToggle");
+      if (!description || !button) return;
+      const expanded = description.classList.toggle("expanded");
+      button.textContent = expanded ? "Ver menos" : "Ver más";
+      button.setAttribute("aria-expanded", String(expanded));
+    }
+
+    function addFromDetail(id) {
+      const button = $("detailAdd");
+      if (!button || button.disabled) return;
+      add(id, 1);
+      button.disabled = true;
+      button.classList.add("added");
+      button.innerHTML = `${I.check}<span>¡Agregado! ✓</span>`;
+      clearTimeout(detailAddTimer);
+      detailAddTimer = setTimeout(closeDetail, 1500);
+    }
+
+    function renderDetailGallery() {
+      const slideCount = detailPhotos.length || detailEmojis.length;
+      $("detailGallery").innerHTML = `
+    <div class="gallery-main">
+    ${detailPhotos.length
+      ? `<img class="detail-image" src="${detailPhotos[detailSlideIndex]}" alt="${detailProductName}, imagen ${detailSlideIndex + 1}" width="800" height="800" decoding="async">`
+      : `<div class="detail-emoji" role="img" aria-label="${detailProductName}, emoji ${detailSlideIndex + 1}">${detailEmojis[detailSlideIndex]}</div>`}
+    ${slideCount > 1 ? `
+      <button class="gallery-arrow prev" type="button" aria-label="Imagen anterior" onclick="changeDetailSlide(-1)">‹</button>
+      <button class="gallery-arrow next" type="button" aria-label="Imagen siguiente" onclick="changeDetailSlide(1)">›</button>
+      <div class="gallery-count" aria-live="polite">${detailSlideIndex + 1} / ${slideCount}</div>` : ""}
+    </div>
+    ${slideCount > 1 ? `
+      <div class="gallery-thumbnails" aria-label="Miniaturas de imágenes">
+        ${Array.from({ length: slideCount }, (_, index) => `
+          <button class="gallery-thumbnail${index === detailSlideIndex ? " active" : ""}" type="button"
+            aria-label="Ver imagen ${index + 1}" aria-pressed="${index === detailSlideIndex}"
+            onclick="selectDetailSlide(${index})">
+            ${detailPhotos.length
+              ? `<img src="${optimizedImageVariant(detailPhotos[index], "thumbs")}" alt="" width="56" height="56" loading="lazy" decoding="async">`
+              : `<span aria-hidden="true">${detailEmojis[index]}</span>`}
+          </button>`).join("")}
+      </div>` : ""}`;
+      const galleryMain = $("detailGallery").querySelector(".gallery-main");
+      galleryMain.addEventListener("pointerdown", startGallerySwipe);
+    }
+
+    function startGallerySwipe(event) {
+      if (event.pointerType === "mouse" || !event.isPrimary || event.target.closest("button")) return;
+      gallerySwipeStart = {
+        pointerId: event.pointerId,
+        x: event.clientX,
+        y: event.clientY
+      };
+      document.addEventListener("pointerup", finishGallerySwipe);
+      document.addEventListener("pointercancel", cancelGallerySwipe);
+    }
+
+    function finishGallerySwipe(event) {
+      const start = gallerySwipeStart;
+      if (!start || start.pointerId !== event.pointerId) return;
+
+      document.removeEventListener("pointerup", finishGallerySwipe);
+      document.removeEventListener("pointercancel", cancelGallerySwipe);
+      gallerySwipeStart = null;
+      const deltaX = event.clientX - start.x;
+      const deltaY = event.clientY - start.y;
+      if (Math.abs(deltaX) < 45 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
+      changeDetailSlide(deltaX < 0 ? 1 : -1);
+    }
+
+    function cancelGallerySwipe(event) {
+      if (!gallerySwipeStart || gallerySwipeStart.pointerId !== event.pointerId) return;
+      document.removeEventListener("pointerup", finishGallerySwipe);
+      document.removeEventListener("pointercancel", cancelGallerySwipe);
+      gallerySwipeStart = null;
+    }
+
+    function selectDetailSlide(index) {
+      const slideCount = detailPhotos.length || detailEmojis.length;
+      if (index < 0 || index >= slideCount) return;
+      detailSlideIndex = index;
+      renderDetailGallery();
+    }
+
+    function changeDetailSlide(direction) {
+      const slideCount = detailPhotos.length || detailEmojis.length;
+      if (slideCount < 2) return;
+      detailSlideIndex = (detailSlideIndex + direction + slideCount) % slideCount;
+      renderDetailGallery();
+    }
+
+    function closeDetail() {
+      clearTimeout(detailAddTimer);
+      detailAddTimer = null;
+      $("detail").classList.remove("open");
+      document.body.classList.remove("detail-open");
+      document.body.style.overflow = "";
+    }
+
+    function add(id, d) {
+      cart[id] = (cart[id] || 0) + d;
+      if (cart[id] <= 0) delete cart[id];
+      save(); drawCart();
+      if (d > 0) {
+        const product = CONFIG.productos.find(p => p.id === id);
+        if (product) showCartToast(`${product.nombre} se agregó al carrito`);
+      }
+    }
+
+    function showCartToast(message) {
+      $("cartToastMessage").textContent = message;
+      $("cartToast").classList.add("show");
+      clearTimeout(cartToastTimer);
+      cartToastTimer = setTimeout(() => $("cartToast").classList.remove("show"), 2600);
+    }
+
+    function drawCart() {
+      $("verCarrito").innerHTML = `${I.cart}<span>Ver pedido (${count()}) · <b class="y">${money(total())}</b></span><span class="chev">${I.next}</span>`;
+      $("badge").textContent = count();
+      $("items").innerHTML = lines().length ? lines().map(({ p, q }) => `
+    <div class="row">
+      <div class="t"><div class="name">${p.nombre}</div><div class="price">${money(p.precio * q)}</div></div>
+      <div class="qty">
+        <button onclick="add(${p.id},-1)" aria-label="Quitar uno">−</button>
+        <span>${q}</span>
+        <button onclick="add(${p.id},1)" aria-label="Agregar uno">+</button>
+      </div>
+    </div>`).join("") : `<p class="price">Todavía no agregaste nada.</p>`;
+      $("total").textContent = money(total());
+    }
+
+    const openCart = () => { if (count()) $("sheet").classList.add("open"); };
+    $("verCarrito").onclick = openCart;
+    $("cartBtn").onclick = openCart;
+    $("cerrar").onclick = () => $("sheet").classList.remove("open");
+    $("sheet").onclick = e => { if (e.target.id === "sheet") $("sheet").classList.remove("open"); };
+    $("cerrarDetalle").onclick = closeDetail;
+    $("detail").onclick = e => { if (e.target.id === "detail") closeDetail(); };
+    document.onkeydown = e => {
+      if (e.key === "Escape") { closeDetail(); $("sheet").classList.remove("open"); }
+      if ($("detail").classList.contains("open") && e.key === "ArrowLeft") changeDetailSlide(-1);
+      if ($("detail").classList.contains("open") && e.key === "ArrowRight") changeDetailSlide(1);
+    };
+    $("buscar").oninput = drawGrid;
+
+    $("enviar").onclick = () => {
+      if (!count()) { $("err").textContent = "Agregá al menos un producto."; return; }
+      $("err").textContent = "";
+      const l = ["Hola! Quiero hacer este pedido:", ""];
+      lines().forEach(({ p, q }) => l.push(`• ${q} x ${p.nombre} — ${money(p.precio * q)}`));
+      l.push("", `Total: ${money(total())}`);
+      window.location.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(l.join("\n"))}`;
+    };
+
+    drawCats(); drawGrid(); drawCart(); initProductCardAnimations();
+  </script>
+</body>
+
+</html>
