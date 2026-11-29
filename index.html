@@ -235,7 +235,7 @@
       scrollbar-width: thin;
       scrollbar-color: var(--brand) var(--card);
       -webkit-overflow-scrolling: touch;
-      touch-action: pan-y;
+      touch-action: pan-x pan-y;
       cursor: grab;
       user-select: none
     }
@@ -1532,9 +1532,7 @@
 
     @media (hover: none) {
       .whatsapp-tip {
-        opacity: 1;
-        visibility: visible;
-        transform: translate(0, -50%)
+        display: none
       }
     }
 
@@ -1912,7 +1910,7 @@
     }
 
     function startCategorySwipe(event) {
-      if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
+      if (!event.isPrimary || event.pointerType !== "mouse" || event.button !== 0) return;
       categorySwipe = {
         pointerId: event.pointerId,
         startX: event.clientX,
