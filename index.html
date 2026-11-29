@@ -896,7 +896,27 @@
       position: relative;
       overflow: hidden;
       border-radius: 16px;
-      touch-action: pan-y
+    }
+
+    .gallery-track {
+      display: flex;
+      overflow-x: auto;
+      border-radius: 16px;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none
+    }
+
+    .gallery-track::-webkit-scrollbar {
+      display: none
+    }
+
+    .gallery-slide {
+      flex: 0 0 100%;
+      min-width: 0;
+      scroll-snap-align: start
     }
 
     .gallery-thumbnails {
@@ -1258,6 +1278,10 @@
 
     body.detail-open .whatsapp-help,
     body.detail-open #cartToast {
+      display: none
+    }
+
+    body.cart-open .whatsapp-help {
       display: none
     }
 
@@ -1804,7 +1828,6 @@
     let cart = {}, cat = "Recomendados";
     let cartToastTimer, detailAddTimer = null;
     let detailPhotos = [], detailEmojis = [], detailSlideIndex = 0, detailProductName = "";
-    let gallerySwipeStart = null;
     let categorySwipe = null, suppressCategoryClick = false;
     try { cart = JSON.parse(localStorage.getItem("cart") || "{}"); } catch (e) { }
 
@@ -2096,13 +2119,18 @@
       const slideCount = detailPhotos.length || detailEmojis.length;
       $("detailGallery").innerHTML = `
     <div class="gallery-main">
-    ${detailPhotos.length
-      ? `<img class="detail-image" src="${detailPhotos[detailSlideIndex]}" alt="${detailProductName}, imagen ${detailSlideIndex + 1}" width="800" height="800" decoding="async">`
-      : `<div class="detail-emoji" role="img" aria-label="${detailProductName}, emoji ${detailSlideIndex + 1}">${detailEmojis[detailSlideIndex]}</div>`}
+      <div class="gallery-track">
+        ${Array.from({ length: slideCount }, (_, index) => `
+          <div class="gallery-slide">
+            ${detailPhotos.length
+              ? `<img class="detail-image" src="${detailPhotos[index]}" alt="${detailProductName}, imagen ${index + 1}" width="800" height="800" decoding="async">`
+              : `<div class="detail-emoji" role="img" aria-label="${detailProductName}, emoji ${index + 1}">${detailEmojis[index]}</div>`}
+          </div>`).join("")}
+      </div>
     ${slideCount > 1 ? `
       <button class="gallery-arrow prev" type="button" aria-label="Imagen anterior" onclick="changeDetailSlide(-1)">‹</button>
       <button class="gallery-arrow next" type="button" aria-label="Imagen siguiente" onclick="changeDetailSlide(1)">›</button>
-      <div class="gallery-count" aria-live="polite">${detailSlideIndex + 1} / ${slideCount}</div>` : ""}
+      <div class="gallery-count" id="galleryCount" aria-live="polite">${detailSlideIndex + 1} / ${slideCount}</div>` : ""}
     </div>
     ${slideCount > 1 ? `
       <div class="gallery-thumbnails" aria-label="Miniaturas de imágenes">
@@ -2115,53 +2143,52 @@
               : `<span aria-hidden="true">${detailEmojis[index]}</span>`}
           </button>`).join("")}
       </div>` : ""}`;
-      const galleryMain = $("detailGallery").querySelector(".gallery-main");
-      galleryMain.addEventListener("pointerdown", startGallerySwipe);
+      $("detailGallery").querySelector(".gallery-track")
+        .addEventListener("scroll", updateDetailGallerySelection, { passive: true });
     }
 
-    function startGallerySwipe(event) {
-      if (event.pointerType === "mouse" || !event.isPrimary || event.target.closest("button")) return;
-      gallerySwipeStart = {
-        pointerId: event.pointerId,
-        x: event.clientX,
-        y: event.clientY
-      };
-      document.addEventListener("pointerup", finishGallerySwipe);
-      document.addEventListener("pointercancel", cancelGallerySwipe);
-    }
+    function updateDetailGallerySelection() {
+      const gallery = $("detailGallery");
+      const track = gallery.querySelector(".gallery-track");
+      if (!track || !track.clientWidth) return;
 
-    function finishGallerySwipe(event) {
-      const start = gallerySwipeStart;
-      if (!start || start.pointerId !== event.pointerId) return;
-
-      document.removeEventListener("pointerup", finishGallerySwipe);
-      document.removeEventListener("pointercancel", cancelGallerySwipe);
-      gallerySwipeStart = null;
-      const deltaX = event.clientX - start.x;
-      const deltaY = event.clientY - start.y;
-      if (Math.abs(deltaX) < 45 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
-      changeDetailSlide(deltaX < 0 ? 1 : -1);
-    }
-
-    function cancelGallerySwipe(event) {
-      if (!gallerySwipeStart || gallerySwipeStart.pointerId !== event.pointerId) return;
-      document.removeEventListener("pointerup", finishGallerySwipe);
-      document.removeEventListener("pointercancel", cancelGallerySwipe);
-      gallerySwipeStart = null;
+      const slideIndex = Math.round(track.scrollLeft / track.clientWidth);
+      if (slideIndex === detailSlideIndex) return;
+      detailSlideIndex = slideIndex;
+      const counter = gallery.querySelector("#galleryCount");
+      if (counter) counter.textContent = `${slideIndex + 1} / ${detailPhotos.length || detailEmojis.length}`;
+      gallery.querySelectorAll(".gallery-thumbnail").forEach((thumbnail, index) => {
+        const selected = index === slideIndex;
+        thumbnail.classList.toggle("active", selected);
+        thumbnail.setAttribute("aria-pressed", String(selected));
+      });
     }
 
     function selectDetailSlide(index) {
       const slideCount = detailPhotos.length || detailEmojis.length;
       if (index < 0 || index >= slideCount) return;
-      detailSlideIndex = index;
-      renderDetailGallery();
+      scrollDetailGalleryTo(index);
+    }
+
+    function scrollDetailGalleryTo(index) {
+      const track = $("detailGallery").querySelector(".gallery-track");
+      if (!track) return;
+      const left = index * track.clientWidth;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        track.scrollLeft = left;
+      } else {
+        track.scrollTo({ left, behavior: "smooth" });
+      }
     }
 
     function changeDetailSlide(direction) {
       const slideCount = detailPhotos.length || detailEmojis.length;
       if (slideCount < 2) return;
-      detailSlideIndex = (detailSlideIndex + direction + slideCount) % slideCount;
-      renderDetailGallery();
+      const track = $("detailGallery").querySelector(".gallery-track");
+      if (!track || !track.clientWidth) return;
+      const currentIndex = Math.round(track.scrollLeft / track.clientWidth);
+      const nextIndex = (currentIndex + direction + slideCount) % slideCount;
+      scrollDetailGalleryTo(nextIndex);
     }
 
     function closeDetail() {
@@ -2200,19 +2227,26 @@
         <span>${q}</span>
         <button onclick="add(${p.id},1)" aria-label="Agregar uno">+</button>
       </div>
-    </div>`).join("") : `<p class="price">Todavía no agregaste nada.</p>`;
+    </div>`).join("") : `<p class="price">Tu carrito está vacío. Agrega productos para verlos aquí.</p>`;
       $("total").textContent = money(total());
     }
 
-    const openCart = () => { if (count()) $("sheet").classList.add("open"); };
+    const openCart = () => {
+      $("sheet").classList.add("open");
+      document.body.classList.add("cart-open");
+    };
+    const closeCart = () => {
+      $("sheet").classList.remove("open");
+      document.body.classList.remove("cart-open");
+    };
     $("verCarrito").onclick = openCart;
     $("cartBtn").onclick = openCart;
-    $("cerrar").onclick = () => $("sheet").classList.remove("open");
-    $("sheet").onclick = e => { if (e.target.id === "sheet") $("sheet").classList.remove("open"); };
+    $("cerrar").onclick = closeCart;
+    $("sheet").onclick = e => { if (e.target.id === "sheet") closeCart(); };
     $("cerrarDetalle").onclick = closeDetail;
     $("detail").onclick = e => { if (e.target.id === "detail") closeDetail(); };
     document.onkeydown = e => {
-      if (e.key === "Escape") { closeDetail(); $("sheet").classList.remove("open"); }
+      if (e.key === "Escape") { closeDetail(); closeCart(); }
       if ($("detail").classList.contains("open") && e.key === "ArrowLeft") changeDetailSlide(-1);
       if ($("detail").classList.contains("open") && e.key === "ArrowRight") changeDetailSlide(1);
     };
