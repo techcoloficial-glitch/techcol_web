@@ -730,6 +730,44 @@
       font-size: 1.25rem
     }
 
+    .shipping-progress {
+      margin: 14px 0;
+      padding: 12px;
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 12px;
+      background: #161616
+    }
+
+    .shipping-progress-copy {
+      margin: 0 0 9px;
+      color: #dedede;
+      font-size: .9rem;
+      line-height: 1.4
+    }
+
+    .shipping-progress-copy strong {
+      color: var(--brand)
+    }
+
+    .shipping-progress-track {
+      height: 8px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #333
+    }
+
+    .shipping-progress-fill {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: var(--brand);
+      transition: width .25s ease
+    }
+
+    .shipping-progress.is-unlocked .shipping-progress-fill {
+      background: var(--wa)
+    }
+
     .x {
       background: none;
       border: 0;
@@ -748,6 +786,21 @@
 
     .row .t {
       flex: 1
+    }
+
+    .cart-gift {
+      display: flex;
+      align-items: flex-start;
+      gap: 5px;
+      margin-top: 5px;
+      color: var(--brand);
+      font-size: .8rem;
+      line-height: 1.35
+    }
+
+    .cart-gift svg {
+      width: 1em;
+      height: 1em
     }
 
     .qty {
@@ -1103,6 +1156,7 @@
     }
 
     .detail-trust-card {
+      position: relative;
       display: flex;
       min-width: 0;
       flex-direction: column;
@@ -1117,6 +1171,25 @@
       font-size: 11px;
       line-height: 1.25;
       text-align: center
+    }
+
+    .detail-trust-card.has-expiry {
+      padding-top: 24px
+    }
+
+    .detail-trust-expiry {
+      position: absolute;
+      top: 6px;
+      right: 7px;
+      padding: 2px 6px;
+      border: 1px solid rgba(255, 201, 60, .22);
+      border-radius: 999px;
+      background: rgba(255, 201, 60, .1);
+      color: var(--brand);
+      font-size: 8px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap
     }
 
     .detail-trust-card svg {
@@ -1651,6 +1724,7 @@
       <div class="top">
         <h2>Tu pedido</h2><button class="x" id="cerrar" aria-label="Cerrar">×</button>
       </div>
+      <div class="shipping-progress" id="shippingProgress"></div>
       <div id="items"></div>
       <div class="total"><span>Total</span><span id="total"></span></div>
       <div class="err" id="err"></div>
@@ -1678,151 +1752,50 @@
       whatsapp: "573163567378", // código de país + número, sin + ni espacios
       moneda: "$",
       productos: [
-        { id: 1, nombre: "Airpods Pro 2 Negros", precio: 85000, categoria: "Airpods", emoji: "🎧", portada: "imagenes/optimizadas/full/airpodsnegros2.jpg", fotos: ["imagenes/optimizadas/full/negros1.jpg", "imagenes/optimizadas/full/negros2.jpg", "imagenes/optimizadas/full/negro3.jpg", "imagenes/optimizadas/full/negros4.jpg"], descripcion: "Audífonos inalámbricos con diseño in-ear en acabado negro. Ofrecen cancelación de ruido, modo transparencia para escuchar tu entorno, sonido envolvente y controles táctiles. Incluyen estuche de carga con cable USB-C y conexión Bluetooth rápida.", caracteristicas: ["Bluetooth", "Cancelación de ruido", "Estuche USB-C"], incluye: ["Forro protector", "Cuerda de seguridad", "Envío gratis a todo Colombia"], recomendado: true },
-        { id: 2, nombre: "Airpods Pro 2 Blancos", precio: 85000, categoria: "Airpods", emoji: "🎧", emojis: ["🎧", "🎶", "✨"], portada: "imagenes/optimizadas/full/airpodspro2.jpg", fotos: ["imagenes/optimizadas/full/airpods2.jpg"], descripcion: "Audífonos inalámbricos in-ear en clásico color blanco. Cuentan con cancelación de ruido, modo transparencia, controles táctiles y sonido envolvente. El estuche de carga te da horas extra de uso y se carga por USB-C.", caracteristicas: ["Bluetooth", "Cancelación de ruido", "Estuche USB-C"], incluye: ["Forro protector", "Cuerda de seguridad", "Envío gratis a todo Colombia"], recomendado: true },
-        { id: 3, nombre: "Airpods Pro 3", precio: 95000, categoria: "Airpods", emoji: "🎧", emojis: ["🎧", "🎼", "🔋"], portada: "imagenes/optimizadas/full/airpodspro3.jpg", fotos: ["imagenes/optimizadas/full/airpodspro3.jpg"], descripcion: "La versión más completa de la línea. Tienen un diseño in-ear ajustado y cómodo con almohadillas intercambiables. Ofrecen cancelación de ruido mejorada, modo transparencia, sonido envolvente y controles táctiles. Vienen con estuche de carga USB-C y conexión Bluetooth estable.", caracteristicas: ["Bluetooth", "Cancelación de ruido", "Estuche USB-C"], incluye: ["Forro protector", "Cuerda de seguridad", "Envío gratis a todo Colombia"], recomendado: true },
-        { id: 4, nombre: "Airpods Series 4", precio: 80000, categoria: "Airpods", emoji: "🎧", emojis: ["🎧", "🎼", "🔋"], portada: "imagenes/optimizadas/full/airpodsseries4.jpg", fotos: ["imagenes/optimizadas/full/Caja de AirPods con garantía destacada.jpg"], descripcion: "Audífonos inalámbricos de diseño abierto, ligeros y cómodos para usar todo el día. Ofrecen buen sonido para música y llamadas, controles táctiles, conexión Bluetooth y estuche de carga compacto con USB-C.", caracteristicas: ["Diseño abierto", "Bluetooth", "Estuche USB-C"], incluye: ["Forro protector", "Cuerda de seguridad", "Envío gratis a todo Colombia"], recomendado: true },
-        { id: 5, nombre: "Airpods Max 1.1", precio: 160000, categoria: "Diademas", emoji: "🎧", emojis: ["🎧", "🎵", "🔊"], fotos: ["imagenes/optimizadas/full/airpodsmax.jpg"], descripcion: "Diadema inalámbrica de diseño over-ear inspirada en una estética premium. Sus almohadillas amplias rodean las orejas para ofrecer una experiencia de escucha cómoda, con controles integrados y conexión Bluetooth para música, videos y llamadas.", recomendado: true },
-        { id: 6, nombre: "Airpods Max Economicos", precio: 90000, categoria: "Diademas", emoji: "🎧", emojis: ["🎧", "🎶", "✨"], fotos: [], descripcion: "Diadema inalámbrica de estilo over-ear, ideal para escuchar música, ver contenido y atender llamadas. Cuenta con almohadillas acolchadas, diseño ajustable y conexión Bluetooth para usarla cómodamente en casa, el estudio o tus desplazamientos.", recomendado: true },
-        { id: 7, nombre: "Cargador MagSafe", precio: 39900, categoria: "Cargadores", emoji: "⚡" },
-        { id: 8, nombre: "Cargador Apple Watch", precio: 29900, categoria: "Cargadores", emoji: "⌚" },
-        { id: 9, nombre: "Cargador iPhone 40W", precio: 49900, categoria: "Cargadores", emoji: "⚡" },
-        { id: 10, nombre: "Cargador iPhone 35W", precio: 39900, categoria: "Cargadores", emoji: "⚡" },
-        { id: 11, nombre: "Cargador magnético 3 en 1", precio: 89900, categoria: "Cargadores", emoji: "⚡" },
-        { id: 12, nombre: "Cabeza de cargador iPhone", precio: 34900, categoria: "Cargadores", emoji: "🔌", fotos: ["imagenes/optimizadas/full/Caja de Cargador Apple USB-C 20W.jpg"] },
-        { id: 13, nombre: "Cable Samsung", precio: 14900, categoria: "Cables", emoji: "🔌" },
-        { id: 14, nombre: "Cable iPhone Lightning", precio: 19900, categoria: "Cables", emoji: "🔌" },
-        { id: 15, nombre: "Cable iPhone tipo C", precio: 22900, categoria: "Cables", emoji: "🔌", fotos: ["imagenes/optimizadas/full/Caja de Cable USB-C en Mano.jpg"] },
-        { id: 16, nombre: "AirPods con cable originales", precio: 24900, categoria: "Airpods", emoji: "🎧" },
-        { id: 17, nombre: "AirPods con cable tipo C", precio: 29900, categoria: "Airpods", emoji: "🎧" },
-        { id: 18, nombre: "Redmi Buds 4 Lite", precio: 69900, categoria: "Audífonos", emoji: "🎧", fotos: ["imagenes/optimizadas/full/redmi_buds_4_lite.jpg"] },
-        { id: 19, nombre: "Audífonos Clip On Ear", precio: 59900, precioAnterior: 79900, categoria: "Audífonos", emoji: "🎧", descripcion: "Audífonos de formato abierto tipo clip, diseñados para sujetarse cómodamente alrededor de la oreja sin introducir una almohadilla en el canal auditivo. Son una alternativa práctica para escuchar audio mientras mantienes mayor contacto con el entorno.", caracteristicas: ["Diseño abierto tipo clip", "Ajuste alrededor de la oreja", "Conexión inalámbrica", "Formato ligero"], incluye: ["Par de audífonos", "Estuche o cable según presentación"] },
-        { id: 20, nombre: "Micrófono de solapa K9", precio: 59900, precioAnterior: 79900, categoria: "Micrófonos", emoji: "🎙️", fotos: ["imagenes/optimizadas/full/microfonok9.jpg"], descripcion: "Micrófono inalámbrico de solapa pensado para grabar videos, entrevistas, clases y transmisiones desde el celular. Su formato compacto se sujeta a la ropa y permite captar la voz sin tener que sostener el teléfono durante la grabación.", caracteristicas: ["Transmisión inalámbrica", "Diseño compacto con clip", "Receptor para celular", "Uso para videos y entrevistas"], incluye: ["Micrófono y receptor", "Accesorios según versión"] },
-        { id: 21, nombre: "Micrófono de solapa 2403", precio: 89900, precioAnterior: 109900, categoria: "Micrófonos", emoji: "🎙️", fotos: ["imagenes/optimizadas/full/microfono 3.jpg"], descripcion: "Micrófono de solapa inalámbrico para creadores de contenido, entrevistas y grabaciones móviles. Su diseño permite sujetarlo a la ropa y mantener una distancia cómoda del teléfono mientras registras la voz.", caracteristicas: ["Conexión inalámbrica", "Formato de solapa", "Receptor para dispositivo compatible", "Práctico para grabación móvil"], incluye: ["Micrófono", "Receptor y accesorios según presentación"] },
-        { id: 22, nombre: "Micrófono de solapa SX-30", precio: 119900, precioAnterior: 149900, categoria: "Micrófonos", emoji: "🎙️", fotos: ["imagenes/optimizadas/full/microfono4.jpg"], descripcion: "Sistema de micrófono de solapa inalámbrico orientado a grabaciones de contenido, entrevistas y transmisiones. Permite registrar la voz con libertad de movimiento y mantener el micrófono cerca de quien habla.", caracteristicas: ["Sistema inalámbrico", "Micrófono de solapa", "Receptor para celular compatible", "Uso para contenido y entrevistas"], incluye: ["Micrófono", "Receptor", "Accesorios según presentación"] },
-        { id: 23, nombre: "Micrófono de solapa QYY-66", precio: 79900, precioAnterior: 99900, categoria: "Micrófonos", emoji: "🎙️", fotos: ["imagenes/optimizadas/full/microfono 2.jpg"], descripcion: "Micrófono inalámbrico de solapa para mejorar la captura de voz en videos, entrevistas, clases y transmisiones. Su tamaño compacto facilita llevarlo y sujetarlo a la ropa durante grabaciones dentro o fuera de casa.", caracteristicas: ["Conexión inalámbrica", "Diseño compacto", "Clip de sujeción", "Para grabación de voz"], incluye: ["Micrófono", "Receptor y accesorios según presentación"] },
-        { id: 24, nombre: "Intercomunicador W10", precio: 119900, precioAnterior: 149900, categoria: "Intercomunicadores", emoji: "📡", descripcion: "Intercomunicador Bluetooth para casco de motocicleta. Permite conectar el celular para escuchar indicaciones de navegación, música y atender llamadas mientras conduces, con micrófono y parlantes instalados en el casco.", caracteristicas: ["Conexión Bluetooth", "Comunicación manos libres", "Audio para casco", "Micrófono integrado"], incluye: ["Unidad intercomunicadora", "Parlantes y micrófono", "Accesorios de montaje según presentación"] },
-        { id: 25, nombre: "Intercomunicador doble Y12 Pro", precio: 179900, precioAnterior: 219900, categoria: "Intercomunicadores", emoji: "📡", descripcion: "Sistema intercomunicador para casco que permite mantener comunicación entre dos usuarios compatibles, además de conectar el celular para llamadas, música y navegación. Está pensado para acompañar recorridos en motocicleta con comunicación manos libres.", caracteristicas: ["Intercomunicación doble", "Bluetooth 5.4 según versión", "Comunicación entre cascos", "Audio y llamadas", "Resistencia al agua según versión"], incluye: ["Unidades y accesorios de instalación según presentación"] },
-        { id: 26, nombre: "Diadema JBL Pure Bass", precio: 69900, precioAnterior: 89900, categoria: "Diademas", emoji: "🎧", descripcion: "Diadema inalámbrica de diseño acolchado para escuchar música, ver videos y atender llamadas. Su presentación destaca un sonido con énfasis en los bajos, ideal para quienes disfrutan géneros musicales con graves marcados.", caracteristicas: ["Conexión Bluetooth", "Sonido con bajos destacados", "Almohadillas acolchadas", "Diseño ajustable"], incluye: ["Diadema", "Cable de carga según presentación"] },
-        { id: 27, nombre: "Diadema Osea", precio: 59900, precioAnterior: 79900, categoria: "Diademas", emoji: "🎧", descripcion: "Audífonos de diseño abierto tipo oído libre, pensados para escuchar contenido sin cubrir completamente la oreja. Su formato ligero permite mantener mayor percepción de los sonidos del entorno durante caminatas, actividades y uso cotidiano.", caracteristicas: ["Diseño de oído abierto", "Formato ligero", "Conexión inalámbrica", "Ajuste alrededor de la oreja"], incluye: ["Audífonos", "Cable de carga según presentación"] },
-        { id: 28, nombre: "Diadema Osea económica", precio: 49900, precioAnterior: 64900, categoria: "Diademas", emoji: "🎧", descripcion: "Alternativa de audífonos de oído abierto para quienes buscan comodidad y libertad al escuchar música o atender llamadas. Su formato permite mantener el oído menos aislado del ambiente y resulta práctico para el uso diario.", caracteristicas: ["Diseño abierto", "Formato liviano", "Conexión inalámbrica", "Uso diario"], incluye: ["Audífonos", "Accesorios según presentación"] },
-        { id: 29, nombre: "Smartwatch HK10 Pro Max", precio: 199900, precioAnterior: 239900, categoria: "Smartwatches", emoji: "⌚", descripcion: "Reloj inteligente de pantalla amplia y diseño moderno, compatible con teléfonos Android y iPhone mediante su aplicación de conexión. Permite consultar notificaciones, gestionar llamadas Bluetooth y acceder a funciones de actividad y seguimiento diario.", caracteristicas: ["Pantalla amplia", "Llamadas Bluetooth", "Notificaciones del celular", "Funciones de actividad", "Carátulas personalizables"], incluye: ["Smartwatch", "Cable de carga magnético", "Correa y accesorios según presentación"] },
-        { id: 30, nombre: "Smartwatch HK10 Mini", precio: 149900, precioAnterior: 179900, categoria: "Smartwatches", emoji: "⌚", descripcion: "Reloj inteligente compacto para acompañar tu rutina. Al conectarlo al celular permite consultar notificaciones y utilizar funciones prácticas de actividad, hora y seguimiento diario desde la muñeca.", caracteristicas: ["Conexión Bluetooth", "Notificaciones", "Funciones de actividad", "Carátulas personalizables", "Carga magnética según versión"], incluye: ["Smartwatch", "Cable de carga", "Correa según presentación"] },
-        { id: 31, nombre: "Power bank iPhone", precio: 69900, precioAnterior: 89900, categoria: "Baterías portátiles", emoji: "🔋", descripcion: "Batería portátil compacta diseñada para recargar el iPhone cuando estás fuera de casa. Su formato se acopla al teléfono compatible y permite recuperar energía sin depender de un tomacorriente.", caracteristicas: ["Batería portátil", "Diseño compacto", "Conexión magnética o directa según versión", "Para equipos compatibles"], incluye: ["Batería portátil", "Cable o accesorios según presentación"] },
-        { id: 32, nombre: "Aro de luz 26 cm", precio: 59900, precioAnterior: 74900, categoria: "Aros de luz", emoji: "💡", descripcion: "Aro de iluminación LED RGB de 26 cm para mejorar la luz en fotografías, videollamadas, transmisiones y creación de contenido. Su formato permite iluminar el rostro y crear diferentes ambientes de color.", caracteristicas: ["Diámetro de 26 cm", "Iluminación LED RGB", "Varios tonos de luz", "Para fotos y video"], incluye: ["Aro de luz", "Cable o soporte según presentación"] },
-        { id: 33, nombre: "Aro de luz 33 cm", precio: 74900, precioAnterior: 89900, categoria: "Aros de luz", emoji: "💡", descripcion: "Aro de luz LED RGB de 33 cm, ideal para iluminar grabaciones, fotografías, transmisiones y videollamadas. Su tamaño ofrece una superficie de iluminación mayor para crear una luz más uniforme sobre el rostro o el espacio de trabajo.", caracteristicas: ["Diámetro de 33 cm", "Iluminación LED RGB", "Modos de color", "Para fotografía y video"], incluye: ["Aro de luz", "Cable o soporte según presentación"] },
-        { id: 34, nombre: "Aro de luz 43 cm", precio: 149900, precioAnterior: 179900, categoria: "Aros de luz", emoji: "💡", descripcion: "Aro de iluminación LED RGB de gran tamaño, pensado para fotografía, maquillaje y creación de contenido. Ofrece una fuente de luz amplia para iluminar de manera más uniforme y crear distintos ambientes de color.", caracteristicas: ["Tamaño aproximado de 45 cm", "Iluminación LED RGB", "Modos de color", "Para fotografía y video"], incluye: ["Aro de luz", "Soporte y accesorios según presentación"] },
-        { id: 35, nombre: "Aro de luz 56 cm", precio: 199900, precioAnterior: 239900, categoria: "Aros de luz", emoji: "💡", descripcion: "Aro de luz LED RGB de 56 cm para sets de fotografía, maquillaje, transmisiones y producción de contenido. Su diámetro amplio ayuda a distribuir la iluminación sobre el sujeto y el espacio de grabación.", caracteristicas: ["Diámetro de 56 cm", "Iluminación LED RGB", "Modos de color", "Para fotografía y video"], incluye: ["Aro de luz", "Soporte y accesorios según presentación"] },
-        { id: 36, nombre: "Termo Stanley 40 onzas", precio: 89900, precioAnterior: 109900, categoria: "Termos", emoji: "🥤", descripcion: "Termo de gran capacidad con asa lateral y tapa para acompañarte durante el día. Su formato está pensado para transportar bebidas y facilitar el consumo en casa, el trabajo, el estudio o tus recorridos.", caracteristicas: ["Capacidad de 40 oz", "Asa de transporte", "Tapa con abertura para beber", "Diseño reutilizable"], incluye: ["Termo", "Tapa", "Pitillo según presentación"] },
-        { id: 37, nombre: "Termo Stanley 40 onzas antiderrame", precio: 99900, precioAnterior: 119900, categoria: "Termos", emoji: "🥤", descripcion: "Termo de 40 onzas con tapa de cierre antiderrame para transportar bebidas con mayor tranquilidad. Su asa facilita llevarlo y su capacidad amplia es práctica para jornadas largas, viajes y actividades cotidianas.", caracteristicas: ["Capacidad de 40 oz", "Tapa antiderrame", "Asa de transporte", "Diseño reutilizable"], incluye: ["Termo", "Tapa antiderrame", "Accesorios según presentación"] },
-        { id: 38, nombre: "Termo Stanley 30 onzas", precio: 79900, precioAnterior: 99900, categoria: "Termos", emoji: "🥤", descripcion: "Termo de 30 onzas en un tamaño práctico para llevar bebidas durante el día. Su diseño con asa y tapa facilita transportarlo en desplazamientos, en el trabajo o durante actividades al aire libre.", caracteristicas: ["Capacidad de 30 oz", "Asa de transporte", "Tapa para beber", "Diseño reutilizable"], incluye: ["Termo", "Tapa", "Pitillo según presentación"] },
-        { id: 39, nombre: "Apple Pencil", precio: 129900, precioAnterior: 159900, categoria: "Accesorios", emoji: "✏️", descripcion: "Lápiz digital para escribir, dibujar, tomar apuntes y realizar anotaciones sobre pantallas táctiles compatibles. Su formato ligero permite trabajar con mayor precisión que usando los dedos. Verifica la compatibilidad con el modelo de iPad antes de comprar.", caracteristicas: ["Escritura y dibujo digital", "Punta de precisión", "Diseño ligero", "Compatibilidad según modelo"], incluye: ["Lápiz digital", "Accesorios de carga según presentación"] }
+        { id: 1, nombre: "Airpods Pro 2 Negros", precio: 85000, precioAnterior: 120000, categoria: "Airpods", emoji: "🎧", portada: "imagenes/optimizadas/full/airpodsnegros2.jpg", fotos: ["imagenes/optimizadas/full/negros1.jpg", "imagenes/optimizadas/full/negros2.jpg", "imagenes/optimizadas/full/negro3.jpg", "imagenes/optimizadas/full/negros4.jpg"], descripcion: "Audífonos inalámbricos con diseño in-ear en acabado negro. Ofrecen cancelación de ruido, modo transparencia para escuchar tu entorno, sonido envolvente y controles táctiles. Incluyen estuche de carga con cable USB-C y conexión Bluetooth rápida. La caja incluye una cuerda de seguridad.", caracteristicas: ["Bluetooth", "Cancelación de ruido", "Estuche USB-C"], incluye: ["Case de silicona"], recomendado: true },
+        { id: 2, nombre: "Airpods Pro 2 Blancos", precio: 85000, precioAnterior: 120000, categoria: "Airpods", emoji: "🎧", emojis: ["🎧", "🎶", "✨"], portada: "imagenes/optimizadas/full/airpodspro2.jpg", fotos: ["imagenes/optimizadas/full/airpods2.jpg"], descripcion: "Audífonos inalámbricos in-ear en clásico color blanco. Cuentan con cancelación de ruido, modo transparencia, controles táctiles y sonido envolvente. El estuche de carga te da horas extra de uso y se carga por USB-C. La caja incluye una cuerda de seguridad.", caracteristicas: ["Bluetooth", "Cancelación de ruido", "Estuche USB-C"], incluye: ["Case de silicona"], recomendado: true },
+        { id: 3, nombre: "Airpods Pro 3", precio: 95000, precioAnterior: 130000, categoria: "Airpods", emoji: "🎧", emojis: ["🎧", "🎼", "🔋"], portada: "imagenes/optimizadas/full/airpodspro3.jpg", fotos: ["imagenes/optimizadas/full/airpodspro3.jpg"], descripcion: "La versión más completa de la línea. Tienen un diseño in-ear ajustado y cómodo con almohadillas intercambiables. Ofrecen cancelación de ruido mejorada, modo transparencia, sonido envolvente y controles táctiles. Vienen con estuche de carga USB-C y conexión Bluetooth estable. La caja incluye una cuerda de seguridad.", caracteristicas: ["Bluetooth", "Cancelación de ruido", "Estuche USB-C"], incluye: ["Case de silicona"], recomendado: true },
+        { id: 4, nombre: "Airpods Series 4", precio: 80000, precioAnterior: 110000, categoria: "Airpods", emoji: "🎧", emojis: ["🎧", "🎼", "🔋"], portada: "imagenes/optimizadas/full/airpodsseries4.jpg", fotos: ["imagenes/optimizadas/full/Caja de AirPods con garantía destacada.jpg"], descripcion: "Audífonos inalámbricos de diseño abierto, ligeros y cómodos para usar todo el día. Ofrecen buen sonido para música y llamadas, controles táctiles, conexión Bluetooth y estuche de carga compacto con USB-C. La caja incluye una cuerda de seguridad.", caracteristicas: ["Diseño abierto", "Bluetooth", "Estuche USB-C"], incluye: ["Case de silicona"], recomendado: true },
+        { id: 5, nombre: "Airpods Max 1.1", precio: 160000, precioAnterior: 210000, categoria: "Diademas", emoji: "🎧", emojis: ["🎧", "🎵", "🔊"], fotos: ["imagenes/optimizadas/full/airpodsmax.jpg"], descripcion: "Diadema inalámbrica over-ear con almohadillas acolchadas y banda ajustable, pensada para escuchar música, ver videos y hacer llamadas por horas con comodidad. Incluye botón de control de ruido, corona digital para volumen y reproducción, y luz de estado. Conexión Bluetooth y estuche protector incluido.", caracteristicas: ["Control de ruido", "Corona digital", "Bluetooth"], recomendado: true },
+        { id: 6, nombre: "Airpods Max Economicos", precio: 90000, precioAnterior: 120000, categoria: "Diademas", emoji: "🎧", emojis: ["🎧", "🎶", "✨"], fotos: [], descripcion: "Diadema inalámbrica over-ear de diseño liviano, con almohadillas acolchadas que cubren toda la oreja. Se conecta por Bluetooth o con cable auxiliar de 3.5 mm para usarla con cualquier dispositivo. Incluye estuche protector, cable USB-C de carga y cable auxiliar.", caracteristicas: ["Bluetooth", "Entrada auxiliar", "Carga USB-C"], recomendado: true },
+        { id: 7, nombre: "Cargador MagSafe", precio: 45000, precioAnterior: 60000, categoria: "Cargadores", emoji: "⚡", descripcion: "Base de carga inalámbrica magnética que se acopla sola a la parte trasera de tu iPhone y carga sin conectar ningún cable al celular. De diseño delgado y redondo, trae cable USB-C integrado. Compatible con iPhone 12 en adelante.", caracteristicas: ["Carga inalámbrica", "Magnético", "Cable USB-C"] },
+        { id: 8, nombre: "Cargador Apple Watch", precio: 38000, precioAnterior: 50000, categoria: "Cargadores", emoji: "⌚", descripcion: "Cargador inalámbrico magnético para Apple Watch: apoya el reloj sobre la base y se acopla solo, sin conectores ni complicaciones. Cable de 1 metro con conector USB-C, liviano y fácil de llevar en el bolso o de viaje.", caracteristicas: ["Carga magnética", "Cable de 1 m", "USB-C"] },
+        { id: 9, nombre: "Cargador iPhone 40W", precio: 50000, precioAnterior: 65000, categoria: "Cargadores", emoji: "⚡", descripcion: "Cargador de pared de 40 W con puerto USB-C para cargar tu celular o tablet de forma rápida. Incluye cable USB-C a USB-C, ideal para iPhone 15 en adelante, iPad y dispositivos con USB-C. Diseño compacto y liviano. Si tu iPhone es anterior al 15, necesitas un cable USB-C a Lightning.", caracteristicas: ["40 W", "Carga rápida", "Cable USB-C"] },
+        { id: 10, nombre: "Cargador iPhone 35W", precio: 40000, precioAnterior: 55000, categoria: "Cargadores", emoji: "⚡", descripcion: "Cargador de pared de 35 W con puerto USB-C para cargar tu iPhone, iPad o celular USB-C con buena velocidad. Incluye cable USB-C a USB-C. Compacto y liviano, perfecto para la casa, la oficina o el viaje. Si tu iPhone es anterior al 15, necesitas un cable USB-C a Lightning.", caracteristicas: ["35 W", "Carga rápida", "Cable USB-C"] },
+        { id: 11, nombre: "Cargador magnético 3 en 1", precio: 105000, precioAnterior: 140000, categoria: "Cargadores", emoji: "⚡", descripcion: "Estación de carga inalámbrica 3 en 1 para cargar al mismo tiempo tu iPhone, tu Apple Watch y tus AirPods en un solo lugar. De diseño plegable y compacto, con luz LED indicadora, es ideal para la mesa de noche o el escritorio. Incluye cable USB-C.", caracteristicas: ["Carga 3 en 1", "Plegable", "Luz LED"] },
+        { id: 12, nombre: "Cabeza de cargador iPhone", precio: 22000, precioAnterior: 30000, categoria: "Cargadores", emoji: "🔌", fotos: ["imagenes/optimizadas/full/Caja de Cargador Apple USB-C 20W.jpg"], descripcion: "Adaptador de pared con puerto USB-C para cargar tu iPhone de forma rápida y segura. Tamaño compacto y liviano, fácil de llevar a cualquier lugar. Úsalo con tu cable USB-C a Lightning o USB-C a USB-C (el cable no está incluido).", caracteristicas: ["Puerto USB-C", "Carga rápida", "Compacto"] },
+        { id: 13, nombre: "Cable Samsung", precio: 10000, precioAnterior: 13000, categoria: "Cables", emoji: "🔌", descripcion: "Cable de 1 metro con conector Micro USB (V8) para cargar y transferir datos en celulares y accesorios con este tipo de puerto. Flexible y fácil de guardar. Revisa que tu equipo use Micro USB (V8): los Samsung más recientes usan USB-C.", caracteristicas: ["Micro USB (V8)", "1 metro", "Carga y datos"] },
+        { id: 14, nombre: "Cable iPhone Lightning", precio: 12000, precioAnterior: 16000, categoria: "Cables", emoji: "🔌", descripcion: "Cable USB a Lightning de 1 metro para cargar y sincronizar tu iPhone o iPad. Conector firme y cable flexible para usarlo con el cargador de la casa, el carro o el computador.", caracteristicas: ["Lightning", "1 metro", "Carga y datos"] },
+        { id: 15, nombre: "Cable iPhone tipo C", precio: 15000, precioAnterior: 20000, categoria: "Cables", emoji: "🔌", fotos: ["imagenes/optimizadas/full/Caja de Cable USB-C en Mano.jpg"], descripcion: "Cable USB-C a USB-C de 1 metro para cargar y transferir datos en iPhone 15 en adelante, iPad y celulares con USB-C. Compatible con cargadores de carga rápida. Flexible y fácil de llevar a todas partes.", caracteristicas: ["USB-C a USB-C", "1 metro", "Carga y datos"] },
+        { id: 16, nombre: "AirPods con cable originales", precio: 35000, precioAnterior: 45000, categoria: "Airpods", emoji: "🎧", descripcion: "Audífonos con cable y conector Lightning para iPhone, con micrófono integrado y control de volumen en el cable. Listos para usar al conectarlos, sin baterías ni emparejamiento. Livianos y cómodos para escuchar música, ver videos y hacer llamadas todos los días.", caracteristicas: ["Conector Lightning", "Micrófono", "Control de volumen"] },
+        { id: 17, nombre: "AirPods con cable tipo C", precio: 30000, precioAnterior: 40000, categoria: "Airpods", emoji: "🎧", descripcion: "Audífonos con cable y conector USB-C, con micrófono integrado y control en el cable: sube y baja el volumen, contesta llamadas y cambia de canción con un clic. Compatibles con iPhone 15 en adelante, iPad y dispositivos con USB-C. Sin baterías ni emparejamiento.", caracteristicas: ["Conector USB-C", "Micrófono", "Control en el cable"] },
+        { id: 18, nombre: "Redmi Buds 4 Lite", precio: 90000, precioAnterior: 120000, categoria: "Audífonos", emoji: "🎧", fotos: ["imagenes/optimizadas/full/redmi_buds_4_lite.jpg"], descripcion: "Audífonos inalámbricos ultralivianos de diseño semi in-ear, cómodos para usar durante horas. Ofrecen sonido claro con driver de 12 mm, Bluetooth 5.3, controles táctiles y modo de baja latencia para videojuegos. Incluyen estuche de carga con puerto USB-C.", caracteristicas: ["Bluetooth 5.3", "Baja latencia", "Estuche USB-C"] },
+        { id: 19, nombre: "Audífonos Clip On Ear", precio: 55000, precioAnterior: 75000, categoria: "Audífonos", emoji: "🎧", descripcion: "Audífonos inalámbricos de diseño abierto que se sujetan a la oreja como un arete, sin entrar al canal auditivo. Son livianos y cómodos para usar todo el día, y te dejan escuchar lo que pasa a tu alrededor mientras disfrutas tu música o contestas llamadas. Conexión Bluetooth y controles táctiles.", caracteristicas: ["Diseño abierto", "Bluetooth", "Livianos"] },
+        { id: 20, nombre: "Micrófono de solapa K9", precio: 55000, precioAnterior: 75000, categoria: "Micrófonos", emoji: "🎙️", fotos: ["imagenes/optimizadas/full/microfonok9.jpg"], descripcion: "Micrófonos de solapa inalámbricos para grabar videos, entrevistas, clases y lives con tu celular, sin cables. Conectas el receptor al celular y listo: sin apps ni configuraciones. Incluye 2 micrófonos, receptor USB-C con adaptador para iPhone, cable de carga y esponjas antiviento.", caracteristicas: ["Inalámbrico", "Plug and play", "USB-C + iPhone"] },
+        { id: 21, nombre: "Micrófono de solapa 2403", precio: 100000, precioAnterior: 135000, categoria: "Micrófonos", emoji: "🎙️", fotos: ["imagenes/optimizadas/full/microfono 3.jpg"], descripcion: "Sistema de micrófonos de solapa inalámbricos con estuche cargador, pensado para creadores de contenido. Graba videos, entrevistas y lives con voz clara desde tu celular. Incluye 2 micrófonos, receptor USB-C (celulares Android y iPhone 15 en adelante) y el estuche que los mantiene cargados y organizados.", caracteristicas: ["2 micrófonos", "Estuche cargador", "Receptor USB-C"] },
+        { id: 22, nombre: "Micrófono de solapa SX-30", precio: 130000, precioAnterior: 175000, categoria: "Micrófonos", emoji: "🎙️", fotos: ["imagenes/optimizadas/full/microfono4.jpg"], descripcion: "Micrófonos de solapa inalámbricos con estuche de carga y pantalla digital que muestra el nivel de batería. Graban audio claro para videos, entrevistas y transmisiones en vivo directamente en tu celular. Incluyen 2 micrófonos, receptor con conectores USB-C y Lightning, y cable de carga.", caracteristicas: ["2 micrófonos", "Pantalla digital", "USB-C + Lightning"] },
+        { id: 23, nombre: "Micrófono de solapa QYY-66", precio: 90000, precioAnterior: 120000, categoria: "Micrófonos", emoji: "🎙️", fotos: ["imagenes/optimizadas/full/microfono 2.jpg"], descripcion: "Micrófonos de solapa inalámbricos con pantalla digital de batería, ideales para lives, entrevistas y videos cortos. Su receptor 3 en 1 se conecta al celular por USB-C o Lightning, y también a equipos con entrada de 3.5 mm. Incluye 2 micrófonos y protectores antiviento.", caracteristicas: ["2 micrófonos", "Pantalla digital", "Receptor 3 en 1"] },
+        { id: 24, nombre: "Intercomunicador W10", precio: 115000, precioAnterior: 150000, categoria: "Intercomunicadores", emoji: "📡", descripcion: "Intercomunicador Bluetooth para casco de moto: contesta llamadas, escucha música y sigue el GPS sin quitar las manos del manubrio. Incluye micrófono, parlantes y kit de instalación para fijarlo fácilmente al casco, con cable de carga.", caracteristicas: ["Bluetooth", "Llamadas y música", "Para casco de moto"] },
+        { id: 25, nombre: "Intercomunicador doble Y12 Pro", precio: 185000, precioAnterior: 245000, categoria: "Intercomunicadores", emoji: "📡", descripcion: "Pack de 2 intercomunicadores Bluetooth 5.4 para casco de moto: el piloto y el parrillero (o dos motos) hablan entre sí durante el viaje, sin cables. También conectan el celular para música, llamadas y GPS. Con luces LED de colores y kit de instalación.", caracteristicas: ["Pack de 2", "Bluetooth 5.4", "Luces LED"] },
+        { id: 26, nombre: "Diadema JBL Pure Bass", precio: 80000, precioAnterior: 105000, categoria: "Diademas", emoji: "🎧", descripcion: "Diadema inalámbrica over-ear con sonido de bajos reforzados (Pure Bass), ideal para música, series y videojuegos. Se conecta por Bluetooth o con cable auxiliar de 3.5 mm, y tiene controles en el auricular para encender, ajustar el volumen y cambiar de modo. Se carga por USB-C.", caracteristicas: ["Bluetooth", "Entrada auxiliar", "Carga USB-C"] },
+        { id: 27, nombre: "Diadema Osea", precio: 105000, precioAnterior: 140000, categoria: "Diademas", emoji: "🎧", descripcion: "Audífonos tipo diadema de conducción ósea con diseño abierto: no tapan tus oídos y te dejan escuchar el entorno mientras entrenas, caminas o montas bicicleta. Con Bluetooth 5.0, resistencia al agua y sudor IPX5, hasta 5 horas de uso por carga y cable de carga incluido.", caracteristicas: ["Oído abierto", "Bluetooth 5.0", "Resistente IPX5"] },
+        { id: 28, nombre: "Diadema Osea económica", precio: 60000, precioAnterior: 80000, categoria: "Diademas", emoji: "🎧", descripcion: "Audífonos deportivos tipo diadema de conducción ósea, livianos y cómodos para correr, entrenar o caminar sin aislarte del entorno. Tienen conexión inalámbrica, función de llamadas y pantalla LED que muestra el nivel de batería. Incluyen cable de carga.", caracteristicas: ["Oído abierto", "Pantalla LED", "Con llamadas"] },
+        { id: 29, nombre: "Smartwatch HK10 Pro Max", precio: 185000, precioAnterior: 245000, categoria: "Smartwatches", emoji: "⌚", descripcion: "Smartwatch de diseño estilo Apple Watch con pantalla táctil, asistente con inteligencia artificial (WearFit GPT 2.0) y esferas creadas con IA. Cuenta con tienda de aplicaciones, álbum local, vista previa de la cámara del celular, conexión de audífonos TWS y lector de libros. Compatible con Android y iPhone con la app WearFit. Incluye 2 correas y cargador magnético.", caracteristicas: ["Asistente con IA", "Tienda de apps", "App WearFit"] },
+        { id: 30, nombre: "Smartwatch HK10 Mini", precio: 150000, precioAnterior: 200000, categoria: "Smartwatches", emoji: "⌚", descripcion: "Smartwatch compacto estilo Apple Watch con asistente de IA (WearFit GPT), monitor de frecuencia cardíaca, NFC y menú en 3D. Se sincroniza con tu celular Android o iPhone mediante la app WearFit. Incluye correa adicional y cargador magnético.", caracteristicas: ["Asistente con IA", "NFC", "Frecuencia cardíaca"] },
+        { id: 31, nombre: "Power bank iPhone", precio: 90000, precioAnterior: 120000, categoria: "Baterías portátiles", emoji: "🔋", descripcion: "Batería externa magnética estilo MagSafe para iPhone: se pega en la parte trasera del celular y lo carga sin cables, así puedes seguir usándolo mientras se carga. Diseño delgado y liviano con puerto USB-C. Compatible con iPhone 12 en adelante.", caracteristicas: ["Magnético", "Puerto USB-C", "Delgada"] },
+        { id: 32, nombre: "Aro de luz 26 cm", precio: 75000, precioAnterior: 100000, categoria: "Aros de luz", emoji: "💡", descripcion: "Aro de luz LED RGB de 26 cm con trípode ajustable y soporte para celular, ideal para selfies, videos, TikTok, maquillaje y videollamadas. Ofrece luz fría, cálida y mixta, 10 niveles de brillo y 9 modos de color, con control en el cable.", caracteristicas: ["Luz RGB", "Trípode incluido", "10 niveles"] },
+        { id: 33, nombre: "Aro de luz 33 cm", precio: 90000, precioAnterior: 120000, categoria: "Aros de luz", emoji: "💡", descripcion: "Aro de luz LED RGB de 33 cm con trípode ajustable y soporte para celular, ideal para selfies, videos, TikTok, maquillaje y videollamadas. Ofrece luz fría, cálida y mixta, 10 niveles de brillo y 9 modos de color, con control en el cable.", caracteristicas: ["Luz RGB", "Trípode incluido", "10 niveles"] },
+        { id: 34, nombre: "Aro de luz 43 cm", precio: 170000, precioAnterior: 225000, categoria: "Aros de luz", emoji: "💡", descripcion: "Aro de luz LED RGB de gran tamaño con 16 colores, 3 modos de luz (fría, cálida y mixta) y control de brillo, color y modo. Trae trípode ajustable de hasta 2,1 m y soporte ajustable para celular: ideal para lives, videos, fotografía y maquillaje.", caracteristicas: ["16 colores RGB", "Trípode 2,1 m", "3 modos de luz"] },
+        { id: 35, nombre: "Aro de luz 56 cm", precio: 225000, precioAnterior: 300000, categoria: "Aros de luz", emoji: "💡", descripcion: "Aro de luz LED RGB de 56 cm con 16 colores, 3 modos de luz (fría, cálida y mixta) y control de brillo, color y modo. Trae trípode ajustable de hasta 2,1 m y soporte ajustable para celular: ideal para lives, videos, fotografía y maquillaje.", caracteristicas: ["16 colores RGB", "Trípode 2,1 m", "3 modos de luz"] },
+        { id: 36, nombre: "Termo Stanley 40 onzas", precio: 95000, precioAnterior: 125000, categoria: "Termos", emoji: "🥤", descripcion: "Termo tipo Stanley de 40 oz (aprox. 1,2 litros) en acero inoxidable con asa ergonómica y tapa con pitillo, ideal para llevar agua, jugos o bebidas frías todo el día. Su base cónica encaja en la mayoría de portavasos de carro. Ayuda a mantener tus bebidas frías o calientes por más tiempo.", caracteristicas: ["40 oz", "Acero inoxidable", "Con asa"] },
+        { id: 37, nombre: "Termo Stanley 40 onzas antiderrame", precio: 105000, precioAnterior: 140000, categoria: "Termos", emoji: "🥤", descripcion: "Termo tipo Stanley de 40 oz con tapa antiderrame y pitillo, pensado para llevarlo en el bolso, la oficina o el gimnasio con menos riesgo de derrames. Acero inoxidable con asa cómoda que ayuda a mantener tus bebidas frías o calientes por más tiempo.", caracteristicas: ["40 oz", "Tapa antiderrame", "Acero inoxidable"] },
+        { id: 38, nombre: "Termo Stanley 30 onzas", precio: 90000, precioAnterior: 120000, categoria: "Termos", emoji: "🥤", descripcion: "Termo tipo Stanley de 30 oz con tapa antiderrame, pitillo abatible y manija tipo correa para llevarlo cómodo a todas partes. Acero inoxidable que ayuda a mantener tus bebidas frías o calientes por más tiempo.", caracteristicas: ["30 oz", "Tapa antiderrame", "Acero inoxidable"] },
+        { id: 39, nombre: "Apple Pencil", precio: 145000, precioAnterior: 195000, categoria: "Accesorios", emoji: "✏️", descripcion: "Lápiz digital estilo Apple Pencil para iPad con punta fina de precisión, ideal para escribir, dibujar, subrayar y tomar apuntes a mano. Diseño liviano y cómodo en acabado blanco, recargable. Perfecto para estudiantes, diseñadores y quienes toman notas a diario.", caracteristicas: ["Para iPad", "Punta de precisión", "Recargable"] }
       ]
     };
     /* ================================================ */
 
-    const PRODUCT_DATA_TO_ADD = {
-      1: { precioAntes: 120000 },
-      2: { precioAntes: 120000 },
-      3: { precioAntes: 119000 },
-      4: { precioAntes: 99000 },
-      5: {
-        precioAntes: 199000,
-        caracteristicas: ["Diseño over-ear", "Bluetooth", "Almohadillas acolchadas", "Controles integrados"],
-        incluye: ["Diadema", "Cable o accesorios según presentación"]
-      },
-      6: {
-        precioAntes: 159000,
-        caracteristicas: ["Diseño over-ear", "Bluetooth", "Almohadillas acolchadas", "Diadema ajustable"]
-      },
-      7: {
-        precioAntes: 49900,
-        descripcion: "Base de carga inalámbrica magnética diseñada para facilitar la conexión del teléfono compatible. Se acopla mediante imanes a equipos compatibles con carga magnética y permite cargar sin conectar un cable directamente al dispositivo.",
-        caracteristicas: ["Carga inalámbrica", "Acople magnético", "Diseño compacto", "Compatible con equipos habilitados para carga inalámbrica magnética"],
-        incluye: ["Base de carga", "Cable según presentación"]
-      },
-      8: {
-        precioAntes: 39900,
-        descripcion: "Cargador magnético para Apple Watch compatible. Su superficie permite ubicar el reloj para iniciar la carga de forma sencilla, sin necesidad de conectar un puerto directamente al dispositivo.",
-        caracteristicas: ["Carga magnética", "Diseño portátil", "Conexión USB"],
-        incluye: ["Cargador magnético"]
-      },
-      9: {
-        precioAntes: 59900,
-        descripcion: "Adaptador de corriente de hasta 40W con salida USB-C, pensado para cargar dispositivos compatibles de forma rápida y práctica. Su formato compacto facilita llevarlo en el bolso o utilizarlo en casa y la oficina.",
-        caracteristicas: ["Potencia anunciada de 40W", "Puerto USB-C", "Carga rápida en equipos compatibles", "Diseño compacto"],
-        incluye: ["Adaptador de corriente", "Cable USB-C según presentación"]
-      },
-      10: {
-        precioAntes: 49900,
-        descripcion: "Adaptador de corriente de 35W para cargar dispositivos compatibles mediante conexión USB-C. Una alternativa práctica para el uso diario, con formato compacto y potencia adecuada para equipos que admiten carga rápida.",
-        caracteristicas: ["Potencia anunciada de 35W", "Conexión USB-C", "Carga rápida en equipos compatibles"],
-        incluye: ["Adaptador", "Cable según presentación"]
-      },
-      11: {
-        precioAntes: 109900,
-        descripcion: "Estación de carga magnética 3 en 1 que permite organizar la carga de varios dispositivos compatibles en un solo accesorio. Su diseño ayuda a mantener el escritorio o la mesa de noche más ordenados y reduce la cantidad de cargadores separados.",
-        caracteristicas: ["Diseño 3 en 1", "Carga inalámbrica", "Acople magnético", "Formato plegable o compacto según presentación"],
-        incluye: ["Base de carga", "Cable de alimentación"]
-      },
-      12: {
-        precioAntes: 44900,
-        descripcion: "Adaptador de corriente USB-C para cargar iPhone y otros dispositivos compatibles. Su tamaño compacto lo hace práctico para llevarlo a cualquier lugar y utilizarlo con un cable USB-C adecuado para tu equipo.",
-        caracteristicas: ["Salida USB-C", "Diseño compacto", "Compatible con cables USB-C", "Carga rápida en dispositivos compatibles"],
-        incluye: ["Cabeza de cargador"]
-      },
-      13: {
-        precioAntes: 19900,
-        descripcion: "Cable de carga para dispositivos Samsung compatibles. Es práctico para conectar el teléfono a un adaptador de corriente o a un puerto USB y realizar la carga diaria.",
-        caracteristicas: ["Conexión USB", "Para carga de dispositivos compatibles", "Diseño flexible"],
-        incluye: ["Cable de carga"]
-      },
-      14: {
-        precioAntes: 24900,
-        descripcion: "Cable con conector Lightning para cargar y conectar dispositivos Apple compatibles. Ideal para utilizar con un adaptador USB adecuado o con el puerto de un computador.",
-        caracteristicas: ["Conector Lightning", "Carga de dispositivos compatibles", "Diseño práctico"],
-        incluye: ["Cable Lightning"]
-      },
-      15: {
-        precioAntes: 29900,
-        descripcion: "Cable USB-C para cargar dispositivos compatibles y conectarlos a adaptadores o computadores con este puerto. Una opción versátil para equipos actuales que utilizan conexión tipo C.",
-        caracteristicas: ["Conectores USB-C", "Carga de dispositivos compatibles", "Diseño flexible"],
-        incluye: ["Cable USB-C"]
-      },
-      16: {
-        precioAntes: 29900,
-        descripcion: "Audífonos alámbricos con diseño clásico, pensados para escuchar música y atender llamadas sin depender de una conexión Bluetooth. Se conectan directamente al puerto compatible del dispositivo.",
-        caracteristicas: ["Conexión por cable", "Micrófono integrado", "Control de reproducción y llamadas", "Diseño ligero"],
-        incluye: ["Audífonos con cable"]
-      },
-      17: {
-        precioAntes: 39900,
-        descripcion: "Audífonos alámbricos con conector USB-C para dispositivos compatibles. Permiten escuchar música y atender llamadas con conexión directa, sin emparejamiento ni recarga de batería.",
-        caracteristicas: ["Conector USB-C", "Micrófono integrado", "Control de reproducción y llamadas", "Conexión directa"],
-        incluye: ["Audífonos con cable USB-C"]
-      },
-      18: {
-        precioAntes: 89900,
-        descripcion: "Audífonos Bluetooth ligeros con diseño semi-in-ear y estuche de carga USB-C. Incorporan controles táctiles, modo de baja latencia y reducción de ruido mediante inteligencia artificial para llamadas. Su batería ofrece hasta 5 horas de reproducción por carga y hasta 20 horas con el estuche, según las condiciones de uso.",
-        caracteristicas: ["Bluetooth 5.3", "Drivers de 12 mm", "Hasta 20 horas con estuche", "Controles táctiles", "Resistencia IP54"],
-        incluye: ["Par de audífonos", "Estuche de carga", "Cable de carga según presentación"]
-      }
-    };
 
-    CONFIG.productos.forEach(product => {
-      const additions = PRODUCT_DATA_TO_ADD[product.id];
-      if (!additions) return;
-      if (product.precioAnterior == null) product.precioAnterior = additions.precioAntes;
-      if ((!product.descripcion || !product.descripcion.trim()) && additions.descripcion) {
-        product.descripcion = additions.descripcion;
-      }
-      if ((!Array.isArray(product.caracteristicas) || !product.caracteristicas.length) && additions.caracteristicas) {
-        product.caracteristicas = additions.caracteristicas;
-      }
-      if ((!Array.isArray(product.incluye) || !product.incluye.length) && additions.incluye) {
-        product.incluye = additions.incluye;
-      }
-    });
 
     const $ = id => document.getElementById(id);
     let cart = {}, cat = "Recomendados";
@@ -1838,6 +1811,9 @@
     const lines = () => CONFIG.productos.filter(p => cart[p.id]).map(p => ({ p, q: cart[p.id] }));
     const total = () => lines().reduce((s, l) => s + l.p.precio * l.q, 0);
     const count = () => lines().reduce((s, l) => s + l.q, 0);
+    const FREE_SHIPPING_THRESHOLD = 70000;
+    const hasSiliconeCaseGift = product => Array.isArray(product.incluye) &&
+      product.incluye.some(item => typeof item === "string" && /case de silicona/i.test(item));
     const productPhotos = p => (Array.isArray(p.fotos) ? p.fotos : p.foto ? [p.foto] : []).filter(Boolean).slice(0, 4);
     const productPreview = p => p.portada || productPhotos(p)[0];
     const optimizedImageVariant = (src, variant) => src && src.startsWith("imagenes/optimizadas/full/")
@@ -1871,7 +1847,6 @@
       cart: '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h2.2l2.2 11h10.2l2-8H6.4"/><circle cx="9.5" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>',
       search: '<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
       shield: '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.6-8 9-4.8-1.4-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>',
-      truck: '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h11v12H3zM14 10h4l3 3v5h-7z"/><circle cx="7.5" cy="18" r="1.5"/><circle cx="17.5" cy="18" r="1.5"/></svg>',
       gift: '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10h18v11H3zM2 7h20v3H2zM12 7v14M12 7H8.5a2.5 2.5 0 1 1 2.5-2.5V7M12 7h3.5A2.5 2.5 0 1 0 13 4.5V7"/></svg>',
       check: '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg>',
       next: '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>'
@@ -2029,18 +2004,14 @@
         ? p.incluye.filter(item => typeof item === "string" && item.trim())
         : [];
       const freeItems = includedItems.filter(item => !/(env[ií]o|garant[ií]a)/i.test(item));
-      const hasFreeShipping = includedItems.some(item => /env[ií]o gratis/i.test(item));
+      const hasCaseGift = hasSiliconeCaseGift(p);
+      const otherIncludedItems = freeItems.filter(item => !/case de silicona/i.test(item));
       const hasWarranty = typeof CONFIG.garantia === "string" && CONFIG.garantia.trim();
       const trustItems = [];
       if (hasWarranty) trustItems.push({ icon: I.shield, text: CONFIG.garantia });
-      if (hasFreeShipping) trustItems.push({ icon: I.truck, text: "Envío gratis a toda Colombia" });
       if (freeItems.length) {
-        const hasCover = freeItems.some(item => /forro/i.test(item));
-        const hasLanyard = freeItems.some(item => /cuerda/i.test(item));
-        const giftText = hasCover && hasLanyard
-          ? "Forro y cuerda incluidos"
-          : `${freeItems.slice(0, 2).join(" y ")} incluidos`;
-        trustItems.push({ icon: I.gift, text: giftText });
+        const giftText = hasCaseGift ? "Case de silicona" : freeItems.slice(0, 2).join(" y ");
+        trustItems.push({ icon: I.gift, text: giftText, expiry: hasCaseGift });
       }
       const currentPrice = Number(p.precio);
       const previousPrice = Number(p.precioAnterior);
@@ -2063,17 +2034,17 @@
         </div>
         ${hasDiscount ? `<p class="detail-savings">Ahorras ${money(savings)}</p>` : ""}
       </div>` : ""}
-    ${trustItems.length ? `<div class="detail-trust" aria-label="Beneficios">${trustItems.slice(0, 3).map(item => `<div class="detail-trust-card"><span aria-hidden="true">${item.icon}</span><span>${item.text}</span></div>`).join("")}</div>` : ""}
+    ${trustItems.length ? `<div class="detail-trust" aria-label="Beneficios">${trustItems.slice(0, 3).map(item => `<div class="detail-trust-card${item.expiry ? " has-expiry" : ""}">${item.expiry ? '<span class="detail-trust-expiry">Válido hasta 25 dic.</span>' : ""}<span aria-hidden="true">${item.icon}</span><span>${item.text}</span></div>`).join("")}</div>` : ""}
     ${description ? `
       <section class="detail-description" aria-labelledby="detailDescriptionTitle">
         <h3 class="detail-section-title" id="detailDescriptionTitle">Descripción</h3>
         <p class="detail-desc" id="detailDescriptionText">${description}</p>
         <button class="detail-description-toggle" id="detailDescriptionToggle" type="button" aria-expanded="false" onclick="toggleDetailDescription()">Ver más</button>
       </section>` : ""}
-    ${freeItems.length ? `
+    ${otherIncludedItems.length ? `
       <section class="detail-includes" aria-labelledby="detailIncludesTitle">
         <h3 id="detailIncludesTitle">Incluye gratis</h3>
-        <ul>${freeItems.map(item => `<li><span class="detail-check" aria-hidden="true">${I.check}</span><span>${item}</span></li>`).join("")}</ul>
+        <ul>${otherIncludedItems.map(item => `<li><span class="detail-check" aria-hidden="true">${I.check}</span><span>${item}</span></li>`).join("")}</ul>
       </section>` : ""}`;
       $("detailBuybar").innerHTML = `
         <div class="detail-buybar-price">
@@ -2216,19 +2187,46 @@
       cartToastTimer = setTimeout(() => $("cartToast").classList.remove("show"), 2600);
     }
 
+    function drawShippingProgress(cartTotal) {
+      const progressValue = Math.min(Math.max(cartTotal, 0), FREE_SHIPPING_THRESHOLD);
+      const remaining = FREE_SHIPPING_THRESHOLD - progressValue;
+      const percentage = (progressValue / FREE_SHIPPING_THRESHOLD) * 100;
+      const message = remaining === 0
+        ? "¡Envío gratis por temporada desbloqueado!"
+        : cartTotal === 0
+          ? `Agrega ${money(FREE_SHIPPING_THRESHOLD)} en productos y obtén envío gratis por temporada.`
+          : `Te faltan ${money(remaining)} para obtener envío gratis por temporada.`;
+
+      $("shippingProgress").classList.toggle("is-unlocked", remaining === 0);
+      $("shippingProgress").innerHTML = `
+        <p class="shipping-progress-copy" aria-live="polite">${message}</p>
+        <div class="shipping-progress-track" role="progressbar"
+          aria-label="Progreso para obtener envío gratis por temporada"
+          aria-valuemin="0" aria-valuemax="${FREE_SHIPPING_THRESHOLD}"
+          aria-valuenow="${progressValue}" aria-valuetext="${money(progressValue)} de ${money(FREE_SHIPPING_THRESHOLD)}">
+          <span class="shipping-progress-fill" style="width:${percentage}%"></span>
+        </div>`;
+    }
+
     function drawCart() {
-      $("verCarrito").innerHTML = `${I.cart}<span>Ver pedido (${count()}) · <b class="y">${money(total())}</b></span><span class="chev">${I.next}</span>`;
+      const cartTotal = total();
+      $("verCarrito").innerHTML = `${I.cart}<span>Ver pedido (${count()}) · <b class="y">${money(cartTotal)}</b></span><span class="chev">${I.next}</span>`;
       $("badge").textContent = count();
+      drawShippingProgress(cartTotal);
       $("items").innerHTML = lines().length ? lines().map(({ p, q }) => `
     <div class="row">
-      <div class="t"><div class="name">${p.nombre}</div><div class="price">${money(p.precio * q)}</div></div>
+      <div class="t">
+        <div class="name">${p.nombre}</div>
+        <div class="price">${money(p.precio * q)}</div>
+        ${hasSiliconeCaseGift(p) ? `<div class="cart-gift">${I.gift}<span>Case de silicona de obsequio · válido hasta el 25 de diciembre</span></div>` : ""}
+      </div>
       <div class="qty">
         <button onclick="add(${p.id},-1)" aria-label="Quitar uno">−</button>
         <span>${q}</span>
         <button onclick="add(${p.id},1)" aria-label="Agregar uno">+</button>
       </div>
     </div>`).join("") : `<p class="price">Tu carrito está vacío. Agrega productos para verlos aquí.</p>`;
-      $("total").textContent = money(total());
+      $("total").textContent = money(cartTotal);
     }
 
     const openCart = () => {
