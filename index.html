@@ -304,7 +304,7 @@
       background: #101010
     }
 
-    .hero-image,
+    .tc-hero,
     .hero-shade {
       position: absolute;
       inset: 0;
@@ -312,10 +312,32 @@
       height: 100%
     }
 
-    .hero-image {
+    .tc-hero {
       z-index: -2;
+      overflow: hidden;
+      background: #101010
+    }
+
+    .tc-hero__track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform .5s ease;
+      will-change: transform
+    }
+
+    .tc-hero__slide {
+      flex: 0 0 100%;
+      min-width: 0;
+      height: 100%
+    }
+
+    .tc-hero__slide img {
+      display: block;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      object-position: 64% 52%
+      object-position: center
     }
 
     .hero-shade {
@@ -489,6 +511,49 @@
       color: var(--brand)
     }
 
+    .dd-stock-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin: 4px 0 6px
+    }
+
+    .dd-stock-dot {
+      position: relative;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      flex-shrink: 0;
+      animation: dd-stock-blink 1.6s ease-in-out infinite
+    }
+
+    .dd-stock-dot::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: #22c55e;
+      animation: dd-stock-ring 1.6s ease-out infinite
+    }
+
+    .dd-stock-text {
+      color: #22c55e;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .2px
+    }
+
+    @keyframes dd-stock-blink {
+      0%, 100% { opacity: 1 }
+      50% { opacity: .35 }
+    }
+
+    @keyframes dd-stock-ring {
+      0% { transform: scale(1); opacity: .6 }
+      100% { transform: scale(2.6); opacity: 0 }
+    }
+
     .btn {
       display: flex;
       align-items: center;
@@ -593,63 +658,52 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 64px;
-      height: 64px;
+      width: 58px;
+      height: 58px;
       border: 0;
       border-radius: 50%;
       background: #25d366;
       color: #fff;
       text-decoration: none;
-      transition: transform .18s ease
+      box-shadow: 0 4px 20px rgba(37, 211, 102, .45);
+      animation: dd-wa-pulse 2.5s infinite;
+      transition: transform .2s ease, box-shadow .2s ease
     }
 
     .whatsapp-help:hover {
-      transform: scale(1.08)
+      transform: scale(1.08);
+      box-shadow: 0 6px 28px rgba(37, 211, 102, .6)
     }
 
-    .whatsapp-icon {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 150%;
-      height: 150%;
-      max-width: none;
-      object-fit: contain;
-      transform: translate(-50%, -50%);
+    .whatsapp-help svg {
+      width: 32px;
+      height: 32px;
+      fill: #fff;
+      stroke: none;
       pointer-events: none
     }
 
-    .whatsapp-mark {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      border-radius: 50%;
-      mix-blend-mode: screen;
-      transform: translate(-50%, -50%);
-      pointer-events: none
+    @keyframes dd-wa-pulse {
+      0%, 100% { box-shadow: 0 4px 20px rgba(37, 211, 102, .45) }
+      50% { box-shadow: 0 4px 30px rgba(37, 211, 102, .75), 0 0 0 8px rgba(37, 211, 102, .1) }
     }
 
     .whatsapp-tip {
       position: absolute;
       top: 50%;
       right: calc(100% + 10px);
-      padding: 10px 14px;
-      border: 1px solid #111;
-      border-radius: 12px;
-      background: #fff;
-      color: #111;
-      font-size: .9rem;
-      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: #111;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
       white-space: nowrap;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, .25);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
       transform: translate(8px, -50%);
-      transition: opacity .18s ease, transform .18s ease, visibility .18s ease
+      transition: opacity .2s ease, transform .2s ease, visibility .2s ease
     }
 
     .whatsapp-help:hover .whatsapp-tip,
@@ -657,6 +711,14 @@
       opacity: 1;
       visibility: visible;
       transform: translate(0, -50%)
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .whatsapp-help,
+      .dd-stock-dot,
+      .dd-stock-dot::after {
+        animation: none
+      }
     }
 
     #sheet,
@@ -1421,69 +1483,107 @@
 
     .site-footer {
       padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px));
-      border-top: 1px solid rgba(255, 255, 255, .08);
-      background: linear-gradient(180deg, var(--bg) 0%, #171717 180px);
+      border-top: 1px solid var(--line);
+      background: #101010;
       color: var(--text)
     }
 
     .footer-main {
-      padding: 30px 16px 26px
+      padding: 52px 24px 36px
     }
 
     .footer-grid {
       display: grid;
-      grid-template-columns: 1.2fr 1fr 1fr;
-      gap: 28px;
-      max-width: 1000px;
+      grid-template-columns: 1.5fr repeat(3, minmax(0, 1fr));
+      gap: 40px;
+      max-width: 1200px;
       margin: auto
     }
 
     .footer-brand img {
       display: block;
-      width: 125%;
-      height: 136px;
-      max-width: none;
-      object-fit: cover;
-      object-position: center
+      width: 190px;
+      height: 76px;
+      max-width: 100%;
+      object-fit: contain;
+      object-position: left
     }
 
     .footer-brand p {
-      margin: 8px 0 0;
+      max-width: 280px;
+      margin: 12px 0 0;
       color: var(--muted);
-      line-height: 1.5
+      font-size: .9rem;
+      line-height: 1.7
     }
 
     .footer-column h2 {
-      margin: 0 0 14px;
-      color: var(--brand);
-      font-size: 1.05rem;
-      text-align: center
+      margin: 0 0 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+      color: var(--text);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-align: left;
+      text-transform: uppercase
     }
 
     .footer-links {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 8px
+      align-items: flex-start;
+      gap: 10px
     }
 
     .footer-links a {
-      color: inherit;
-      text-align: center;
-      text-decoration: none
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: .9rem;
+      line-height: 1.45;
+      text-decoration: none;
+      transition: color .2s ease, padding-left .2s ease
     }
 
     .footer-links a:hover {
       color: var(--brand);
-      text-decoration: underline
+      padding-left: 4px
+    }
+
+    .footer-links a::before {
+      width: 4px;
+      height: 4px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--brand);
+      content: "";
+      opacity: 0;
+      transition: opacity .2s ease
+    }
+
+    .footer-links a:hover::before {
+      opacity: 1
     }
 
     .footer-bottom {
-      padding: 10px 16px;
+      padding: 18px 24px;
       border-top: 1px solid var(--line);
-      background: #171717;
+      background: #0a0a0a;
       color: var(--muted);
       text-align: center
+    }
+
+    @media (max-width:900px) {
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 32px
+      }
+
+      .footer-brand {
+        grid-column: 1 / -1
+      }
     }
 
     @media (max-width:600px) {
@@ -1537,8 +1637,8 @@
         margin: 0 0 24px
       }
 
-      .hero-image {
-        object-position: 58% center
+      .tc-hero__slide img {
+        object-position: center 46%
       }
 
       .hero-shade {
@@ -1557,13 +1657,8 @@
       .whatsapp-help {
         right: 12px;
         bottom: calc(104px + env(safe-area-inset-bottom, 0px));
-        width: 64px;
-        height: 64px
-      }
-
-      .whatsapp-mark {
-        width: 100%;
-        height: 100%
+        width: 58px;
+        height: 58px
       }
 
       .whatsapp-tip {
@@ -1575,11 +1670,11 @@
 
       .footer-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 22px 18px
+        gap: 28px 18px
       }
 
       .footer-main {
-        padding: 28px 20px 24px
+        padding: 42px 20px 28px
       }
 
       .footer-brand {
@@ -1642,6 +1737,10 @@
         animation-iteration-count: 1 !important;
         transition-duration: .01ms !important
       }
+
+      .tc-hero__track {
+        transition: none
+      }
     }
   </style>
 </head>
@@ -1659,8 +1758,19 @@
   </div>
   <main id="contenido">
     <section class="hero" aria-labelledby="heroTitle">
-      <img class="hero-image" src="imagenes/Usadas/full__AirPods Pro sobre escritorio oscuro_resultado.webp" alt="" width="1600" height="900"
-        fetchpriority="high">
+      <section class="tc-hero" aria-label="Imágenes destacadas" aria-roledescription="carrusel" data-delay="3000">
+        <div class="tc-hero__track">
+          <div class="tc-hero__slide" role="group" aria-roledescription="diapositiva" aria-label="1 de 3">
+            <img src="imagenes/Usadas/full__AirPods Pro sobre escritorio oscuro_resultado.webp" alt="" width="1600" height="900" fetchpriority="high">
+          </div>
+          <div class="tc-hero__slide" role="group" aria-roledescription="diapositiva" aria-label="2 de 3">
+            <img src="imagenes/Usadas/Auriculares premium sobre escritorio acogedor.webp" alt="" width="1199" height="1312">
+          </div>
+          <div class="tc-hero__slide" role="group" aria-roledescription="diapositiva" aria-label="3 de 3">
+            <img src="imagenes/Usadas/airpodspro2-blancos-estuche.webp" alt="" width="1230" height="1278">
+          </div>
+        </div>
+      </section>
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-content">
         <div class="hero-copy">
@@ -1688,17 +1798,30 @@
           </a>
           <p>Conectamos contigo a través de la tecnología.</p>
         </div>
-        <section class="footer-column" aria-labelledby="footerPolicies">
-          <h2 id="footerPolicies">Nuestras políticas</h2>
-          <nav class="footer-links" aria-label="Políticas y envíos">
-            <a id="footerReturns" href="#">Devoluciones y garantía</a>
-            <a id="footerShipping" href="#">Envíos</a>
+        <section class="footer-column" aria-labelledby="footerCategoriesTitle">
+          <h2 id="footerCategoriesTitle">Categorías</h2>
+          <nav class="footer-links" id="footerCategoryLinks" aria-label="Categorías de productos">
+            <a href="#cats" data-footer-category="AirPods">AirPods</a>
+            <a href="#cats" data-footer-category="Apple">Apple</a>
+            <a href="#cats" data-footer-category="Smart Watch">Smart Watch</a>
+            <a href="#cats" data-footer-category="Stanleys">Stanleys</a>
+            <a href="#cats" data-footer-category="Creación de contenido">Creación de contenido</a>
+            <a href="#cats" data-footer-category="Intercomunicadores">Intercomunicadores</a>
+            <a href="#cats" data-footer-category="Recomendados">Recomendados</a>
+            <a href="#cats" data-footer-category="Todos">Ver todos</a>
+          </nav>
+        </section>
+        <section class="footer-column" aria-labelledby="footerInfoTitle">
+          <h2 id="footerInfoTitle">Información</h2>
+          <nav class="footer-links" aria-label="Información de la tienda">
+            <a id="footerShipping" href="#">Envíos y entregas</a>
             <a href="guia.html">Datos para la guía</a>
           </nav>
         </section>
-        <section class="footer-column" aria-labelledby="footerSupport">
-          <h2 id="footerSupport">Servicio al cliente</h2>
-          <nav class="footer-links" aria-label="Atención al cliente">
+        <section class="footer-column" aria-labelledby="footerPolicies">
+          <h2 id="footerPolicies">Políticas y ayuda</h2>
+          <nav class="footer-links" aria-label="Políticas y atención">
+            <a id="footerReturns" href="#">Devoluciones y garantía</a>
             <a id="footerWhatsapp" href="#">Escríbenos por WhatsApp</a>
           </nav>
         </section>
@@ -1712,11 +1835,11 @@
   <div id="bar"><button id="verCarrito"></button></div>
 
   <a class="whatsapp-help" id="whatsappHelp" href="#" target="_blank" rel="noopener noreferrer"
-    aria-label="Escríbenos por WhatsApp" aria-describedby="whatsappTip">
-    <span class="whatsapp-tip" id="whatsappTip" role="tooltip">¿Necesitas ayuda? Escríbenos</span>
-    <span class="whatsapp-mark" aria-hidden="true">
-      <img class="whatsapp-icon" src="imagenes/Usadas/whatssapp_resultado.webp" alt="" width="64" height="64">
-    </span>
+    aria-label="Contáctanos por WhatsApp" aria-describedby="whatsappTip">
+    <span class="whatsapp-tip" id="whatsappTip" role="tooltip">¡Escríbenos!</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+    </svg>
   </a>
 
   <div id="sheet">
@@ -1753,7 +1876,7 @@
       moneda: "$",
       productos: [
         { id: 1, nombre: "Airpods Pro 2 Negros", precio: 85000, precioAnterior: 120000, categoria: "Airpods", emoji: "🎧", portada: "imagenes/Usadas/full__airpodsnegros2_resultado.webp", fotos: ["imagenes/Usadas/full__negros1_resultado.webp", "imagenes/Usadas/full__negros2_resultado.webp", "imagenes/Usadas/full__negro3_resultado.webp", "imagenes/Usadas/full__negros4_resultado.webp", "imagenes/Usadas/airpodsprocajanegra.webp"], descripcion: "Audífonos inalámbricos con diseño in-ear en acabado negro. Ofrecen cancelación de ruido, modo transparencia para escuchar tu entorno, sonido envolvente y controles táctiles. Incluyen estuche de carga con cable USB-C y conexión Bluetooth rápida. La caja incluye una cuerda de seguridad.", caracteristicas: ["Bluetooth", "Cancelación de ruido", "Estuche USB-C"], incluye: ["Case de silicona"], recomendado: true },
-        { id: 2, nombre: "Airpods Pro 2 Blancos", precio: 85000, precioAnterior: 110000, categoria: "Airpods", emoji: "🎧", emojis: ["🎧", "🎶", "✨"], portada: "imagenes/Usadas/full__airpodspro2_resultado.webp", fotos: ["imagenes/Usadas/airpodspro2-blancos-estuche-fondo-oscuro.webp", "imagenes/Usadas/airpodspro2-blancos-contenido-caja.webp", "imagenes/Usadas/airpodspro2-blancos-estuche-oscuro.webp", "imagenes/Usadas/airpodspro2-blancos-emparejamiento.webp", "imagenes/Usadas/5_resultado.webp"], descripcion: "Audífonos inalámbricos in-ear en clásico color blanco. Cuentan con cancelación de ruido, modo transparencia, controles táctiles y sonido envolvente. El estuche de carga te da horas extra de uso y se carga por USB-C. La caja incluye una cuerda de seguridad.", caracteristicas: ["Bluetooth", "Cancelación de ruido", "Estuche USB-C"], incluye: ["Case de silicona"], recomendado: true },
+        { id: 2, nombre: "Airpods Pro 2 Blancos", precio: 85000, precioAnterior: 110000, categoria: "Airpods", emoji: "🎧", emojis: ["🎧", "🎶", "✨"], portada: "imagenes/Usadas/full__airpodspro2_resultado.webp", fotos: ["imagenes/Usadas/5_resultado.webp", "imagenes/Usadas/airpodspro2-blancos-estuche-fondo-oscuro.webp", "imagenes/Usadas/airpodspro2-blancos-contenido-caja.webp", "imagenes/Usadas/airpodspro2-blancos-estuche-oscuro.webp", "imagenes/Usadas/airpodspro2-blancos-emparejamiento.webp"], descripcion: "Audífonos inalámbricos in-ear en clásico color blanco. Cuentan con cancelación de ruido, modo transparencia, controles táctiles y sonido envolvente. El estuche de carga te da horas extra de uso y se carga por USB-C. La caja incluye una cuerda de seguridad.", caracteristicas: ["Bluetooth", "Cancelación de ruido", "Estuche USB-C"], incluye: ["Case de silicona"], recomendado: true },
         { id: 3, nombre: "Airpods Pro 3", precio: 95000, precioAnterior: 130000, categoria: "Airpods", emoji: "🎧", emojis: ["🎧", "🎼", "🔋"], portada: "imagenes/Usadas/full__airpodspro3_resultado.webp", fotos: ["imagenes/Usadas/full__airpodspro3_resultado.webp"], descripcion: "La versión más completa de la línea. Tienen un diseño in-ear ajustado y cómodo con almohadillas intercambiables. Ofrecen cancelación de ruido mejorada, modo transparencia, sonido envolvente y controles táctiles. Vienen con estuche de carga USB-C y conexión Bluetooth estable. La caja incluye una cuerda de seguridad.", caracteristicas: ["Bluetooth", "Cancelación de ruido", "Estuche USB-C"], incluye: ["Case de silicona"], recomendado: true },
         { id: 4, nombre: "Airpods Series 4", precio: 80000, precioAnterior: 110000, categoria: "Airpods", emoji: "🎧", emojis: ["🎧", "🎼", "🔋"], portada: "imagenes/Usadas/full__airpodsseries4_resultado.webp", fotos: ["imagenes/Usadas/full__airpodsseries4_resultado.webp", "imagenes/Usadas/apseries4.webp", "imagenes/Usadas/apseries4(1).webp", "imagenes/Usadas/full__Caja de AirPods con garantía destacada_resultado.webp"], descripcion: "Audífonos inalámbricos de diseño abierto, ligeros y cómodos para usar todo el día. Ofrecen buen sonido para música y llamadas, controles táctiles, conexión Bluetooth y estuche de carga compacto con USB-C. La caja incluye una cuerda de seguridad.", caracteristicas: ["Diseño abierto", "Bluetooth", "Estuche USB-C"], incluye: ["Case de silicona"], recomendado: true },
         { id: 5, nombre: "Airpods Max 1.1", precio: 160000, precioAnterior: 210000, categoria: "Diademas", emoji: "🎧", emojis: ["🎧", "🎵", "🔊"], fotos: ["imagenes/Usadas/full__airpodsmax_resultado.webp", "imagenes/Usadas/airpodsmaxazul.webp", "imagenes/Usadas/airpodsmaxcaja1.webp", "imagenes/Usadas/airpodsmaxcaja2.webp", "imagenes/Usadas/airpodsmaxcaja3.webp", "imagenes/Usadas/airpodsmaxmorado.webp", "imagenes/Usadas/airpodsmaxnegro.webp", "imagenes/Usadas/airpodsmaxplata.webp", "imagenes/Usadas/airpodsmaxrosa.webp"], descripcion: "Diadema inalámbrica over-ear con almohadillas acolchadas y banda ajustable, pensada para escuchar música, ver videos y hacer llamadas por horas con comodidad. Incluye botón de control de ruido, corona digital para volumen y reproducción, y luz de estado. Conexión Bluetooth y estuche protector incluido.", caracteristicas: ["Control de ruido", "Corona digital", "Bluetooth"], recomendado: true },
@@ -1899,8 +2022,8 @@
     $("logo").innerHTML = CONFIG.logo
       ? `<img src="${CONFIG.logo}" alt="${CONFIG.negocio}" width="190" height="76">`
       : `<b>${m ? m[1] + "<i>" + m[2] + "</i>" : CONFIG.negocio}</b><span class="bars"><span></span><span></span><span></span></span>`;
-    $("whatsappHelp").href = `https://wa.me/${CONFIG.whatsapp}`;
     const whatsappUrl = `https://wa.me/${CONFIG.whatsapp}`;
+    $("whatsappHelp").href = `${whatsappUrl}?text=${encodeURIComponent("Hola 👋 Vi su tienda y me interesa conocer los productos. ¿Me pueden ayudar?")}`;
     $("heroWhatsapp").href = whatsappUrl;
     $("footerWhatsapp").href = whatsappUrl;
     $("footerReturns").href = `${whatsappUrl}?text=${encodeURIComponent("Hola, quisiera conocer la política de devoluciones y garantía.")}`;
@@ -1999,7 +2122,10 @@
       </button>
       <div class="info">
         <div class="pr">${money(p.precio)}</div>
-        ${CONFIG.garantia ? `<div class="gar">${I.shield}${CONFIG.garantia}</div>` : ""}
+        <div class="dd-stock-indicator" aria-label="Stock disponible">
+          <span class="dd-stock-dot" aria-hidden="true"></span>
+          <span class="dd-stock-text">Stock disponible</span>
+        </div>
         <button class="btn" onclick="add(${p.id},1)">${I.cart}Agregar</button>
       </div>
     </article>`).join("") : `<div class="empty">No encontramos productos con esa búsqueda.</div>`;
@@ -2275,7 +2401,102 @@
       window.location.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(l.join("\n"))}`;
     };
 
+    $("footerCategoryLinks").addEventListener("click", event => {
+      const link = event.target.closest("[data-footer-category]");
+      if (!link) return;
+      event.preventDefault();
+      cat = link.dataset.footerCategory;
+      drawCats();
+      drawGrid();
+      $("contenido").scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+      });
+    });
+
     drawCats(); drawGrid(); drawCart(); initProductCardAnimations();
+  </script>
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      document.querySelectorAll(".tc-hero").forEach(root => {
+        const interactionRoot = root.parentElement;
+        const track = root.querySelector(".tc-hero__track");
+        const slides = Array.from(track.children);
+        if (slides.length < 2) return;
+
+        const total = slides.length;
+        const delay = parseInt(root.dataset.delay, 10) || 3000;
+        const clone = slides[0].cloneNode(true);
+        clone.setAttribute("aria-hidden", "true");
+        track.appendChild(clone);
+
+        let index = 0;
+        let timer;
+
+        function stop() {
+          window.clearInterval(timer);
+        }
+
+        function start() {
+          stop();
+          if (!reducedMotion.matches) timer = window.setInterval(next, delay);
+        }
+
+        function go(nextIndex) {
+          track.style.transition = reducedMotion.matches ? "none" : "";
+          index = nextIndex;
+          track.style.transform = `translateX(-${index * 100}%)`;
+          if (reducedMotion.matches && index === total) {
+            index = 0;
+            track.style.transform = "translateX(0)";
+          }
+        }
+
+        function next() {
+          go(index + 1);
+        }
+
+        function prev() {
+          if (index === 0) {
+            track.style.transition = "none";
+            index = total;
+            track.style.transform = `translateX(-${index * 100}%)`;
+            track.offsetWidth;
+          }
+          track.style.transition = "";
+          go(index - 1);
+        }
+
+        track.addEventListener("transitionend", () => {
+          if (index === total) {
+            track.style.transition = "none";
+            index = 0;
+            track.style.transform = "translateX(0)";
+          }
+        });
+
+        interactionRoot.addEventListener("mouseenter", stop);
+        interactionRoot.addEventListener("mouseleave", start);
+
+        let startX = null;
+        interactionRoot.addEventListener("touchstart", event => {
+          startX = event.touches[0].clientX;
+          stop();
+        }, { passive: true });
+        interactionRoot.addEventListener("touchend", event => {
+          if (startX !== null) {
+            const distance = event.changedTouches[0].clientX - startX;
+            if (distance < -40) next();
+            else if (distance > 40) prev();
+          }
+          startX = null;
+          start();
+        });
+
+        start();
+      });
+    })();
   </script>
 </body>
 
