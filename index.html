@@ -23,7 +23,8 @@
     }
 
     * {
-      box-sizing: border-box
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent
     }
 
     body {
@@ -2433,6 +2434,7 @@
 
         let index = 0;
         let timer;
+        let isTransitioning = false;
 
         function stop() {
           window.clearInterval(timer);
@@ -2446,6 +2448,7 @@
         function go(nextIndex) {
           track.style.transition = reducedMotion.matches ? "none" : "";
           index = nextIndex;
+          isTransitioning = !reducedMotion.matches;
           track.style.transform = `translateX(-${index * 100}%)`;
           if (reducedMotion.matches && index === total) {
             index = 0;
@@ -2454,10 +2457,12 @@
         }
 
         function next() {
+          if (isTransitioning || index >= total) return;
           go(index + 1);
         }
 
         function prev() {
+          if (isTransitioning) return;
           if (index === 0) {
             track.style.transition = "none";
             index = total;
@@ -2468,12 +2473,14 @@
           go(index - 1);
         }
 
-        track.addEventListener("transitionend", () => {
+        track.addEventListener("transitionend", event => {
+          if (event.target !== track || event.propertyName !== "transform") return;
           if (index === total) {
             track.style.transition = "none";
             index = 0;
             track.style.transform = "translateX(0)";
           }
+          isTransitioning = false;
         });
 
         interactionRoot.addEventListener("mouseenter", stop);
