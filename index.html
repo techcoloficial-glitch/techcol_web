@@ -494,6 +494,11 @@
       font-size: 1.6rem
     }
 
+    .price-from {
+      color: var(--muted);
+      font-size: .62em
+    }
+
     .price {
       color: var(--muted)
     }
@@ -1158,6 +1163,63 @@
       flex-wrap: wrap;
       gap: 6px;
       margin-top: 9px
+    }
+
+    .detail-variant-section {
+      margin-top: 16px
+    }
+
+    .detail-variant-heading {
+      margin: 0 0 8px;
+      color: #f5f5f5;
+      font-size: 13px;
+      font-weight: 700
+    }
+
+    .detail-variant-options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px
+    }
+
+    .detail-variant-card {
+      display: grid;
+      justify-items: start;
+      gap: 6px;
+      min-height: 72px;
+      padding: 12px;
+      border: 1px solid rgba(255, 255, 255, .12);
+      border-radius: 14px;
+      background: #1c1c1e;
+      color: #f5f5f5;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color .18s, background-color .18s
+    }
+
+    .detail-variant-card:hover {
+      border-color: rgba(255, 201, 60, .65)
+    }
+
+    .detail-variant-card.selected {
+      border-color: #FFC93C;
+      background: rgba(255, 201, 60, .1)
+    }
+
+    .detail-variant-card:focus-visible {
+      outline: 2px solid #FFC93C;
+      outline-offset: 2px
+    }
+
+    .detail-variant-size {
+      font-size: 14px;
+      font-weight: 800
+    }
+
+    .detail-variant-price {
+      color: #FFC93C;
+      font-size: 16px;
+      font-weight: 900
     }
 
     .detail-feature {
@@ -1876,7 +1938,7 @@
       whatsapp: "573163567378", // código de país + número, sin + ni espacios
       moneda: "$",
       productos: [
-        { id: 1, nombre: "Airpods Pro 2 Negros", precio: 85000, precioAnterior: 120000, categoria: "Airpods", emoji: "🎧", portada: "imagenes/Usadas/full__airpodsnegros2_resultado.webp", fotos: ["imagenes/Usadas/full__negros1_resultado.webp", "imagenes/Usadas/AirPods Pro negros en estuche abierto.webp", "imagenes/Usadas/Infografía AirPods Pro 2 negros.webp", "imagenes/Usadas/Estuche negro de audífonos inalámbricos abiertos.webp", "imagenes/Usadas/AirPods Pro negros junto a iPhone.webp"], descripcion: "Audífonos inalámbricos con diseño in-ear en acabado negro. Ofrecen cancelación de ruido, modo transparencia para escuchar tu entorno, sonido envolvente y controles táctiles. Incluyen estuche de carga con cable USB-C y conexión Bluetooth rápida. La caja incluye una cuerda de seguridad.", caracteristicas: ["Bluetooth", "Cancelación de ruido", "Estuche USB-C"], incluye: ["Case de silicona"], recomendado: true },
+        { id: 1, nombre: "Airpods Pro 2 Negros", precio: 85000, precioAnterior: 120000, categoria: "Airpods", emoji: "🎧", portada: "imagenes/Usadas/WhatsApp Image 2026-12-04 at 6.43.44 PM.jpeg", fotos: ["imagenes/Usadas/full__negros1_resultado.webp", "imagenes/Usadas/AirPods Pro negros en estuche abierto.webp", "imagenes/Usadas/Infografía AirPods Pro 2 negros.webp", "imagenes/Usadas/Estuche negro de audífonos inalámbricos abiertos.webp", "imagenes/Usadas/AirPods Pro negros junto a iPhone.webp"], descripcion: "Audífonos inalámbricos con diseño in-ear en acabado negro. Ofrecen cancelación de ruido, modo transparencia para escuchar tu entorno, sonido envolvente y controles táctiles. Incluyen estuche de carga con cable USB-C y conexión Bluetooth rápida. La caja incluye una cuerda de seguridad.", caracteristicas: ["Bluetooth", "Cancelación de ruido", "Estuche USB-C"], incluye: ["Case de silicona"], recomendado: true },
         { id: 2, nombre: "Airpods Pro 2 Blancos", precio: 85000, precioAnterior: 110000, categoria: "Airpods", emoji: "🎧", emojis: ["🎧", "🎶", "✨"], portada: "imagenes/Usadas/full__airpodspro2_resultado.webp", fotos: ["imagenes/Usadas/5_resultado.webp", "imagenes/Usadas/airpodspro2-blancos-estuche-fondo-oscuro.webp", "imagenes/Usadas/airpodspro2-blancos-contenido-caja.webp", "imagenes/Usadas/airpodspro2-blancos-estuche-oscuro.webp", "imagenes/Usadas/airpodspro2-blancos-emparejamiento.webp"], descripcion: "Audífonos inalámbricos in-ear en clásico color blanco. Cuentan con cancelación de ruido, modo transparencia, controles táctiles y sonido envolvente. El estuche de carga te da horas extra de uso y se carga por USB-C. La caja incluye una cuerda de seguridad.", caracteristicas: ["Bluetooth", "Cancelación de ruido", "Estuche USB-C"], incluye: ["Case de silicona"], recomendado: true },
         { id: 3, nombre: "Airpods Pro 3", precio: 95000, precioAnterior: 130000, categoria: "Airpods", emoji: "🎧", emojis: ["🎧", "🎼", "🔋"], portada: "imagenes/Usadas/full__airpodspro3_resultado.webp", fotos: ["imagenes/Usadas/full__airpodspro3_resultado.webp", "imagenes/Usadas/Auriculares blancos en estuche abierto.webp", "imagenes/Usadas/Auriculares blancos sobre fondo oscuro.webp"], descripcion: "La versión más completa de la línea. Tienen un diseño in-ear ajustado y cómodo con almohadillas intercambiables. Ofrecen cancelación de ruido mejorada, modo transparencia, sonido envolvente y controles táctiles. Vienen con estuche de carga USB-C y conexión Bluetooth estable. La caja incluye una cuerda de seguridad.", caracteristicas: ["Bluetooth", "Cancelación de ruido", "Estuche USB-C"], incluye: ["Case de silicona"], recomendado: true },
         { id: 4, nombre: "Airpods Series 4", precio: 80000, precioAnterior: 110000, categoria: "Airpods", emoji: "🎧", emojis: ["🎧", "🎼", "🔋"], portada: "imagenes/Usadas/full__airpodsseries4_resultado.webp", fotos: [ "imagenes/Usadas/WhatsApp Image 2026-12-03 at 8.19.37 AM.jpeg","imagenes/Usadas/AirPods blancos sobre fondo oscuro.webp", "imagenes/Usadas/AirPods_ conexión fácil y compartida.webp", "imagenes/Usadas/Contenido de la caja_ AirPods 4 y estuche.webp", "imagenes/Usadas/Estuche AirPods Pro sobre fondo oscuro.webp" ], descripcion: "Audífonos inalámbricos de diseño abierto, ligeros y cómodos para usar todo el día. Ofrecen buen sonido para música y llamadas, controles táctiles, conexión Bluetooth y estuche de carga compacto con USB-C. La caja incluye una cuerda de seguridad.", caracteristicas: ["Diseño abierto", "Bluetooth", "Estuche USB-C"], incluye: ["Case de silicona"], recomendado: true },
@@ -1906,8 +1968,8 @@
         { id: 26, nombre: "Diadema JBL Pure Bass", precio: 80000, precioAnterior: 105000, categoria: "Diademas", emoji: "🎧", descripcion: "Diadema inalámbrica over-ear con sonido de bajos reforzados (Pure Bass), ideal para música, series y videojuegos. Se conecta por Bluetooth o con cable auxiliar de 3.5 mm, y tiene controles en el auricular para encender, ajustar el volumen y cambiar de modo. Se carga por USB-C.", caracteristicas: ["Bluetooth", "Entrada auxiliar", "Carga USB-C"] },
         { id: 27, nombre: "Diadema Osea", precio: 105000, precioAnterior: 140000, categoria: "Diademas", emoji: "🎧", descripcion: "Audífonos tipo diadema de conducción ósea con diseño abierto: no tapan tus oídos y te dejan escuchar el entorno mientras entrenas, caminas o montas bicicleta. Con Bluetooth 5.0, resistencia al agua y sudor IPX5, hasta 5 horas de uso por carga y cable de carga incluido.", caracteristicas: ["Oído abierto", "Bluetooth 5.0", "Resistente IPX5"] },
         { id: 28, nombre: "Diadema Osea económica", precio: 60000, precioAnterior: 80000, categoria: "Diademas", emoji: "🎧", descripcion: "Audífonos deportivos tipo diadema de conducción ósea, livianos y cómodos para correr, entrenar o caminar sin aislarte del entorno. Tienen conexión inalámbrica, función de llamadas y pantalla LED que muestra el nivel de batería. Incluyen cable de carga.", caracteristicas: ["Oído abierto", "Pantalla LED", "Con llamadas"] },
-        { id: 43, nombre: "Apple Watch Mini serie 10, 42 mm", precio: 200000, precioAnterior: 265000, categoria: "Smartwatches", emoji: "⌚", descripcion: "Smartwatch estilo Apple Watch Mini serie 10 con caja de 42 mm. Consulta con TechCol la compatibilidad, las funciones y los accesorios incluidos.", caracteristicas: ["42 mm", "Serie 10", "Smartwatch"] },
-        { id: 44, nombre: "Apple Watch Serie 10, 46 mm", precio: 210000, precioAnterior: 280000, categoria: "Smartwatches", emoji: "⌚", descripcion: "Smartwatch estilo Apple Watch serie 10 con caja de 46 mm. Consulta con TechCol la compatibilidad, las funciones y los accesorios incluidos.", caracteristicas: ["46 mm", "Serie 10", "Smartwatch"] },
+        { id: 43, nombre: "Apple Watch Series 11, 42 mm", nombreTarjeta: "Apple Watch Series 11", variantGroup: "apple-watch-series-11", variantSize: "42 mm", portada: "imagenes/Usadas/Apple Watch con esfera verde y correa lavanda.webp", fotos: ["imagenes/Usadas/Apple Watch con esfera verde y correa lavanda.webp", "imagenes/Usadas/Comparativa Apple Watch 46 mm y 42 mm.webp", "imagenes/Usadas/Infografía del contenido de la caja Gadgets.png", "imagenes/Usadas/Infografía oscura de Apple Watch.png", "imagenes/Usadas/Reloj inteligente con esfera azul abstracta.webp"], precio: 200000, precioAnterior: 265000, categoria: "Smartwatches", emoji: "⌚", descripcion: "Smartwatch estilo Apple Watch Series 11 con caja de 42 mm. Consulta con TechCol la compatibilidad, las funciones y los accesorios incluidos.", caracteristicas: ["42 mm", "Series 11", "Smartwatch"] },
+        { id: 44, nombre: "Apple Watch Series 11, 46 mm", nombreTarjeta: "Apple Watch Series 11", variantGroup: "apple-watch-series-11", variantSize: "46 mm", catalogo: false, portada: "imagenes/Usadas/Apple Watch con esfera verde y correa lavanda.webp", fotos: ["imagenes/Usadas/Apple Watch con esfera verde y correa lavanda.webp", "imagenes/Usadas/Comparativa Apple Watch 46 mm y 42 mm.webp", "imagenes/Usadas/Infografía del contenido de la caja Gadgets.png", "imagenes/Usadas/Infografía oscura de Apple Watch.png", "imagenes/Usadas/Reloj inteligente con esfera azul abstracta.webp"], precio: 210000, precioAnterior: 280000, categoria: "Smartwatches", emoji: "⌚", descripcion: "Smartwatch estilo Apple Watch Series 11 con caja de 46 mm. Consulta con TechCol la compatibilidad, las funciones y los accesorios incluidos.", caracteristicas: ["46 mm", "Series 11", "Smartwatch"] },
         { id: 45, nombre: "Smart Watch HK10 Ultra 3 Max", precio: 220000, precioAnterior: 290000, categoria: "Smartwatches", emoji: "⌚", descripcion: "Smartwatch modelo HK10 Ultra 3 Max. Consulta con TechCol la compatibilidad, las funciones y los accesorios incluidos.", caracteristicas: ["HK10 Ultra 3 Max", "Smartwatch"] },
         { id: 29, nombre: "Smart Watch HK10 Pro Max", precio: 220000, precioAnterior: 290000, categoria: "Smartwatches", emoji: "⌚", descripcion: "Smartwatch de diseño estilo Apple Watch con pantalla táctil, asistente con inteligencia artificial (WearFit GPT 2.0) y esferas creadas con IA. Cuenta con tienda de aplicaciones, álbum local, vista previa de la cámara del celular, conexión de audífonos TWS y lector de libros. Compatible con Android y iPhone con la app WearFit. Incluye 2 correas y cargador magnético.", caracteristicas: ["Asistente con IA", "Tienda de apps", "App WearFit"] },
         { id: 32, nombre: "Aro de luz 26 cm", precio: 75000, precioAnterior: 100000, categoria: "Aros de luz", emoji: "💡", descripcion: "Aro de luz LED RGB de 26 cm con trípode ajustable y soporte para celular, ideal para selfies, videos, TikTok, maquillaje y videollamadas. Ofrece luz fría, cálida y mixta, 10 niveles de brillo y 9 modos de color, con control en el cable.", caracteristicas: ["Luz RGB", "Trípode incluido", "10 niveles"] },
@@ -1920,7 +1982,6 @@
         { id: 39, nombre: "Apple Pencil", precio: 145000, precioAnterior: 195000, categoria: "Accesorios", emoji: "✏️", fotos: ["imagenes/Usadas/applepencil1.webp", "imagenes/Usadas/applepencil2.webp", "imagenes/Usadas/applepencil3.webp", "imagenes/Usadas/applepencil4.webp", "imagenes/Usadas/ipadpencil.webp"], descripcion: "Lápiz digital estilo Apple Pencil para iPad con punta fina de precisión, ideal para escribir, dibujar, subrayar y tomar apuntes a mano. Diseño liviano y cómodo en acabado blanco, recargable. Perfecto para estudiantes, diseñadores y quienes toman notas a diario.", caracteristicas: ["Para iPad", "Punta de precisión", "Recargable"] }
       ]
     };
-    /* ================================================ */
 
 
 
@@ -2114,31 +2175,46 @@
     function drawGrid() {
       const q = $("buscar").value.trim().toLowerCase();
       const list = CONFIG.productos.filter(p => {
+        if (p.catalogo === false) return false;
         const matchesCategory = cat === "Recomendados" ? p.recomendado : cat === "Todos" || productCategory(p) === cat;
-        const matchesQuery = p.nombre.toLowerCase().includes(q);
+        const groupNames = p.variantGroup
+          ? CONFIG.productos.filter(variant => variant.variantGroup === p.variantGroup).map(variant => variant.nombre).join(" ")
+          : "";
+        const matchesQuery = `${p.nombre} ${p.nombreTarjeta || ""} ${groupNames}`.toLowerCase().includes(q);
         return matchesQuery && (q !== "" || matchesCategory);
       });
-      $("grid").innerHTML = list.length ? list.map(p => `
+      $("grid").innerHTML = list.length ? list.map(p => {
+        const cardName = p.nombreTarjeta || p.nombre;
+        const priceLabel = p.variantGroup
+          ? `<span class="price-from">Desde</span> ${money(p.precio)}`
+          : money(p.precio);
+        const actionHandler = p.variantGroup ? `openDetail(${p.id})` : `add(${p.id},1)`;
+        const actionLabel = p.variantGroup ? "Elegir tamaño" : "Agregar";
+        return `
     <article class="p">
-      <button class="product-open" type="button" aria-label="Ver detalles de ${p.nombre}" onclick="openDetail(${p.id})">
-        <div class="pic">${productPreview(p) ? `<img src="${productCardPreview(p)}" srcset="${encodeURI(productCardThumbnail(p))} 1x, ${encodeURI(productCardPreview(p))} 2x" alt="${p.nombre}" width="400" height="360" loading="lazy" decoding="async">` : p.emoji}</div>
-        <span class="name">${p.nombre}</span>
+      <button class="product-open" type="button" aria-label="Ver detalles de ${cardName}" onclick="openDetail(${p.id})">
+        <div class="pic">${productPreview(p) ? `<img src="${productCardPreview(p)}" srcset="${encodeURI(productCardThumbnail(p))} 1x, ${encodeURI(productCardPreview(p))} 2x" alt="${cardName}" width="400" height="360" loading="lazy" decoding="async">` : p.emoji}</div>
+        <span class="name">${cardName}</span>
       </button>
       <div class="info">
-        <div class="pr">${money(p.precio)}</div>
+        <div class="pr">${priceLabel}</div>
         <div class="dd-stock-indicator" aria-label="Stock disponible">
           <span class="dd-stock-dot" aria-hidden="true"></span>
           <span class="dd-stock-text">Stock disponible</span>
         </div>
-        <button class="btn" onclick="add(${p.id},1)">${I.cart}Agregar</button>
+        <button class="btn" onclick="${actionHandler}">${I.cart}${actionLabel}</button>
       </div>
-    </article>`).join("") : `<div class="empty">No encontramos productos con esa búsqueda.</div>`;
+    </article>`;
+      }).join("") : `<div class="empty">No encontramos productos con esa búsqueda.</div>`;
       observeProductCards();
     }
 
     function openDetail(id) {
       const p = CONFIG.productos.find(x => x.id === id);
       if (!p) return;
+      const variants = p.variantGroup
+        ? CONFIG.productos.filter(variant => variant.variantGroup === p.variantGroup)
+        : [];
       detailPhotos = productPhotos(p);
       detailEmojis = Array.isArray(p.emojis) && p.emojis.length ? p.emojis : [p.emoji || "📦"];
       detailSlideIndex = 0;
@@ -2172,6 +2248,19 @@
       <h2 class="detail-name" id="detailName">${p.nombre}</h2>
       ${features.length ? `<div class="detail-features" aria-label="Características">${features.map(feature => `<span class="detail-feature">${feature}</span>`).join("")}</div>` : ""}
     </header>
+    ${variants.length > 1 ? `
+      <section class="detail-variant-section" aria-labelledby="detailVariantHeading">
+        <h3 class="detail-variant-heading" id="detailVariantHeading">Selecciona el tamaño</h3>
+        <div class="detail-variant-options">
+          ${variants.map(variant => `
+            <button class="detail-variant-card${variant.id === p.id ? " selected" : ""}" type="button"
+              aria-label="Seleccionar ${variant.variantSize} por ${money(variant.precio)}"
+              aria-pressed="${variant.id === p.id}" onclick="openDetail(${variant.id})">
+              <span class="detail-variant-size">${variant.variantSize}</span>
+              <strong class="detail-variant-price">${money(variant.precio)}</strong>
+            </button>`).join("")}
+        </div>
+      </section>` : ""}
     ${hasCurrentPrice ? `
       <div class="detail-price-block">
         <div class="detail-price-line">
