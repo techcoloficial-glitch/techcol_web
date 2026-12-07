@@ -338,6 +338,24 @@
                         </div>
                     </div>
 
+                    <form id="customer-form" class="space-y-3">
+                      <fieldset class="space-y-3 rounded-xl border border-brand-border bg-brand-bg/70 p-3.5">
+                        <legend class="px-1 text-xs font-bold uppercase tracking-wider text-brand-yellow">Datos del cliente</legend>
+                        <div>
+                            <label for="customer-name" class="mb-1 block text-xs font-medium text-zinc-400">Nombre completo</label>
+                            <input id="customer-name" name="customerName" type="text" autocomplete="name" required maxlength="120" placeholder="Nombre del cliente" class="w-full rounded-xl border border-brand-border bg-brand-surface px-3.5 py-2.5 text-sm text-white outline-none focus:border-brand-yellow">
+                        </div>
+                        <div>
+                            <label for="customer-phone" class="mb-1 block text-xs font-medium text-zinc-400">Teléfono / WhatsApp</label>
+                            <input id="customer-phone" name="customerPhone" type="tel" autocomplete="tel" required maxlength="30" placeholder="Ej: 300 123 4567" class="w-full rounded-xl border border-brand-border bg-brand-surface px-3.5 py-2.5 text-sm text-white outline-none focus:border-brand-yellow">
+                        </div>
+                        <div>
+                            <label for="customer-address" class="mb-1 block text-xs font-medium text-zinc-400">Dirección de entrega</label>
+                            <input id="customer-address" name="customerAddress" type="text" autocomplete="street-address" required maxlength="240" placeholder="Dirección y barrio" class="w-full rounded-xl border border-brand-border bg-brand-surface px-3.5 py-2.5 text-sm text-white outline-none focus:border-brand-yellow">
+                        </div>
+                      </fieldset>
+                    </form>
+
                     <!-- Botón Registrar Venta -->
                     <button 
                         type="button" 
@@ -346,7 +364,7 @@
                         class="w-full py-3.5 px-5 rounded-xl bg-brand-yellow hover:bg-brand-yellowHover text-black font-extrabold text-sm sm:text-base shadow-yellow-strong transition transform active:scale-[0.98] flex items-center justify-center gap-2 disabled:opacity-35 disabled:cursor-not-allowed"
                     >
                         <i data-lucide="check-circle-2" class="w-5 h-5 stroke-[2.5]"></i>
-                        Registrar Venta del Día
+                        Registrar Pedido del Cliente
                     </button>
 
                 </div>
@@ -446,7 +464,7 @@
         </div>
     </div>
 
-    <script>
+    <script type="text/plain" id="legacy-admin-script">
         // ==========================================
         // ESTADO Y DATOS INICIALES (tech.col_)
         // ==========================================
@@ -528,7 +546,512 @@
                 setTimeout(() => toast.remove(), 300);
             }, 2800);
         }
-// ... existing code ... -->
+</script>
+<script>
+    const STORAGE_KEYS = {
+        PRODUCTS: 'techcol_products_v1',
+        SALES: 'techcol_sales_v1'
+    };
+    const DEFAULT_PRODUCTS = [
+        { id: 'prod-1', name: 'AirPods Pro 2', price: 110000, cost: 55000, icon: 'headphones' },
+        { id: 'prod-2', name: 'AirPods Max 1.1', price: 185000, cost: 105000, icon: 'headphones' },
+        { id: 'prod-3', name: 'Smartwatch HK10 Ultra 3 Max', price: 165000, cost: 92000, icon: 'watch' }
+    ];
+    const currency = new Intl.NumberFormat('es-CO', {
+        style: 'currency',
+        currency: 'COP',
+        maximumFractionDigits: 0
+    });
+    const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[char]);
+    let products = [];
+    let cart = [];
+    let salesHistory = [];
+    let shippingCost = 0;
+    let shippingMode = 'store';
+    let confirmAction = null;
+
+    function formatCOP(value) {
+        return currency.format(Math.round(Number(value) || 0));
+    }
+
+    function showToast(message, type = 'success') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        const classes = type === 'error'
+            ? 'border-rose-500/40 text-rose-300'
+            : 'border-brand-yellow/50 text-brand-yellow shadow-yellow';
+        toast.className = `pointer-events-auto flex items-center gap-2.5 rounded-xl border bg-brand-card px-4 py-3 text-xs font-semibold backdrop-blur-md sm:text-sm ${classes}`;
+        toast.textContent = message;
+        container.appendChild(toast);
+        window.setTimeout(() => toast.remove(), 3200);
+    }
+
+    function readStoredArray(key, fallback) {
+        try {
+            const raw = localStorage.getItem(key);
+            if (raw === null) return fallback;
+            const parsed = JSON.parse(raw);
+            if (!Array.isArray(parsed)) throw new TypeError('Se esperaba una lista.');
+            return parsed;
+        } catch (error) {
+            showToast(`No se pudieron leer los datos guardados (${key}). Se cargarán los valores iniciales.`, 'error');
+            console.error(`Error al leer ${key}:`, error);
+            return fallback;
+        }
+    }
+
+    function persist(key, value) {
+        try {
+            localStorage.setItem(key, JSON.stringify(value));
+            return true;
+        } catch (error) {
+            showToast('No se pudieron guardar los cambios en este dispositivo.', 'error');
+            console.error(`Error al guardar ${key}:`, error);
+            return false;
+        }
+    }
+
+    function renderCatalog() {
+        const grid = document.getElementById('catalog-grid');
+        if (!products.length) {
+            grid.innerHTML = '<div class="col-span-full rounded-xl border border-dashed border-brand-border py-8 text-center text-sm text-zinc-400">No hay productos. Usa “Nuevo Producto” para crear uno.</div>';
+            return;
+        }
+        grid.innerHTML = products.map(product => {
+            const profit = product.price - product.cost;
+            return `
+                <button type="button" onclick="addToCart('${escapeHTML(product.id)}')"
+                    class="group flex flex-col justify-between gap-3 overflow-hidden rounded-2xl border border-brand-border bg-brand-card p-4 text-left transition hover:border-brand-yellow hover:bg-zinc-900 active:scale-[0.97]">
+                    <div class="flex w-full items-start justify-between gap-2">
+                        <span class="flex h-10 w-10 items-center justify-center rounded-xl border border-brand-yellow/30 bg-brand-yellowSoft text-brand-yellow">
+                            <i data-lucide="${escapeHTML(product.icon || 'package')}" class="h-5 w-5"></i>
+                        </span>
+                        <span class="rounded-md border border-brand-yellow/25 bg-brand-yellowSoft px-2 py-0.5 font-mono text-[11px] font-bold text-brand-yellow">${formatCOP(profit)}</span>
+                    </div>
+                    <div>
+                        <h3 class="line-clamp-2 text-sm font-bold leading-snug text-white group-hover:text-brand-yellow sm:text-base">${escapeHTML(product.name)}</h3>
+                        <div class="mt-2 flex items-baseline justify-between gap-2">
+                            <span class="font-mono text-lg font-extrabold text-white">${formatCOP(product.price)}</span>
+                            <span class="font-mono text-[11px] text-zinc-500">Costo: ${formatCOP(product.cost)}</span>
+                        </div>
+                    </div>
+                </button>`;
+        }).join('');
+        if (window.lucide) lucide.createIcons({ nodes: [grid] });
+    }
+
+    function renderCart() {
+        const container = document.getElementById('cart-items-container');
+        const clearButton = document.getElementById('btn-clear-cart');
+        clearButton.classList.toggle('hidden', cart.length === 0);
+        if (!cart.length) {
+            container.innerHTML = '<p class="rounded-xl border border-dashed border-brand-border p-4 text-center text-xs text-zinc-500">Selecciona productos del catálogo para armar el pedido.</p>';
+        } else {
+            container.innerHTML = cart.map(item => `
+                <div class="flex items-center justify-between gap-3 rounded-xl border border-brand-border bg-brand-bg p-3">
+                    <div class="min-w-0">
+                        <p class="truncate text-sm font-semibold text-white">${escapeHTML(item.name)}</p>
+                        <p class="mt-0.5 font-mono text-xs text-zinc-400">${item.qty} × ${formatCOP(item.price)}</p>
+                    </div>
+                    <div class="flex shrink-0 items-center gap-1.5">
+                        <button type="button" onclick="updateCartQty('${escapeHTML(item.productId)}', -1)" aria-label="Quitar una unidad de ${escapeHTML(item.name)}" class="flex h-7 w-7 items-center justify-center rounded-lg border border-brand-border bg-brand-card text-zinc-300 hover:bg-zinc-800">−</button>
+                        <span class="w-6 text-center font-mono text-xs font-bold text-white">${item.qty}</span>
+                        <button type="button" onclick="updateCartQty('${escapeHTML(item.productId)}', 1)" aria-label="Añadir una unidad de ${escapeHTML(item.name)}" class="flex h-7 w-7 items-center justify-center rounded-lg border border-brand-border bg-brand-card font-bold text-zinc-200 hover:border-brand-yellow hover:text-brand-yellow">+</button>
+                        <button type="button" onclick="removeFromCart('${escapeHTML(item.productId)}')" aria-label="Quitar ${escapeHTML(item.name)} del pedido" class="ml-1 flex h-7 w-7 items-center justify-center rounded-lg text-zinc-500 hover:bg-rose-500/15 hover:text-rose-400">
+                            <i data-lucide="trash-2" class="h-3.5 w-3.5"></i>
+                        </button>
+                    </div>
+                </div>`).join('');
+        }
+        if (window.lucide) lucide.createIcons({ nodes: [container] });
+        calculateCurrentOrder();
+    }
+
+    function addToCart(productId) {
+        const product = products.find(item => item.id === productId);
+        if (!product) {
+            showToast('No se encontró el producto seleccionado.', 'error');
+            return;
+        }
+        const item = cart.find(entry => entry.productId === productId);
+        if (item) item.qty += 1;
+        else cart.push({ productId, name: product.name, price: Number(product.price), cost: Number(product.cost), qty: 1 });
+        renderCart();
+    }
+
+    function updateCartQty(productId, delta) {
+        const item = cart.find(entry => entry.productId === productId);
+        if (!item) return;
+        item.qty += delta;
+        if (item.qty <= 0) cart = cart.filter(entry => entry.productId !== productId);
+        renderCart();
+    }
+
+    function removeFromCart(productId) {
+        cart = cart.filter(entry => entry.productId !== productId);
+        renderCart();
+    }
+
+    function clearCart() {
+        cart = [];
+        renderCart();
+    }
+
+    function handleShippingInput(value) {
+        shippingCost = Math.max(0, Number(value) || 0);
+        calculateCurrentOrder();
+    }
+
+    function setShippingQuick(amount) {
+        shippingCost = amount;
+        document.getElementById('shipping-input').value = amount || '';
+        calculateCurrentOrder();
+    }
+
+    function setShippingMode(mode) {
+        shippingMode = mode === 'client' ? 'client' : 'store';
+        const storeButton = document.getElementById('btn-ship-store');
+        const clientButton = document.getElementById('btn-ship-client');
+        const selected = 'py-2 px-2.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 bg-brand-yellow text-black shadow-sm';
+        const unselected = 'py-2 px-2.5 rounded-lg text-xs font-semibold transition flex items-center justify-center gap-1.5 text-zinc-400 hover:text-white';
+        storeButton.className = shippingMode === 'store' ? selected : unselected;
+        clientButton.className = shippingMode === 'client' ? selected : unselected;
+        document.getElementById('shipping-mode-hint').textContent = shippingMode === 'store'
+            ? 'Envío gratis para el cliente: el domicilio se descuenta de tu ganancia.'
+            : 'El cliente paga el envío adicional al valor del producto.';
+        calculateCurrentOrder();
+    }
+
+    function calculateCurrentOrder() {
+        const saleSubtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+        const productCosts = cart.reduce((sum, item) => sum + item.cost * item.qty, 0);
+        const clientTotal = saleSubtotal + (shippingMode === 'client' ? shippingCost : 0);
+        const totalCost = productCosts + shippingCost;
+        const profit = clientTotal - totalCost;
+        const margin = clientTotal > 0 ? (profit / clientTotal * 100).toFixed(1) : '0';
+        document.getElementById('calc-subtotal-sale').textContent = formatCOP(saleSubtotal);
+        document.getElementById('calc-subtotal-cost').textContent = formatCOP(productCosts);
+        document.getElementById('res-client-total').textContent = formatCOP(clientTotal);
+        document.getElementById('res-total-cost').textContent = formatCOP(totalCost);
+        const profitElement = document.getElementById('res-net-profit');
+        const marginElement = document.getElementById('res-margin-badge');
+        profitElement.textContent = formatCOP(profit);
+        marginElement.textContent = `Margen: ${margin}%`;
+        profitElement.className = profit < 0
+            ? 'text-2xl sm:text-3xl font-extrabold font-mono text-rose-400 tracking-tight'
+            : 'text-2xl sm:text-3xl font-extrabold font-mono text-brand-yellow tracking-tight';
+        marginElement.className = profit < 0
+            ? 'inline-block mt-1 text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-rose-500/15 text-rose-400 border border-rose-500/20'
+            : 'inline-block mt-1 text-[11px] font-mono font-bold px-2 py-0.5 rounded bg-brand-yellowSoft text-brand-yellow border border-brand-yellow/30';
+        document.getElementById('btn-register-sale').disabled = cart.length === 0;
+    }
+
+    function todayKey() {
+        const now = new Date();
+        return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    }
+
+    function updateDashboard() {
+        const todaysSales = salesHistory.filter(sale => sale.dateKey === todayKey());
+        const income = todaysSales.reduce((sum, sale) => sum + Number(sale.clientTotal || 0), 0);
+        const costs = todaysSales.reduce((sum, sale) => sum + Number(sale.totalCost || 0), 0);
+        const shipping = todaysSales.reduce((sum, sale) => sum + Number(sale.shippingCost || 0), 0);
+        const profit = todaysSales.reduce((sum, sale) => sum + Number(sale.netProfit || 0), 0);
+        document.getElementById('kpi-total-sales').textContent = formatCOP(income);
+        document.getElementById('kpi-sales-count').textContent = `${todaysSales.length} ${todaysSales.length === 1 ? 'venta registrada' : 'ventas registradas'}`;
+        document.getElementById('kpi-total-costs').textContent = formatCOP(costs);
+        document.getElementById('kpi-shipping-total').textContent = `Incluye ${formatCOP(shipping)} en envíos asumidos`;
+        document.getElementById('kpi-net-profit').textContent = formatCOP(profit);
+        document.getElementById('kpi-profit-margin').textContent = `Margen global: ${income > 0 ? (profit / income * 100).toFixed(1) : '0'}%`;
+    }
+
+    function registerSale() {
+        const nameInput = document.getElementById('customer-name');
+        const phoneInput = document.getElementById('customer-phone');
+        const addressInput = document.getElementById('customer-address');
+        if (!cart.length) {
+            showToast('Agrega al menos un producto al pedido.', 'error');
+            return;
+        }
+        if (!nameInput.value.trim() || !phoneInput.value.trim() || !addressInput.value.trim()) {
+            [nameInput, phoneInput, addressInput].find(input => !input.value.trim())?.focus();
+            showToast('Completa nombre, teléfono y dirección del cliente.', 'error');
+            return;
+        }
+        const itemSubtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+        const productCosts = cart.reduce((sum, item) => sum + item.cost * item.qty, 0);
+        const clientTotal = itemSubtotal + (shippingMode === 'client' ? shippingCost : 0);
+        const totalCost = productCosts + shippingCost;
+        const now = new Date();
+        const sale = {
+            id: `sale-${now.getTime()}-${Math.random().toString(36).slice(2, 8)}`,
+            dateKey: todayKey(),
+            dateFormatted: new Intl.DateTimeFormat('es-CO', { dateStyle: 'medium' }).format(now),
+            timeFormatted: new Intl.DateTimeFormat('es-CO', { timeStyle: 'short' }).format(now),
+            customer: {
+                name: nameInput.value.trim(),
+                phone: phoneInput.value.trim(),
+                address: addressInput.value.trim()
+            },
+            items: cart.map(item => ({ ...item })),
+            clientTotal,
+            totalCost,
+            shippingCost,
+            shippingMode,
+            netProfit: clientTotal - totalCost
+        };
+        const updatedHistory = [sale, ...salesHistory];
+        if (!persist(STORAGE_KEYS.SALES, updatedHistory)) return;
+        salesHistory = updatedHistory;
+        cart = [];
+        shippingCost = 0;
+        shippingMode = 'store';
+        document.getElementById('shipping-input').value = '';
+        document.getElementById('customer-form').reset();
+        setShippingMode('store');
+        renderCart();
+        renderSalesHistory();
+        updateDashboard();
+        showToast('Pedido registrado como venta.');
+    }
+
+    function renderSalesHistory() {
+        const list = document.getElementById('sales-history-list');
+        if (!salesHistory.length) {
+            list.innerHTML = '<p class="rounded-xl border border-dashed border-brand-border p-5 text-center text-xs text-zinc-500">Todavía no hay pedidos registrados.</p>';
+            return;
+        }
+        list.innerHTML = salesHistory.map(sale => {
+            const customer = sale.customer || {};
+            const itemsText = (sale.items || []).map(item => `${item.qty}× ${item.name}`).join(', ');
+            const shipText = Number(sale.shippingCost) > 0
+                ? `${sale.shippingMode === 'store' ? 'Envío asumido' : 'Envío cliente'}: ${formatCOP(sale.shippingCost)}`
+                : 'Sin envío';
+            return `
+                <article class="rounded-xl border border-brand-border bg-brand-card p-3.5 transition hover:border-brand-yellow/40">
+                    <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
+                        <div class="min-w-0 space-y-1.5">
+                            <p class="font-mono text-xs font-bold text-brand-yellow">${escapeHTML(sale.dateFormatted || '')} • ${escapeHTML(sale.timeFormatted || '')}</p>
+                            <p class="text-sm font-bold text-white">${escapeHTML(customer.name || 'Cliente sin nombre')}</p>
+                            <p class="text-xs text-zinc-400">${escapeHTML(customer.phone || 'Sin teléfono')} · ${escapeHTML(customer.address || 'Sin dirección')}</p>
+                            <p class="break-words text-xs font-semibold text-zinc-200">${escapeHTML(itemsText)}</p>
+                            <div class="flex flex-wrap gap-x-3 gap-y-1 font-mono text-xs text-zinc-400">
+                                <span>Cobrado: <strong class="text-zinc-200">${formatCOP(sale.clientTotal)}</strong></span>
+                                <span>Costo: <strong class="text-zinc-300">${formatCOP(sale.totalCost)}</strong></span>
+                                <span>${escapeHTML(shipText)}</span>
+                            </div>
+                        </div>
+                        <div class="flex shrink-0 items-center justify-between gap-3 border-t border-brand-border pt-2 sm:flex-col sm:items-end sm:border-0 sm:pt-0">
+                            <div class="sm:text-right">
+                                <span class="block text-[10px] uppercase tracking-wider text-zinc-500">Ganancia</span>
+                                <strong class="font-mono text-base ${Number(sale.netProfit) >= 0 ? 'text-brand-yellow' : 'text-rose-400'}">${formatCOP(sale.netProfit)}</strong>
+                            </div>
+                            <button type="button" onclick="deleteSale('${escapeHTML(sale.id)}')" aria-label="Eliminar pedido de ${escapeHTML(customer.name || 'cliente')}" class="rounded-lg border border-brand-border p-2 text-zinc-500 transition hover:border-rose-500/30 hover:bg-rose-500/15 hover:text-rose-400">
+                                <i data-lucide="trash-2" class="h-4 w-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>`;
+        }).join('');
+        if (window.lucide) lucide.createIcons({ nodes: [list] });
+    }
+
+    function showConfirm(message, action) {
+        confirmAction = action;
+        document.getElementById('confirm-message').textContent = message;
+        const modal = document.getElementById('confirm-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+        const modal = document.getElementById('confirm-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        confirmAction = null;
+    }
+
+    function deleteSale(id) {
+        const sale = salesHistory.find(item => item.id === id);
+        if (!sale) return;
+        showConfirm(`¿Eliminar el pedido de ${sale.customer?.name || 'este cliente'}?`, () => {
+            const updated = salesHistory.filter(item => item.id !== id);
+            if (persist(STORAGE_KEYS.SALES, updated)) {
+                salesHistory = updated;
+                renderSalesHistory();
+                updateDashboard();
+                showToast('Pedido eliminado.');
+            }
+        });
+    }
+
+    function askClearHistory() {
+        if (!salesHistory.length) {
+            showToast('No hay pedidos para limpiar.', 'info');
+            return;
+        }
+        showConfirm('Se eliminará todo el historial de pedidos. Esta acción no se puede deshacer.', () => {
+            if (persist(STORAGE_KEYS.SALES, [])) {
+                salesHistory = [];
+                renderSalesHistory();
+                updateDashboard();
+                showToast('Historial de pedidos eliminado.');
+            }
+        });
+    }
+
+    async function exportDailySummary() {
+        const todaysSales = salesHistory.filter(sale => sale.dateKey === todayKey());
+        if (!todaysSales.length) {
+            showToast('No hay pedidos de hoy para copiar.', 'info');
+            return;
+        }
+        const total = todaysSales.reduce((sum, sale) => sum + Number(sale.clientTotal || 0), 0);
+        const profit = todaysSales.reduce((sum, sale) => sum + Number(sale.netProfit || 0), 0);
+        const summary = [
+            `Cierre TechCol - ${new Intl.DateTimeFormat('es-CO', { dateStyle: 'long' }).format(new Date())}`,
+            ...todaysSales.map(sale => `${sale.timeFormatted} | ${sale.customer?.name || 'Cliente'} | ${sale.items.map(item => `${item.qty}x ${item.name}`).join(', ')} | ${formatCOP(sale.clientTotal)}`),
+            `Total cobrado: ${formatCOP(total)}`,
+            `Ganancia neta: ${formatCOP(profit)}`
+        ].join('\n');
+        try {
+            await navigator.clipboard.writeText(summary);
+            showToast('Cierre copiado al portapapeles.');
+        } catch (error) {
+            showToast('No se pudo copiar. Revisa los permisos del navegador.', 'error');
+            console.error('Error al copiar el cierre:', error);
+        }
+    }
+
+    function openProductModal() {
+        renderProductList();
+        const modal = document.getElementById('product-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    function closeProductModal() {
+        const modal = document.getElementById('product-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        resetProductForm();
+    }
+
+    function resetProductForm() {
+        document.getElementById('product-form').reset();
+        document.getElementById('prod-id').value = '';
+        document.getElementById('prod-icon').value = 'headphones';
+        document.getElementById('form-mode-label').textContent = 'Agregar Nuevo Producto';
+        document.getElementById('btn-cancel-edit').classList.add('hidden');
+        selectIcon('headphones');
+    }
+
+    function selectIcon(iconName) {
+        const allowed = ['headphones', 'watch', 'smartphone', 'battery-charging', 'speaker'];
+        const selected = allowed.includes(iconName) ? iconName : 'headphones';
+        document.getElementById('prod-icon').value = selected;
+        document.querySelectorAll('.icon-opt').forEach(button => {
+            const isSelected = button.dataset.icon === selected;
+            button.className = isSelected
+                ? 'icon-opt py-2 rounded-lg border border-brand-yellow bg-brand-yellowSoft text-brand-yellow flex justify-center'
+                : 'icon-opt py-2 rounded-lg border border-brand-border bg-brand-surface text-zinc-400 flex justify-center';
+            button.setAttribute('aria-pressed', String(isSelected));
+        });
+    }
+
+    function saveProduct(event) {
+        event.preventDefault();
+        const name = document.getElementById('prod-name').value.trim();
+        const price = Number(document.getElementById('prod-price').value);
+        const cost = Number(document.getElementById('prod-cost').value);
+        if (!name || !Number.isFinite(price) || price < 0 || !Number.isFinite(cost) || cost < 0) {
+            showToast('Ingresa un nombre y precios válidos para el producto.', 'error');
+            return;
+        }
+        const id = document.getElementById('prod-id').value;
+        const product = {
+            id: id || `prod-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+            name,
+            price,
+            cost,
+            icon: document.getElementById('prod-icon').value || 'headphones'
+        };
+        const updated = id
+            ? products.map(item => item.id === id ? product : item)
+            : [...products, product];
+        if (!persist(STORAGE_KEYS.PRODUCTS, updated)) return;
+        products = updated;
+        renderCatalog();
+        renderProductList();
+        resetProductForm();
+        showToast(id ? 'Producto actualizado.' : 'Producto agregado al catálogo.');
+    }
+
+    function editProduct(id) {
+        const product = products.find(item => item.id === id);
+        if (!product) return;
+        document.getElementById('prod-id').value = product.id;
+        document.getElementById('prod-name').value = product.name;
+        document.getElementById('prod-price').value = product.price;
+        document.getElementById('prod-cost').value = product.cost;
+        document.getElementById('form-mode-label').textContent = 'Editar Producto';
+        document.getElementById('btn-cancel-edit').classList.remove('hidden');
+        selectIcon(product.icon);
+        document.getElementById('prod-name').focus();
+    }
+
+    function deleteProduct(id) {
+        const product = products.find(item => item.id === id);
+        if (!product) return;
+        showConfirm(`¿Eliminar ${product.name} del catálogo?`, () => {
+            const updated = products.filter(item => item.id !== id);
+            if (persist(STORAGE_KEYS.PRODUCTS, updated)) {
+                products = updated;
+                renderCatalog();
+                renderProductList();
+                showToast('Producto eliminado del catálogo.');
+            }
+        });
+    }
+
+    function renderProductList() {
+        const list = document.getElementById('modal-products-list');
+        if (!products.length) {
+            list.innerHTML = '<p class="rounded-lg border border-dashed border-brand-border p-3 text-xs text-zinc-500">No hay productos guardados.</p>';
+            return;
+        }
+        list.innerHTML = products.map(product => `
+            <div class="flex items-center justify-between gap-3 rounded-xl border border-brand-border bg-brand-card p-3">
+                <div class="min-w-0">
+                    <p class="truncate text-sm font-semibold text-white">${escapeHTML(product.name)}</p>
+                    <p class="font-mono text-xs text-zinc-400">${formatCOP(product.price)} · Costo ${formatCOP(product.cost)}</p>
+                </div>
+                <div class="flex shrink-0 items-center gap-1.5">
+                    <button type="button" onclick="editProduct('${escapeHTML(product.id)}')" aria-label="Editar ${escapeHTML(product.name)}" class="rounded-lg border border-brand-border p-2 text-zinc-300 hover:border-brand-yellow/50 hover:text-brand-yellow"><i data-lucide="pencil" class="h-3.5 w-3.5"></i></button>
+                    <button type="button" onclick="deleteProduct('${escapeHTML(product.id)}')" aria-label="Eliminar ${escapeHTML(product.name)}" class="rounded-lg border border-brand-border p-2 text-zinc-400 hover:border-rose-500/30 hover:text-rose-400"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i></button>
+                </div>
+            </div>`).join('');
+        if (window.lucide) lucide.createIcons({ nodes: [list] });
+    }
+
+    document.getElementById('confirm-action-btn').addEventListener('click', () => {
+        const action = confirmAction;
+        closeConfirmModal();
+        if (action) action();
+    });
+
+    products = readStoredArray(STORAGE_KEYS.PRODUCTS, DEFAULT_PRODUCTS);
+    salesHistory = readStoredArray(STORAGE_KEYS.SALES, []);
+    document.getElementById('product-form').addEventListener('submit', saveProduct);
+    renderCatalog();
+    renderCart();
+    renderSalesHistory();
+    updateDashboard();
+    if (window.lucide) lucide.createIcons();
+</script>
+<template>
         function renderCatalog() {
             const grid = document.getElementById('catalog-grid');
             if (products.length === 0) {
@@ -730,3 +1253,6 @@
             lucide.createIcons({ nodes: [list] });
         }
 // ... existing code ... -->
+</template>
+</body>
+</html>
