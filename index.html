@@ -314,7 +314,7 @@
     }
 
     .tc-hero {
-      z-index: -2;
+      z-index: 0;
       overflow: hidden;
       background: #101010
     }
@@ -342,11 +342,14 @@
     }
 
     .hero-shade {
-      z-index: -1;
+      z-index: 1;
+      pointer-events: none;
       background: linear-gradient(90deg, rgba(10, 10, 10, .9) 0%, rgba(10, 10, 10, .68) 42%, rgba(10, 10, 10, .08) 100%)
     }
 
     .hero-content {
+      position: relative;
+      z-index: 2;
       width: min(100%, 1000px);
       margin: 0 auto;
       padding: 56px 16px
@@ -2038,11 +2041,8 @@
     ];
     const productCategory = product => categoryGroups[product.categoria] || product.categoria;
     const productPreview = p => p.portada || productPhotos(p)[0];
-    const optimizedImageVariant = (src, variant) => src && src.startsWith("imagenes/Usadas/WebP/full__")
-      ? src.replace("imagenes/Usadas/WebP/full__", `imagenes/Usadas/WebP/${variant}__`)
-      : src;
-    const productCardPreview = p => optimizedImageVariant(productPreview(p), "cards");
-    const productCardThumbnail = p => optimizedImageVariant(productPreview(p), "thumbs");
+    const productCardPreview = p => productPreview(p);
+    const productCardThumbnail = p => productPreview(p);
     let cardObserver = null;
 
     function observeProductCards() {
@@ -2104,7 +2104,7 @@
 
     document.title = CONFIG.negocio;
     const m = CONFIG.negocio.match(/^(.+?)([A-Z][a-z]*)$/);
-    $("logo").innerHTML = CONFIG.logo
+    $("logo-secreto").innerHTML = CONFIG.logo
       ? `<img src="${CONFIG.logo}" alt="${CONFIG.negocio}" width="190" height="76">`
       : `<b>${m ? m[1] + "<i>" + m[2] + "</i>" : CONFIG.negocio}</b><span class="bars"><span></span><span></span><span></span></span>`;
 
@@ -2238,7 +2238,7 @@
         return `
     <article class="p">
       <button class="product-open" type="button" aria-label="Ver detalles de ${cardName}" onclick="openDetail(${p.id})">
-        <div class="pic">${productPreview(p) ? `<img src="${productCardPreview(p)}" srcset="${encodeURI(productCardThumbnail(p))} 1x, ${encodeURI(productCardPreview(p))} 2x" alt="${cardName}" width="400" height="360" loading="lazy" decoding="async">` : p.emoji}</div>
+        <div class="pic">${productPreview(p) ? `<img src="${encodeURI(productCardPreview(p))}" alt="${cardName}" width="400" height="360" loading="lazy" decoding="async">` : p.emoji}</div>
         <span class="name">${cardName}</span>
       </button>
       <div class="info">
@@ -2391,7 +2391,7 @@
             aria-label="Ver imagen ${index + 1}" aria-pressed="${index === detailSlideIndex}"
             onclick="selectDetailSlide(${index})">
             ${detailPhotos.length
-              ? `<img src="${optimizedImageVariant(detailPhotos[index], "thumbs")}" alt="" width="56" height="56" loading="lazy" decoding="async">`
+              ? `<img src="${encodeURI(detailPhotos[index])}" alt="" width="56" height="56" loading="lazy" decoding="async">`
               : `<span aria-hidden="true">${detailEmojis[index]}</span>`}
           </button>`).join("")}
       </div>` : ""}`;
@@ -2580,18 +2580,14 @@
 
         function start() {
           stop();
-          if (!reducedMotion.matches) timer = window.setInterval(next, delay);
+          timer = window.setInterval(next, delay);
         }
 
         function go(nextIndex) {
-          track.style.transition = reducedMotion.matches ? "none" : "";
+          track.style.transition = "";
           index = nextIndex;
           isTransitioning = !reducedMotion.matches;
           track.style.transform = `translateX(-${index * 100}%)`;
-          if (reducedMotion.matches && index === total) {
-            index = 0;
-            track.style.transform = "translateX(0)";
-          }
         }
 
         function next() {
@@ -2623,6 +2619,7 @@
 
         interactionRoot.addEventListener("mouseenter", stop);
         interactionRoot.addEventListener("mouseleave", start);
+
 
         let startX = null;
         interactionRoot.addEventListener("touchstart", event => {
