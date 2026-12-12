@@ -503,20 +503,6 @@
       color: var(--muted)
     }
 
-    .gar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: .9rem;
-      padding-top: 10px;
-      margin-bottom: 6px;
-      border-top: 1px solid var(--line)
-    }
-
-    .gar svg {
-      color: var(--brand)
-    }
-
     .dd-stock-indicator {
       display: inline-flex;
       align-items: center;
@@ -1668,12 +1654,6 @@
         font-size: 1.8rem
       }
 
-      .logo img {
-        width: 120px;
-        height: 52px;
-        max-width: 38vw
-      }
-
       .head-actions {
         gap: 8px
       }
@@ -1685,7 +1665,8 @@
 
       .logo img {
         width: 112px;
-        height: 44px
+        height: 44px;
+        max-width: 38vw
       }
 
       .guide-btn {
@@ -1828,19 +1809,16 @@
     <section class="hero" aria-labelledby="heroTitle">
       <section class="tc-hero" aria-label="Imágenes destacadas" aria-roledescription="carrusel" data-delay="3000">
         <div class="tc-hero__track">
-          <div class="tc-hero__slide" role="group" aria-roledescription="diapositiva" aria-label="1 de 5">
+          <div class="tc-hero__slide" role="group" aria-roledescription="diapositiva" aria-label="1 de 4">
             <img src="imagenes/Usadas/WebP/hero__Auriculares_premium_sobre_escritorio_aco__fc7b1bc9.webp" alt="" fetchpriority="high">
           </div>
-          <div class="tc-hero__slide" role="group" aria-roledescription="diapositiva" aria-label="2 de 5">
+          <div class="tc-hero__slide" role="group" aria-roledescription="diapositiva" aria-label="2 de 4">
             <img src="imagenes/Usadas/WebP/hero__WhatsApp_Image_2026-12-07_at_12_13_55_AM__868b29c2.webp" alt="">
           </div>
-          <div class="tc-hero__slide" role="group" aria-roledescription="diapositiva" aria-label="3 de 5">
-            <img src="imagenes/Usadas/WebP/hero__WhatsApp_Image_2026-12-07_at_12_13_58_AM__6abb1d5d.webp" alt="">
-          </div>
-          <div class="tc-hero__slide" role="group" aria-roledescription="diapositiva" aria-label="4 de 5">
+          <div class="tc-hero__slide" role="group" aria-roledescription="diapositiva" aria-label="3 de 4">
             <img src="imagenes/Usadas/WebP/hero__WhatsApp_Image_2026-12-07_at_12_14_00_AM__4dfe7253.webp" alt="">
           </div>
-          <div class="tc-hero__slide" role="group" aria-roledescription="diapositiva" aria-label="5 de 5">
+          <div class="tc-hero__slide" role="group" aria-roledescription="diapositiva" aria-label="4 de 4">
             <img src="imagenes/Usadas/WebP/hero__WhatsApp_Image_2026-12-07_at_5_51_13_PM__4542f76b.webp" alt="">
           </div>
         </div>
@@ -2009,8 +1987,6 @@
     }).format(n);
     const save = () => { try { localStorage.setItem("cart", JSON.stringify(cart)); } catch (e) { } };
     const lines = () => CONFIG.productos.filter(p => cart[p.id]).map(p => ({ p, q: cart[p.id] }));
-    const total = () => lines().reduce((s, l) => s + l.p.precio * l.q, 0);
-    const count = () => lines().reduce((s, l) => s + l.q, 0);
     const FREE_SHIPPING_THRESHOLD = 70000;
     const hasSiliconeCaseGift = product => Array.isArray(product.incluye) &&
       product.incluye.some(item => typeof item === "string" && /case de silicona/i.test(item));
@@ -2086,17 +2062,10 @@
       todos: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
       apple: '<svg viewBox="0 0 24 24"><path d="M12 8c-1.4-1.4-4.2-1.3-5.8.4-2.5 2.8-.4 8.5 2.2 10.8 1.1 1 2.4.3 3.6.3s2.5.7 3.6-.3c2.6-2.3 4.7-8 2.2-10.8C16.2 6.7 13.4 6.6 12 8Z"/><path d="M12 7c0-1.7.5-3 1.6-4M13.5 4c1.3-1.4 3-1.6 4.4-1.4-.2 2-1.6 3.5-4.4 4"/></svg>',
       airpods: '<svg viewBox="0 0 24 24"><circle cx="7" cy="7" r="3.5"/><path d="M9.5 9.5V19M17 3.5a3.5 3.5 0 1 1 0 7a3.5 3.5 0 0 1 0-7M14.5 9.5V19"/></svg>',
-      diademas: '<svg viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/></svg>',
-      cargadores: '<svg viewBox="0 0 24 24"><path d="M13 2l-8 12h6l-1 8 8-12h-6z"/></svg>',
-      cables: '<svg viewBox="0 0 24 24"><path d="M9 3v4a3 3 0 0 0 3 3h2a3 3 0 0 1 3 3v4"/><path d="M7 3h4M15 17h4"/></svg>',
-      audifonos: '<svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="12" width="4" height="7" rx="2"/><rect x="17" y="12" width="4" height="7" rx="2"/></svg>',
       microfonos: '<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M8.5 21h7"/></svg>',
       intercomunicadores: '<svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 0 1 14 0M8 12a4 4 0 0 1 8 0"/><circle cx="12" cy="12" r="1"/><path d="M12 14v7M9 21h6"/></svg>',
       smartwatches: '<svg viewBox="0 0 24 24"><rect x="7" y="6" width="10" height="12" rx="3"/><path d="M9 6V3h6v3M9 18v3h6v-3"/><circle cx="12" cy="12" r="2.5"/></svg>',
-      bateriasportatiles: '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="16" height="12" rx="2"/><path d="M19 10h2v4h-2M10 9l-3 4h4l-1 3"/></svg>',
-      arosdeluz: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 20v2M5.5 5.5l-1.5-1.5M18.5 5.5l1.5-1.5"/></svg>',
-      termos: '<svg viewBox="0 0 24 24"><path d="M8 3h8v3H8zM7 6h10l1 3-2 12H8L6 9z"/><path d="M9 10h6"/></svg>',
-      accesorios: '<svg viewBox="0 0 24 24"><path d="M7 21l3-7 7-7 3-3-2-2-3 3-7 7zM10 14l-3 3M16 7l3 3"/></svg>'
+      termos: '<svg viewBox="0 0 24 24"><path d="M8 3h8v3H8zM7 6h10l1 3-2 12H8L6 9z"/><path d="M9 10h6"/></svg>'
     };
 
     function categoryIcon(category) {
@@ -2413,6 +2382,12 @@
               : `<span aria-hidden="true">${detailEmojis[index]}</span>`}
           </button>`).join("")}
       </div>` : ""}`;
+      $("detailGallery").querySelectorAll(".gallery-thumbnail img").forEach((image, index) => {
+        if (image.getAttribute("src") === detailPhotos[index]) return;
+        image.addEventListener("error", () => {
+          image.src = detailPhotos[index];
+        }, { once: true });
+      });
       $("detailGallery").querySelector(".gallery-track")
         .addEventListener("scroll", updateDetailGallerySelection, { passive: true });
     }
@@ -2522,11 +2497,16 @@
     }
 
     function drawCart() {
-      const cartTotal = total();
-      $("verCarrito").innerHTML = `${I.cart}<span>Ver pedido (${count()}) · <b class="y">${money(cartTotal)}</b></span><span class="chev">${I.next}</span>`;
-      $("badge").textContent = count();
+      const cartLines = lines();
+      const { count: itemCount, total: cartTotal } = cartLines.reduce((summary, { p, q }) => {
+        summary.count += q;
+        summary.total += p.precio * q;
+        return summary;
+      }, { count: 0, total: 0 });
+      $("verCarrito").innerHTML = `${I.cart}<span>Ver pedido (${itemCount}) · <b class="y">${money(cartTotal)}</b></span><span class="chev">${I.next}</span>`;
+      $("badge").textContent = itemCount;
       drawShippingProgress(cartTotal);
-      $("items").innerHTML = lines().length ? lines().map(({ p, q }) => `
+      $("items").innerHTML = cartLines.length ? cartLines.map(({ p, q }) => `
     <div class="row">
       <div class="t">
         <div class="name">${p.nombre}</div>
@@ -2564,11 +2544,13 @@
     $("buscar").oninput = drawGrid;
 
     $("enviar").onclick = () => {
-      if (!count()) { $("err").textContent = "Agregá al menos un producto."; return; }
+      const cartLines = lines();
+      if (!cartLines.length) { $("err").textContent = "Agregá al menos un producto."; return; }
       $("err").textContent = "";
       const l = ["Hola! Quiero hacer este pedido:", ""];
-      lines().forEach(({ p, q }) => l.push(`• ${q} x ${p.nombre} — ${money(p.precio * q)}`));
-      l.push("", `Total: ${money(total())}`);
+      const cartTotal = cartLines.reduce((sum, { p, q }) => sum + p.precio * q, 0);
+      cartLines.forEach(({ p, q }) => l.push(`• ${q} x ${p.nombre} — ${money(p.precio * q)}`));
+      l.push("", `Total: ${money(cartTotal)}`);
       window.location.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(l.join("\n"))}`;
     };
 
