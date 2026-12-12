@@ -68,6 +68,32 @@
       transform: translateY(0)
     }
 
+    .temporary-return {
+      display: flex;
+      justify-content: center;
+      padding: 8px 16px;
+      border-bottom: 1px solid var(--line);
+      background: #111
+    }
+
+    .temporary-return a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 36px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--brand);
+      color: var(--ink);
+      font-size: .85rem;
+      font-weight: 700;
+      text-decoration: none
+    }
+
+    .temporary-return a:hover {
+      filter: brightness(1.08)
+    }
+
     .sr-only {
       position: absolute;
       width: 1px;
@@ -2091,6 +2117,9 @@
 
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <div class="temporary-return">
+    <a href="index.html">Volver al index principal</a>
+  </div>
   <div class="wrap" id="inicio">
     <div class="head">
       <div class="logo" id="logo"></div>
