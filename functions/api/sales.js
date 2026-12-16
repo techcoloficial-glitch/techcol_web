@@ -18,7 +18,7 @@ export async function onRequestGet({ request, env }) {
   query += " ORDER BY created_at DESC LIMIT ? OFFSET ?";
   params.push(limit, offset);
 
-  const { results } = await env.DB.prepare(query).bind(...params).all();
+  const { results } = await env.TECHCOL_DB.prepare(query).bind(...params).all();
 
   // Parsear items JSON
   const sales = results.map(row => ({
@@ -45,7 +45,7 @@ export async function onRequestPost({ request, env }) {
       return Response.json({ error: "items debe ser un array" }, { status: 400 });
     }
 
-    await env.DB.prepare(`
+    await env.TECHCOL_DB.prepare(`
       INSERT INTO sales (
         id, date_key, date_formatted, time_formatted,
         customer_name, customer_phone, customer_address,
@@ -83,7 +83,7 @@ export async function onRequestDelete({ request, env }) {
       return Response.json({ error: "Falta id de la venta" }, { status: 400 });
     }
 
-    await env.DB.prepare("DELETE FROM sales WHERE id = ?").bind(id).run();
+    await env.TECHCOL_DB.prepare("DELETE FROM sales WHERE id = ?").bind(id).run();
     return Response.json({ success: true });
   } catch (err) {
     console.error("Error eliminando venta:", err);
@@ -98,14 +98,14 @@ export async function onRequestPatch({ request, env }) {
     const action = url.searchParams.get('action');
 
     if (action === 'clearAll') {
-      await env.DB.prepare("DELETE FROM sales").run();
+      await env.TECHCOL_DB.prepare("DELETE FROM sales").run();
       return Response.json({ success: true, message: "Todas las ventas eliminadas" });
     }
 
     if (action === 'clearDate') {
       const dateKey = url.searchParams.get('dateKey');
       if (!dateKey) return Response.json({ error: "Falta dateKey" }, { status: 400 });
-      await env.DB.prepare("DELETE FROM sales WHERE date_key = ?").bind(dateKey).run();
+      await env.TECHCOL_DB.prepare("DELETE FROM sales WHERE date_key = ?").bind(dateKey).run();
       return Response.json({ success: true });
     }
 

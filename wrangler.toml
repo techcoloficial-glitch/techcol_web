@@ -8,9 +8,10 @@ name = "techcol-web"
 compatibility_date = "2024-12-01"
 pages_build_output_dir = "."
 
-# Base de datos D1 (crear con: wrangler d1 create techcol-db)
+# Base de datos D1 para techcol_web (SEPARADA de ohlala)
+# Crear con: wrangler d1 create techcol-db
 # [[d1_databases]]
-# binding = "DB"           # Disponible en env.DB en las Functions
+# binding = "TECHCOL_DB"   # <-- Binding DISTINTO (env.TECHCOL_DB en Functions)
 # database_name = "techcol-db"
 # database_id = "TU_DATABASE_ID_AQUI"   # <-- PEGA AQUÍ EL ID QUE TE DEVUELVE WRANGLER
 

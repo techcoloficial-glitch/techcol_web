@@ -43,12 +43,12 @@ const DEFAULT_PRODUCTS = [
 export async function onRequestPost({ env }) {
   try {
     // Verificar si ya hay productos
-    const { results } = await env.DB.prepare("SELECT COUNT(*) as count FROM products").first();
+    const { results } = await env.TECHCOL_DB.prepare("SELECT COUNT(*) as count FROM products").first();
     if (results && results.count > 0) {
       return Response.json({ message: "La base ya tiene productos, no se hace nada.", count: results.count });
     }
 
-    const stmt = env.DB.prepare(`
+    const stmt = env.TECHCOL_DB.prepare(`
       INSERT INTO products (id, name, price, cost, icon)
       VALUES (?, ?, ?, ?, ?)
     `);

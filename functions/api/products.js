@@ -2,7 +2,7 @@
 // API para gestión de productos (protegida por middleware /admin)
 
 export async function onRequestGet({ env }) {
-  const { results } = await env.DB.prepare(
+  const { results } = await env.TECHCOL_DB.prepare(
     "SELECT id, name, price, cost, icon, created_at, updated_at FROM products ORDER BY name"
   ).all();
 
@@ -17,7 +17,7 @@ export async function onRequestPost({ request, env }) {
       return Response.json({ error: "Se espera { products: [...] }" }, { status: 400 });
     }
 
-    const stmt = env.DB.prepare(`
+    const stmt = env.TECHCOL_DB.prepare(`
       INSERT INTO products (id, name, price, cost, icon, updated_at)
       VALUES (?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
       ON CONFLICT(id) DO UPDATE SET
@@ -51,7 +51,7 @@ export async function onRequestDelete({ request, env }) {
       return Response.json({ error: "Falta id del producto" }, { status: 400 });
     }
 
-    await env.DB.prepare("DELETE FROM products WHERE id = ?").bind(id).run();
+    await env.TECHCOL_DB.prepare("DELETE FROM products WHERE id = ?").bind(id).run();
     return Response.json({ success: true });
   } catch (err) {
     console.error("Error eliminando producto:", err);
