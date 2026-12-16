@@ -1,11 +1,9 @@
-// functions/admin/_middleware.js
-// Protege TODO lo que esté dentro de /admin con usuario y contraseña.
-//
+// functions/_middleware.js
+// Protege TODO lo que esté dentro de /admin con HTTP Basic Auth.
 // Las credenciales NO están en este archivo. Se guardan como secreto cifrado:
 //   Cloudflare > tu proyecto de Pages > Settings > Variables and Secrets
 //   Nombre:  USERS   (tipo Secret)
 //   Valor:   ana:ClaveLarga123,luis:OtraClave456
-//
 // Para quitar el acceso a alguien, bórralo de esa lista y vuelve a desplegar.
 
 // Compara dos textos sin revelar, por el tiempo de respuesta, en qué letra fallan.
@@ -43,6 +41,10 @@ function pedirLogin() {
 }
 
 export async function onRequest({ request, env, next }) {
+  // Solo protege rutas /admin/*
+  const url = new URL(request.url);
+  if (!url.pathname.startsWith("/admin")) return next();
+
   const users = parseUsers(env.USERS);
 
   // Si el secreto no está configurado, nadie entra.
