@@ -1,24 +1,32 @@
-# wrangler.toml - Configuración Cloudflare Pages + Functions + D1 para techcol_web
-# Requiere: npm install -g wrangler  (o npx wrangler)
-# Luego: wrangler login
-# Crear base D1: wrangler d1 create techcol-db
-# Copiar el database_id que te devuelve y pegarlo abajo en [[d1_databases]]
+
+# wrangler.toml - Configuración Cloudflare Pages + Functions + D1
+# Proyecto: Techcol
 
 name = "techcol-web"
 compatibility_date = "2024-12-01"
 pages_build_output_dir = "."
 
-# Base de datos D1 para techcol_web (SEPARADA de ohlala)
-# Crear con: wrangler d1 create techcol-db
-# [[d1_databases]]
-# binding = "TECHCOL_DB"   # <-- Binding DISTINTO (env.TECHCOL_DB en Functions)
-# database_name = "techcol-db"
-# database_id = "TU_DATABASE_ID_AQUI"   # <-- PEGA AQUÍ EL ID QUE TE DEVUELVE WRANGLER
+# ==========================================
+# BASE DE DATOS D1 - TECHCOL
+# ==========================================
 
-# Variables de entorno (se configuran en Cloudflare Dashboard > Settings > Variables and Secrets)
-# USERS = "admin:ClaveSegura123,juan:OtraClave456"  (Secret)
-# No pongas secrets aquí, solo en el dashboard.
+[[d1_databases]]
+binding = "TECHCOL_DB"
+database_name = "techcol-db"
+database_id = "1c66eab0-898f-4b0c-9d74-81205a6713bb"
 
-# Para desarrollo local:
-# wrangler pages dev . --binding DB=techcol-db
-# Esto crea un .wrangler/state/v3/d1/ local
+# ==========================================
+# VARIABLES Y SECRETOS
+# ==========================================
+# Configurar USERS desde Cloudflare Dashboard
+# Settings > Variables and Secrets
+# No escribir contraseñas directamente aquí.
+
+# ==========================================
+# DESARROLLO LOCAL
+# ==========================================
+# Ejecutar desde la terminal:
+# npx wrangler pages dev .
+#
+# La base D1 se conectará mediante el binding:
+# env.TECHCOL_DB

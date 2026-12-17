@@ -1,6 +1,7 @@
+
 // functions/api/seed.js
-// Endpoint temporal para poblar la base de datos con productos iniciales
-// USAR UNA SOLA VEZ y luego eliminar este archivo o protegerlo
+// Endpoint temporal para poblar la base de datos Techcol.
+// Usar una sola vez y después eliminar o deshabilitar este archivo.
 
 const DEFAULT_PRODUCTS = [
   { id: 'store-airpods-pro-2-black', name: 'AirPods Pro 2 negros', price: 85000, cost: 36000, icon: 'headphones' },
@@ -42,24 +43,47 @@ const DEFAULT_PRODUCTS = [
 
 export async function onRequestPost({ env }) {
   try {
-    // Verificar si ya hay productos
-    const { results } = await env.TECHCOL_DB.prepare("SELECT COUNT(*) as count FROM products").first();
-    if (results && results.count > 0) {
-      return Response.json({ message: "La base ya tiene productos, no se hace nada.", count: results.count });
+    // Comprobar que la base de datos esté disponible.
+    const result = await env.TECHCOL_DB.prepare(
+      "SELECT COUNT(*) AS count FROM products"
+    ).first();
+
+    if (!result) {
+      throw new Error("No se pudo consultar la tabla products.");
     }
 
-    const stmt = env.TECHCOL_DB.prepare(`
-      INSERT INTO products (id, name, price, cost, icon)
-      VALUES (?, ?, ?, ?, ?)
-    `);
-
-    for (const p of DEFAULT_PRODUCTS) {
-      await stmt.bind(p.id, p.name, p.price, p.cost, p.icon).run();
+    // Evitar insertar productos duplicados.
+    if (result.count > 0) {
+      return Response.json({
+        success: true,
+        message: "La base ya tiene productos. No se realizaron cambios.",
+        count: result.count
+      });
     }
 
-    return Response.json({ success: true, inserted: DEFAULT_PRODUCTS.length });
+    // Preparar inserción.
+    const statements = DEFAULT_PRODUCTS.map((p) =>
+      env.TECHCOL_DB.prepare(`
+        INSERT INTO products (id, name, price, cost, icon)
+        VALUES (?, ?, ?, ?, ?)
+      `).bind(p.id, p.name, p.price, p.cost, p.icon)
+    );
+
+    // Ejecutar inserciones en lote.
+    await env.TECHCOL_DB.batch(statements);
+
+    return Response.json({
+      success: true,
+      message: "Productos iniciales insertados correctamente.",
+      inserted: DEFAULT_PRODUCTS.length
+    });
+
   } catch (err) {
     console.error("Error en seed:", err);
-    return Response.json({ error: "No se pudo poblar la base." }, { status: 500 });
+
+    return Response.json({
+      success: false,
+      error: "No se pudo poblar la base de datos."
+    }, { status: 500 });
   }
 }
